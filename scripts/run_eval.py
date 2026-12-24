@@ -35,8 +35,8 @@ def main(name, approach, seconds="100000"):
     done = set()
     if target.exists():
         done = {json.loads(line)["id"] for line in target.read_text(encoding="utf-8").splitlines()}
-    con = approaches.open_warehouse() if approach == "sql" else mart.open_daily()
-    run = {"words": approaches.words, "sql": approaches.sql, "pick": approaches.pick, "ours": approaches.ours}[approach]
+    con = approaches.open_warehouse() if approach.startswith("sql") else mart.open_daily()
+    run = {"words": approaches.words, "sql": approaches.sql, "sql_ask": approaches.sql_ask, "pick": approaches.pick, "ours": approaches.ours}[approach]
     if approach != "words" and len(done) < len(questions):
         llm.chat("", "你好", {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}, 10)  # 先把模型装进显存，不计时
     begin = time.monotonic()

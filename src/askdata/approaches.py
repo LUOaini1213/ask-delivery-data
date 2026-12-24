@@ -4,6 +4,9 @@
   sql    大模型直接写 SQL，只读执行
   pick   大模型只填表（选指标），程序拼 SQL
   ours   本方案：大模型填一遍，词典也读一遍，两边一致才出数；没说清或读法不一致就追问
+
+另有一种是两次考试以后补的，用来看「不能追问」这条规矩有没有让直接写 SQL 吃亏：
+  sql_ask  大模型直接写 SQL，没说清时可以追问
 """
 import calendar
 import decimal
@@ -57,6 +60,20 @@ def sql(question, warehouse):
     if not text:
         return {"kind": "no_data", "topic": "model", "why": reply.get("cannot", ""), **out}
     return {**run_sql(text, warehouse), **out}
+
+
+def sql_ask(question, warehouse):
+    """更强的对照：直接写 SQL，但没说清时可以追问。看过两次考试的成绩以后才补的，不算第一次成绩。"""
+    reply, raw, ms = llm.chat(prompts.for_sql_ask(), question, prompts.SQL_ASK_SCHEMA, 500)
+    out = {"ms": ms, "raw": raw}
+    if reply is None:
+        return {"kind": "error", "why": "不是 JSON", **out}
+    if reply.get("missing"):  # 只要说了缺什么，就算追问，哪怕它同时也写了 SQL
+        return {"kind": "ask", "missing": reply["missing"], **out}
+    text = tidy(reply.get("sql", ""))
+    if text:
+        return {**run_sql(text, warehouse), **out}
+    return {"kind": "no_data", "topic": "model", "why": reply.get("cannot", ""), **out}
 
 
 def tidy(text):

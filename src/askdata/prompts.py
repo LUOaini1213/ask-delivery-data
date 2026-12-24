@@ -84,6 +84,47 @@ SQL_SCHEMA = {
     "required": ["cannot", "sql"],
 }
 
+
+# 补考用的更强的对照：同样直接写 SQL，但允许追问。追问的两个例子和本方案一样；
+# 本方案的时间由程序读，这里只能靠大模型，所以多给两个缺时间的例子
+SQL_ASK_EXAMPLES = [
+    ("帕拉州一共卖了多少钱", ["time"]),
+    ("How did the on-time rate look in September?", ["time"]),
+]
+
+
+def for_sql_ask():
+    line = lambda cannot, missing, text: one_line({"cannot": cannot, "missing": missing, "sql": text})
+    shown = []
+    for question, text, table, _ in EXAMPLES:
+        cannot = {"no_data": "库里没有毛利", "refuse": "不能给单个买家的信息"}.get(table["kind"], "")
+        shown.append(f"问：{question}\n答：{line(cannot, [], text or '')}")
+    shown += [f"问：{question}\n答：{line('', quotes[2], '')}" for question, _, quotes in ASK_EXAMPLES]
+    shown += [f"问：{question}\n答：{line('', missing, '')}" for question, missing in SQL_ASK_EXAMPLES]
+    return f"""你把同事的问题写成一条 DuckDB 的 SELECT 语句。问题没说清，就先不写，说出缺什么，好去问他。
+{catalogue()}
+{SQL_TABLE}
+{RULES}
+## 要求
+- 只写一条 SELECT，只用表 fact_orders。比率写成 0 到 1 的小数。
+- 分组时把分组的列放在最前面，后面放指标。问「最高、最慢」要排序。
+- 库里没有的、不允许查的，sql 留空，cannot 写原因。能查的，cannot 留空。
+- 没说清的，sql 留空，missing 写缺什么：metric 指标，place 地方，time 时间。说清楚了，missing 空着。
+## 什么算没说清
+- 指标：没说看哪个数，或者说得太笼统，比如「怎么样」「时效」「效率」；只说「运费」，没说是总额还是平均每单。
+- 地方：提到了地方，但不知道指哪个州或大区，比如「那边」「我们区」。没提地方不算没说清，就是全国。
+- 时间：没说哪段时间；只说了月份、没说哪一年；「最近」「上个月」这类话。按月、按季度、按年看又没说范围的，不算没说清，用全部时间。
+## 例子
+""" + "\n".join(shown)
+
+
+SQL_ASK_SCHEMA = {
+    "type": "object",
+    "properties": {"cannot": {"type": "string"}, "missing": {"type": "array", "maxItems": 3, "items": {"type": "string", "enum": ["metric", "place", "time"]}},
+                   "sql": {"type": "string"}},
+    "required": ["cannot", "missing", "sql"],
+}
+
 FIELDS = """## 要填的格子（JSON 写成一行）
 - metrics：指标编号，1 到 3 个。
 - by：按什么分组，没有就空着。day 天、week 周、month 月、quarter 季度、year 年、weekday 星期几、state 州、region 大区、category 商品大类。
