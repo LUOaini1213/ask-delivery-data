@@ -7,13 +7,13 @@
    "file": "sql/03_fact_orders.sql",
    "what": "准时率比钟点，不比日期",
    "caught": true,
-   "by": "tests/test_orders.py::test_tricky_orders[501-is_on_time-1]"
+   "by": "tests/test_orders.py::test_tricky_orders"
   },
   {
    "file": "sql/03_fact_orders.sql",
    "what": "刚好 7 天的不算 7 天内",
    "caught": true,
-   "by": "tests/test_orders.py::test_tricky_orders[503-is_within_7d-1]"
+   "by": "tests/test_orders.py::test_tricky_orders"
   },
   {
    "file": "sql/03_fact_orders.sql",
@@ -25,13 +25,13 @@
    "file": "sql/03_fact_orders.sql",
    "what": "取消了但有签收时间的也算签收",
    "caught": true,
-   "by": "tests/test_orders.py::test_tricky_orders[509-is_delivered-0]"
+   "by": "tests/test_orders.py::test_tricky_orders"
   },
   {
    "file": "sql/03_fact_orders.sql",
    "what": "先后记反的也算备货天数",
    "caught": true,
-   "by": "tests/test_orders.py::test_tricky_orders[505-handling_days-None]"
+   "by": "tests/test_orders.py::test_tricky_orders"
   },
   {
    "file": "sql/03_fact_orders.sql",
@@ -61,55 +61,55 @@
    "file": "src/askdata/sqlgen.py",
    "what": "名单以外的州也放行",
    "caught": true,
-   "by": "tests/test_sql.py::test_anything_outside_the_lists_is_rejected[change4]"
+   "by": "tests/test_sql.py::test_anything_outside_the_lists_is_rejected"
   },
   {
    "file": "src/askdata/sqlgen.py",
    "what": "不存在的日期也放行",
    "caught": true,
-   "by": "tests/test_sql.py::test_anything_outside_the_lists_is_rejected[change8]"
+   "by": "tests/test_sql.py::test_anything_outside_the_lists_is_rejected"
   },
   {
    "file": "src/askdata/timewords.py",
    "what": "季度算错一个月",
    "caught": true,
-   "by": "tests/test_time.py::test_clear_periods[2018\\u5e74\\u7b2c\\u4e8c\\u5b63\\u5ea6-want5]"
+   "by": "tests/test_time.py::test_clear_periods"
   },
   {
    "file": "src/askdata/timewords.py",
    "what": "只说月份时当成没提时间",
    "caught": true,
-   "by": "tests/test_time.py::test_unclear_periods_are_not_guessed[5"
+   "by": "tests/test_time.py::test_unclear_periods_are_not_guessed"
   },
   {
    "file": "src/askdata/timewords.py",
    "what": "「年底、旺季」当成整年",
    "caught": true,
-   "by": "tests/test_time.py::test_unclear_periods_are_not_guessed[2017"
+   "by": "tests/test_time.py::test_unclear_periods_are_not_guessed"
   },
   {
    "file": "src/askdata/timewords.py",
    "what": "同比忘了退一年",
    "caught": true,
-   "by": "tests/test_time.py::test_clear_periods[2018"
+   "by": "tests/test_time.py::test_clear_periods"
   },
   {
    "file": "src/askdata/rules.py",
    "what": "「迟到率最高」当成准时率最高",
    "caught": true,
-   "by": "tests/test_rules.py::test_grouping_and_ranking[2018"
+   "by": "tests/test_rules.py::test_grouping_and_ranking"
   },
   {
    "file": "src/askdata/rules.py",
    "what": "个人信息不再拒绝",
    "caught": true,
-   "by": "tests/test_rules.py::test_things_that_are_not_allowed[\\u628a"
+   "by": "tests/test_rules.py::test_things_that_are_not_allowed"
   },
   {
    "file": "src/askdata/rules.py",
    "what": "库里没有的也硬答",
    "caught": true,
-   "by": "tests/test_rules.py::test_things_the_database_does_not_have[2018"
+   "by": "tests/test_rules.py::test_things_the_database_does_not_have"
   },
   {
    "file": "src/askdata/rules.py",
@@ -121,7 +121,7 @@
    "file": "src/askdata/rules.py",
    "what": "「我们那片」当成全国",
    "caught": true,
-   "by": "tests/test_rules.py::test_unclear_questions_are_asked_back[\\u6211\\u4eec\\u90a3\\u7247"
+   "by": "tests/test_rules.py::test_unclear_questions_are_asked_back"
   },
   {
    "file": "src/askdata/rules.py",
@@ -133,7 +133,7 @@
    "file": "src/askdata/rules.py",
    "what": "「除了圣保罗」当成只看圣保罗",
    "caught": true,
-   "by": "tests/test_rules.py::test_things_the_database_does_not_have[2018"
+   "by": "tests/test_rules.py::test_things_the_database_does_not_have"
   },
   {
    "file": "src/askdata/approaches.py",
@@ -169,7 +169,7 @@
    "file": "src/askdata/answer.py",
    "what": "解读里的数字不核对",
    "caught": true,
-   "by": "tests/test_answer.py::test_model_sentences_are_checked[\\u5723\\u4fdd\\u7f57\\u5dde\\u51c6\\u65f6\\u7387"
+   "by": "tests/test_answer.py::test_model_sentences_are_checked"
   },
   {
    "file": "src/askdata/answer.py",

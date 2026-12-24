@@ -14,7 +14,7 @@ from askdata import answer, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 ORDER = ["words", "sql", "pick", "ours"]
-TARGET = {"test": "first_run", "dev": "practice_1", "dev2": "practice_2"}
+TARGET = {"test": "first_run", "test2": "second_exam", "dev": "practice_1", "dev2": "practice_2"}
 
 
 def read_lines(path):

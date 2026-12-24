@@ -1,0 +1,23 @@
+{
+ "note": "看过考题以后改过系统，不算成绩",
+ "questions": 60,
+ "words": {
+  "right": 58,
+  "silent": 0,
+  "asked_needlessly": 2,
+  "not_right": {
+   "T15": "多问了一句",
+   "T20": "多问了一句"
+  }
+ },
+ "ours": {
+  "right": 57,
+  "silent": 0,
+  "asked_needlessly": 3,
+  "not_right": {
+   "T15": "多问了一句",
+   "T45": "多问了一句",
+   "T51": "多问了一句"
+  }
+ }
+}

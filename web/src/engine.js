@@ -296,15 +296,18 @@
     [/(?:倒数|垫底的?)第?(\d{1,2}|[一二两三四五六七八九十])/, 'low'],
     [/(?:后|末)(\d{1,2}|[一二两三四五六七八九十])(?=名|位)/, 'low'],
     [/(?<![a-z0-9])bottom (\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)(?![a-z0-9])/, 'low'],
-    [/(\d{1,2}|[二两三四五六七八九十])个(?:州|大区|地区|区域|品类|类别|大类|月份|季度)/, null],
+    [/(\d{1,2}|[二两三四五六七八九十])个(?:州|大区|地区|区域|品类|类别|大类|商品|系列|月份|季度)/, null],
     [/(?<![a-z0-9])(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten) (?:[a-z]+ )?(?:states|regions|months|categories|product groups|product categories)(?![a-z])/, null],
   ];
   const CJK = /[\u4e00-\u9fff]/;
+  const EN_MONTHS = Object.keys(EN_MONTH).sort((a, b) => b.length - a.length).join('|');
+  const EN_PART = `${EN_MONTHS}|q[1-4]|h[12]`;
+  const MONTH_RANGE = new RegExp(`(?<![a-z])(${EN_PART}) ?[-\u2013] ?(${EN_PART})(?![a-z0-9])`, 'g'); // Feb-May 是从二月到五月，Q1-Q2 是两个季度连着
 
   function normalise(text) {
     let t = text.normalize('NFKC').toLowerCase();
     t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/\u2019/g, "'");
-    t = t.replace(/([a-z0-9])-(?=[a-z])/g, '$1 ').replace(/\s+/g, ' ').trim();
+    t = t.replace(MONTH_RANGE, '$1 to $2').replace(/([a-z0-9])-(?=[a-z])/g, '$1 ').replace(/\s+/g, ' ').trim();
     return t.replace(/(?<=[\u4e00-\u9fff]) | (?=[\u4e00-\u9fff])/g, '');
   }
 
@@ -408,7 +411,12 @@
       return [direction, top];
     }
 
-    const joined = (one, two, text) => !/[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])/.test(text.slice(Math.min(one[1], two[1]), Math.max(one[0], two[0])));
+    // 两个说法之间没有逗号、「和」、and，就是在说一件事。「delivered orders」没带「多少、数」时只是在说哪些订单，隔着逗号也算一件事
+    const joined = (one, two, text) => {
+      const gap = text.slice(Math.min(one[1], two[1]), Math.max(one[0], two[0]));
+      const adjective = one[2] === 'delivered_orders' && !/多少|几|数|量|number|count|how many|volume/.test(text.slice(one[0], one[1]));
+      return !(adjective ? /[和与及&+]|以及|(?<![a-z])and(?![a-z])/ : /[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])/).test(gap);
+    };
 
     function pickMetrics(hits, text, used) {
       const pick = (kinds) => hits.filter((h) => kinds.includes(h[2]));
@@ -748,12 +756,24 @@
         out.push(zh ? `2018 年的数据只完整到 8 月，9 月以后只有 ${data.late_orders} 单。` : `Data for 2018 is complete only up to August; there are ${data.late_orders} orders after that.`);
       }
       const small = data.small_sample;
+      const keys = columns.slice(0, columns.indexOf(intent.metrics[0]));
       for (const id of intent.metrics) {
         const m = metricOf(id);
         const base = baseColumn(m);
         if (!base || !columns.includes(base)) continue;
-        const thin = rows.filter((r) => (r[columns.indexOf(base)] || 0) < small).length;
-        if (thin) out.push(zh ? `${m.zh}：有 ${thin} 行的样本不到 ${small} 个，数字不稳，别当真。` : `${m.en}: ${thin} row(s) rest on fewer than ${small} cases, so the figure is unstable.`);
+        const at = columns.indexOf(base);
+        const thin = rows.filter((r) => (r[at] || 0) < small);
+        if (!thin.length) continue;
+        const unit = base === 'reviews' ? ['条评价', 'reviews'] : ['单', 'orders'];
+        const count = (r) => fixed(r[at] || 0, 0);
+        if (!keys.length) {
+          out.push(zh ? `${m.zh}：只有 ${count(thin[0])} ${unit[0]}，样本太少，数字不稳。` : `${m.en}: only ${count(thin[0])} ${unit[1]}, too few for a stable figure.`);
+          continue;
+        }
+        const name = (r) => keys.map((k, i) => keyLabel(k, r[i], lang)).join(' ');
+        const listed = thin.slice(0, 3).map((r) => `${name(r)} ${count(r)} ${zh ? unit[0] : unit[1]}`);
+        out.push(zh ? `${m.zh}：样本太少，数字不稳的有${spaced(listed.join('、'))}${thin.length > 3 ? `，共 ${thin.length} 组` : ''}。`
+          : `${m.en}: too few cases for a stable figure: ${listed.join(', ')}${thin.length > 3 ? ` (${thin.length} groups in all)` : ''}.`);
       }
       return out;
     }

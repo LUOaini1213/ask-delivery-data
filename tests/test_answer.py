@@ -27,7 +27,8 @@ def test_english_question_gets_an_english_answer(con):
 
 
 def test_small_samples_and_incomplete_years_are_flagged(con):
-    assert any("不到 30 个" in n for n in ask(con, "2018 年 5 月罗赖马的准时率")["notes"])
+    assert any("只有 1 单，样本太少" in n for n in ask(con, "2018 年 5 月罗赖马的准时率")["notes"])
+    assert any("罗赖马州 17 单" in n for n in ask(con, "2018 年上半年哪个州送得最慢")["notes"])
     assert any("只完整到 8 月" in n for n in ask(con, "2018 年的订单数")["notes"])
     assert any("2016 年的数据不全" in n for n in ask(con, "一共有多少订单")["notes"])
 
@@ -58,6 +59,8 @@ def test_rounding_is_half_up(value, digits, want):
     ("圣保罗州准时率比全国高 2.3 个百分点。", "漏了答案本身"),
     ("圣保罗州准时率 95.7%，圣保罗州平时是 93.4%。", "把全国的数"),
     ("圣保罗州准时率 95.7%，由于仓库近，比全国高 2.3 个百分点。", "说了事实里没有的关系"),
+    ("圣保罗州准时率 95.7%，是全国的两倍。", "说了事实里没有的关系"),
+    ("圣保罗州准时率 95.7%，在全国最高。", "事实里没有这个「最」"),
     ("", "空的"),
 ])
 def test_model_sentences_are_checked(con, text, problem):

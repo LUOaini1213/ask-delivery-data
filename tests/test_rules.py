@@ -23,6 +23,13 @@ def test_metric(question, metric):
     assert got["metrics"] == [metric]
 
 
+@pytest.mark.parametrize("metric", [m["id"] for m in config.load()["metrics"]])
+def test_every_metric_is_found_by_its_own_name(metric):
+    m = config.metric(metric)
+    assert rules.parse(f"2018 年 5 月圣保罗的{m['zh']}")["metrics"] == [metric]
+    assert rules.parse(f"{m['en']} in São Paulo in May 2018")["metrics"] == [metric]
+
+
 @pytest.mark.parametrize("question, by, order, top", [
     ("2018 年上半年哪个州送得最慢", ["state"], "high_first", 1), ("2018 年上半年哪个州送得最快", ["state"], "low_first", 1),
     ("2018 年上半年准时率最差的三个州", ["state"], "low_first", 3), ("2018 年上半年迟到率最高的州", ["state"], "low_first", 1),

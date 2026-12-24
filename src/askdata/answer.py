@@ -116,15 +116,26 @@ def notes(intent, columns, rows, lang):
         out.append(f"2018 年的数据只完整到 8 月，9 月以后只有 {data['late_orders']} 单。" if lang == "zh"
                    else f"Data for 2018 is complete only up to August; there are {data['late_orders']} orders after that.")
     small = data["small_sample"]
+    keys = columns[:columns.index(intent["metrics"][0])]
     for m in (config.metric(x) for x in intent["metrics"]):
         base = base_column(m)
-        if base and base in columns:
-            thin = sum(1 for r in rows if (r[columns.index(base)] or 0) < small)
-            if thin:
-                if lang == "zh":
-                    out.append(f"{m['zh']}：有 {thin} 行的样本不到 {small} 个，数字不稳，别当真。")
-                else:
-                    out.append(f"{m['en']}: {thin} row(s) rest on fewer than {small} cases, so the figure is unstable.")
+        if not base or base not in columns:
+            continue
+        thin = [r for r in rows if (r[columns.index(base)] or 0) < small]
+        if not thin:
+            continue
+        unit = ("条评价", "reviews") if base == "reviews" else ("单", "orders")
+        count = lambda r: fixed(r[columns.index(base)] or 0, 0)
+        if not keys:
+            out.append(f"{m['zh']}：只有 {count(thin[0])} {unit[0]}，样本太少，数字不稳。" if lang == "zh"
+                       else f"{m['en']}: only {count(thin[0])} {unit[1]}, too few for a stable figure.")
+            continue
+        name = lambda r: " ".join(key_label(k, r[i], lang) for i, k in enumerate(keys))
+        listed = [f"{name(r)} {count(r)} {unit[0]}" if lang == "zh" else f"{name(r)} {count(r)} {unit[1]}" for r in thin[:3]]
+        if lang == "zh":
+            out.append(f"{m['zh']}：样本太少，数字不稳的有{spaced('、'.join(listed))}{f'，共 {len(thin)} 组' if len(thin) > 3 else ''}。")
+        else:
+            out.append(f"{m['en']}: too few cases for a stable figure: {', '.join(listed)}{f' ({len(thin)} groups in all)' if len(thin) > 3 else ''}.")
     return out
 
 

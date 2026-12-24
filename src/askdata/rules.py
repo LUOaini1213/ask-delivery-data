@@ -12,6 +12,9 @@ import unicodedata
 from . import config, timewords
 
 CJK = "\u4e00-\u9fff"
+EN_MONTHS = "|".join(sorted(timewords.EN_MONTH, key=len, reverse=True))
+EN_PART = rf"{EN_MONTHS}|q[1-4]|h[12]"
+MONTH_RANGE = rf"(?<![a-z])({EN_PART}) ?[-\u2013] ?({EN_PART})(?![a-z0-9])"  # Feb-May 是从二月到五月，Q1-Q2 是两个季度连着
 TOP_CN = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 TOP_EN = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 TOP_PATTERNS = [
@@ -20,7 +23,7 @@ TOP_PATTERNS = [
     (r"(?:倒数|垫底的?)第?(\d{1,2}|[一二两三四五六七八九十])", "low"),
     (r"(?:后|末)(\d{1,2}|[一二两三四五六七八九十])(?=名|位)", "low"),
     (r"(?<![a-z0-9])bottom (\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)(?![a-z0-9])", "low"),
-    (r"(\d{1,2}|[二两三四五六七八九十])个(?:州|大区|地区|区域|品类|类别|大类|月份|季度)", None),
+    (r"(\d{1,2}|[二两三四五六七八九十])个(?:州|大区|地区|区域|品类|类别|大类|商品|系列|月份|季度)", None),
     (r"(?<![a-z0-9])(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten) (?:[a-z]+ )?(?:states|regions|months|categories|product groups|product categories)(?![a-z])", None),
 ]
 
@@ -30,6 +33,7 @@ def normalise(text):
     text = unicodedata.normalize("NFKC", text).lower()
     text = "".join(c for c in unicodedata.normalize("NFD", text) if not "\u0300" <= c <= "\u036f")
     text = unicodedata.normalize("NFC", text).replace("\u2019", "'")
+    text = re.sub(MONTH_RANGE, r"\1 to \2", text)
     text = re.sub(r"([a-z0-9])-(?=[a-z])", r"\1 ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return re.sub(f"(?<=[{CJK}]) | (?=[{CJK}])", "", text)
@@ -163,9 +167,12 @@ def read_rank(text, words):
 
 
 def joined(one, two, text):
-    """两个说法之间没有逗号、「和」、and，就是在说一件事。"""
+    """两个说法之间没有逗号、「和」、and，就是在说一件事。
+    「delivered orders」「签收订单」没带「多少、数」这些字时只是在说哪些订单，隔着逗号也算一件事。"""
     gap = text[min(one[1], two[1]):max(one[0], two[0])]
-    return not re.search(r"[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])", gap)
+    adjective = one[2] == "delivered_orders" and not re.search(r"多少|几|数|量|number|count|how many|volume", text[one[0]:one[1]])
+    apart = r"[和与及&+]|以及|(?<![a-z])and(?![a-z])" if adjective else r"[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])"
+    return not re.search(apart, gap)
 
 
 def pick_metrics(hits, text, used):

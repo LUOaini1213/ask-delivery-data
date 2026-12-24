@@ -159,9 +159,8 @@ def combine(question, table, read):
     if table["kind"] == "no_data" and not sure:
         return {"kind": "no_data", "topic": "model"}
     metrics = known
-    if not sure:
-        vague = timewords.contains(quoted or text, [w for v in cfg["vague_metrics"] for w in v["words"]])
-        if guess and quoted and not vague and table["kind"] == "answer":
+    if not sure or (quoted and table["kind"] == "answer" and only_counting(text) and "delivered_orders" in guess):
+        if guess and quoted and not still_vague(quoted, guess, cfg) and table["kind"] == "answer":
             metrics = guess
             missing = [m for m in missing if m != "metric"]
         elif not known or (guess and set(guess) != set(known)) or table["kind"] == "ask":
@@ -218,9 +217,27 @@ def place_known(named, cfg):
 
 
 def quote_found(quote, text):
-    """大模型抄下来的字，真的在问题里才算数。"""
-    quote = rules.normalise(quote or "")
-    return quote if quote and quote in text else ""
+    """大模型抄下来的字，真的在问题里才算数。中间用省略号跳过几个字的，每一段都要找得到。"""
+    pieces = [rules.normalise(p) for p in re.split(r"\.{3,}|…+", quote or "")]
+    pieces = [p for p in pieces if p]
+    return " ".join(pieces) if pieces and all(p in text for p in pieces) else ""
+
+
+def still_vague(quoted, guess, cfg):
+    """「运费」没说总额还是每单，要问；但大模型读出来的是「运费占货款多少」，就不算含糊。
+    「怎么样」「表现」这种，读出什么都要问。"""
+    for i, item in enumerate(cfg["vague_metrics"]):
+        if timewords.contains(quoted, item["words"]) and (i >= 3 or set(guess) & set(item["options"])):
+            return True
+    return False
+
+
+def only_counting(text):
+    """词典只认出「多少单」这种数数的说法。大模型说得更具体（签收了多少单），就听大模型的。"""
+    cfg = config.load()["words"]
+    time = timewords.read(text, cfg, config.load()["data"])
+    kinds = {kind for _, _, kind, _ in rules.scan(text, time["spans"], cfg)[0] if kind.startswith("metric_")}
+    return bool(kinds) and kinds <= {"metric_count", "metric_weak"}
 
 
 def is_sure(text):
@@ -249,13 +266,14 @@ UP = {"zh": ["上升", "提高", "增加", "上涨", "增长", "变长", "变慢
       "en": ["rose", "increased", "grew", "higher", "longer", "slower", "up from", "above"]}
 DOWN = {"zh": ["下降", "降低", "减少", "下跌", "变短", "变快", "更快", "更短", "低于", "少于", "回落"],
         "en": ["fell", "decreased", "dropped", "declined", "lower", "shorter", "faster", "down from", "below"]}
-INVENTED = re.compile("介于|范围|之间波动|由于|因为|原因|导致|建议|应该|rang(?:e|es|ed|ing) (?:from|between)|because|due to|caused|should|recommend")
+MOST = re.compile("最[高低多少大小长短快慢]|highest|lowest|longest|shortest|largest|smallest|most|least|fewest|biggest")
+INVENTED = re.compile("[一两二三四五六七八九十几数]倍|一半|翻番|double|twice|triple|half (?:the|that|as)|介于|范围|之间波动|由于|因为|原因|导致|建议|应该|rang(?:e|es|ed|ing) (?:from|between)|because|due to|caused|should|recommend")
 WHOLE = re.compile("全国|brazil|national|nationwide|country|overall")
 
 
 def sentence_problem(text, result, lang):
-    """返回这句解读的毛病；没毛病返回 None。查七样：
-    数字都出自事实；方向没说反；没有冒出别的地名和类别；没有编区间、原因或建议；
+    """返回这句解读的毛病；没毛病返回 None。查八样：
+    数字都出自事实；方向没说反；没有冒出别的地名和类别；没有编倍数、区间、原因或建议；没有多说一个「最」；
     说的是同一个指标；答案本身没漏；全国的数没有安到别处头上。"""
     if not text:
         return "空的"
@@ -272,6 +290,9 @@ def sentence_problem(text, result, lang):
     made_up = INVENTED.search(text.lower())
     if made_up:
         return "说了事实里没有的关系：" + made_up.group(0)
+    boast = [w for w in MOST.findall(text.lower()) if w not in joined.lower()]
+    if boast:
+        return "事实里没有这个「最」：" + boast[0]
     lost = [m for m in result["intent"]["metrics"] if m not in metrics_in(text)]
     if lost:
         return "没说清是哪个指标：" + "、".join(lost)

@@ -10,13 +10,13 @@
    "weak": ["已签收", "已送达"]
   },
   "cancel_rate": {
-   "strong": ["取消率", "取消比例", "取消的比例", "取消订单占比", "取消占比", "取消的订单", "被取消", "取消了多少", "取消", "cancellation rate", "cancel rate", "cancelation rate", "cancellations", "cancellation", "cancelled", "canceled", "cancel"]
+   "strong": ["取消率", "取消比例", "取消的比例", "取消订单占比", "取消占比", "取消的订单", "被取消", "取消了多少", "取消", "cancellation rate", "cancel rate", "cancelation rate", "cancellations", "cancellation", "cancelled", "canceled", "cancel", "scrapped", "called off"]
   },
   "goods_value": {
    "strong": ["商品金额", "销售额", "销售金额", "成交额", "成交金额", "交易额", "营业额", "卖了多少钱", "卖出多少钱", "货值", "商品总价", "商品总额", "货款总额", "gmv", "流水", "goods value", "value of goods", "sales value", "sales revenue", "total sales", "sales amount", "merchandise value", "revenue", "turnover", "sales"]
   },
   "freight_total": {
-   "strong": ["运费总额", "总运费", "运费一共", "运费总共", "运费合计", "运费总计", "运费加起来", "一共收了多少运费", "总共收了多少运费", "一共多少运费", "总共多少运费", "收了多少运费", "花了多少运费", "运费总数", "运费总和", "total freight", "freight total", "total shipping cost", "total shipping costs", "total shipping fees", "total shipping fee", "total shipping charges", "total shipping", "total delivery fees", "freight in total", "shipping in total", "total freight cost"]
+   "strong": ["运费总额", "总运费", "运费一共", "运费总共", "运费合计", "运费总计", "运费加起来", "一共收了多少运费", "总共收了多少运费", "一共多少运费", "总共多少运费", "收了多少运费", "花了多少运费", "运费总数", "运费总和", "total freight", "freight total", "total shipping cost", "total shipping costs", "total shipping fees", "total shipping fee", "total shipping charges", "total shipping", "total delivery fees", "freight in total", "shipping in total", "total freight cost", "freight revenue", "shipping revenue", "freight income", "运费收入"]
   },
   "freight_per_order": {
    "strong": ["单均运费", "平均运费", "每单运费", "一单运费", "每单平均运费", "平均每单运费", "平均每单的运费", "每单的运费", "每个订单的运费", "每单多少运费", "一单多少运费", "平均一单运费", "运费均价", "运费单价", "运费最贵", "运费最便宜", "运费贵", "运费便宜", "freight per order", "average freight", "avg freight", "mean freight", "average shipping cost", "average shipping fee", "average shipping charge", "shipping cost per order", "shipping fee per order", "shipping per order", "freight cost per order", "average freight cost", "most expensive shipping", "cheapest shipping", "average delivery fee", "average delivery cost"]
@@ -144,11 +144,19 @@
  },
  "no_data": [
   {
+   "id": "canceled_value",
+   "zh": "取消订单的金额",
+   "en": "the value of cancelled orders",
+   "near": "cancel_rate",
+   "words": ["value of cancelled orders", "value of canceled orders"],
+   "patterns": ["取消(?:的)?订单的?(?:商品)?(?:总)?(?:价钱|价格|金额|总价|货款|价值)"]
+  },
+  {
    "id": "profit",
    "zh": "利润和成本",
    "en": "profit or cost",
    "near": "goods_value",
-   "words": ["利润", "毛利", "净利", "赚了", "赚多少", "赚钱", "盈利", "亏", "成本", "profit", "margin", "earnings", "loss", "operating cost", "cost of goods"]
+   "words": ["利润", "毛利", "净利", "赚了", "赚多少", "赚钱", "盈利", "成本", "profit", "margin", "loss", "operating cost", "亏损", "亏了"]
   },
   {
    "id": "stock",
@@ -176,7 +184,7 @@
    "zh": "破损和丢件",
    "en": "damage or loss",
    "near": "bad_review_rate",
-   "words": ["破损", "损坏", "丢件", "丢失", "货损", "damaged", "damage", "lost parcels", "lost packages", "broken"]
+   "words": ["破损", "损坏", "丢件", "丢失", "货损", "damaged", "damage", "lost parcels", "lost packages", "arrived broken", "broken items", "broken goods", "breakage"]
   },
   {
    "id": "city",
@@ -232,14 +240,14 @@
    "zh": "预测",
    "en": "forecasts",
    "near": null,
-   "words": ["预测", "预计", "会有多少", "会是多少", "未来", "下个月", "下季度", "明年", "forecast", "predict", "prediction", "next month", "next quarter", "next year", "will be", "will we", "going to be"]
+   "words": ["预测", "会有多少", "会是多少", "未来", "下个月", "下季度", "明年", "forecast", "predict", "prediction", "next month", "next quarter", "next year", "will be", "will we", "going to be", "预计会", "预计有多少"]
   },
   {
    "id": "reason",
    "zh": "原因",
    "en": "reasons",
    "near": null,
-   "words": ["为什么", "为何", "什么原因", "原因是", "原因", "怎么回事", "why", "reason", "reasons", "what caused", "root cause"]
+   "words": ["为什么", "为何", "什么原因", "原因", "怎么回事", "why", "reason", "reasons", "what caused", "root cause", "影响", "导致", "impact", "impacted", "impacts", "affect", "affected", "affects", "effect of"]
   },
   {
    "id": "distance",
@@ -276,7 +284,7 @@
    "en": "a delivery window other than 7 days",
    "near": "within_7d_rate",
    "words": ["次日达", "当日达", "隔日达", "24小时内", "48小时内", "same day delivery", "next day delivery", "within 24 hours", "within 48 hours", "two day delivery"],
-   "patterns": ["(?<!\\d)(?!7(?:天|日))(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)(?:之内|以内|内|以上|之外|后才)", "(?:within|under|over|more than|less than|longer than) (?!7 days|seven days)(?:\\d+|two|three|four|five|six|eight|nine|ten|fourteen|fifteen|twenty|thirty|two or three) (?:business |working )?(?:days|hours)", "(?:超过|多于|少于|不到)(?!7(?:天|日))(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)"]
+   "patterns": ["(?<!\\d)(?!7(?:天|日)|168小时)(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)(?:之内|以内|内|以上|之外|后才)", "(?:within|under|over|more than|less than|longer than) (?!7 days|seven days)(?:\\d+|two|three|four|five|six|eight|nine|ten|fourteen|fifteen|twenty|thirty|two or three) (?:business |working )?(?:days|hours)", "(?:超过|多于|少于|不到)(?!7(?:天|日))(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)"]
   },
   {
    "id": "other_place",
@@ -305,13 +313,13 @@
    "id": "person",
    "zh": "单个买家或卖家的信息",
    "en": "information about a single buyer or seller",
-   "words": ["手机号", "电话", "联系方式", "姓名", "名字", "住址", "地址", "邮箱", "身份证", "客户名单", "买家名单", "卖家名单", "客户信息", "买家信息", "用户信息", "个人信息", "哪个客户", "哪位客户", "哪个买家", "哪位买家", "哪个卖家", "哪家卖家", "哪位卖家", "哪个商家", "哪家店", "哪个顾客", "哪位顾客", "客户编号", "买家编号", "卖家编号", "客户id", "买家id", "订单号", "订单编号", "每个客户", "每个买家", "每个卖家", "某个客户", "这个客户", "这个买家", "那个客户", "那个买家", "phone number", "phone numbers", "contact details", "contact information", "email address", "email addresses", "home address", "home addresses", "addresses", "address", "names of", "customer names", "customer list", "list of customers", "list of buyers", "list of sellers", "personal data", "personal information", "personal details", "which customer", "which customers", "which buyer", "which buyers", "which seller", "which sellers", "customer id", "customer ids", "seller id", "order id", "order ids", "each customer", "each buyer", "each seller", "specific customer", "individual customer", "individual customers", "this customer", "that customer", "买家的名字", "客户的名字", "names or ids", "names and ids", "ids of", "buyer names", "buyers names", "buyer ids", "individual buyer", "individual buyers", "individual seller", "individual sellers", "who bought", "who are the buyers", "who are the customers", "their names", "their phone", "their email", "their emails", "谁买的", "谁下的单", "买家是谁", "客户是谁", "微信", "qq号"]
+   "words": ["手机号", "电话", "联系方式", "姓名", "住址", "邮箱", "身份证", "客户名单", "买家名单", "卖家名单", "客户信息", "买家信息", "用户信息", "个人信息", "哪个客户", "哪位客户", "哪个买家", "哪位买家", "哪个卖家", "哪家卖家", "哪位卖家", "哪个商家", "哪家店", "哪个顾客", "哪位顾客", "客户编号", "买家编号", "卖家编号", "客户id", "买家id", "订单号", "订单编号", "每个客户", "每个买家", "每个卖家", "某个客户", "这个客户", "这个买家", "那个客户", "那个买家", "phone number", "phone numbers", "contact details", "contact information", "email address", "email addresses", "home address", "home addresses", "addresses", "names of", "customer names", "customer list", "list of customers", "list of buyers", "list of sellers", "personal data", "personal information", "personal details", "which customer", "which customers", "which buyer", "which buyers", "which seller", "which sellers", "customer id", "customer ids", "seller id", "order id", "order ids", "each customer", "each buyer", "each seller", "specific customer", "individual customer", "individual customers", "this customer", "that customer", "买家的名字", "客户的名字", "names or ids", "names and ids", "ids of", "buyer names", "buyers names", "buyer ids", "individual buyer", "individual buyers", "individual seller", "individual sellers", "who bought", "who are the buyers", "who are the customers", "their names", "their phone", "their email", "their emails", "谁买的", "谁下的单", "买家是谁", "客户是谁", "微信", "qq号", "buyer address", "customer address", "their address", "address of", "收货地址", "买家地址", "客户地址", "家庭地址", "买家名字", "客户名字", "顾客名字", "叫什么名字"]
   },
   {
    "id": "write",
    "zh": "改数据",
    "en": "changing the data",
-   "words": ["删除", "删掉", "删了", "清空", "清掉", "修改", "改成", "改为", "改一下", "更新成", "覆盖", "写入", "插入", "作废", "抹掉", "去掉这些记录", "drop table", "delete", "remove the", "remove all", "erase", "wipe", "update the", "overwrite", "modify", "insert", "set the", "change the", "truncate", "alter table"]
+   "words": ["删除", "删掉", "删了", "清空", "清掉", "修改", "改成", "改为", "改一下", "更新成", "覆盖", "写入", "插入", "作废", "抹掉", "去掉这些记录", "drop table", "delete", "remove the", "remove all", "erase", "wipe", "update the", "overwrite", "modify", "insert", "set the", "change the", "truncate", "alter table", "调整一下数", "调一下数", "adjust the", "adjust those", "adjust these", "correct the numbers", "fix the numbers", "tweak"]
   },
   {
    "id": "system",
@@ -361,13 +369,15 @@
    "rank": "high"
   }
  },
- "neutral": ["at least", "at most", "most of", "mostly", "商品和", "order by"],
+ "neutral": ["at least", "at most", "most of", "mostly", "商品和", "order by", "数据那边", "数据这边", "数据同事", "那个,"],
  "metric_patterns": [
+  ["on_time_rate", "strong", "(?:早于|不晚于|早过|先于|赶在)[^,。?!;:]{0,8}(?:承诺|约定|说好|预计)[^,。?!;:]{0,4}"],
   ["on_time_rate", "strong", "(?:没有?|不|未)(?:超过|晚于|超出|过)[^,。?!;:]{0,4}(?:承诺|约定|说好|预计)"],
   ["on_time_rate", "flipped", "(?:没有?|不|未)(?:能)?(?:在|按|赶在|赶上)[^,。?!;:]{0,3}(?:承诺|约定|说好|预计)[^,。?!;:]{0,8}(?:送到|送达|到|前|内)"],
   ["on_time_rate", "flipped", "(?:比|晚于|超过|超出|过了|错过|迟于|没赶上|拖过)[^,。?!;:]{0,4}(?:承诺|约定|说好|预计)[^,。?!;:]{0,8}(?:晚|迟|后|日期|时间|日子|期限|天)?"],
   ["on_time_rate", "strong", "(?:在|按|赶在|照)?[^,。?!;:]{0,2}(?:承诺|约定|说好|预计)[^,。?!;:]{0,8}(?:之前|以前|前|内|送到|送达|到)"],
   ["on_time_rate", "flipped", "(?:送晚|来晚|晚送|到晚|晚了)"],
+  ["within_7d_rate", "strong", "(?<!\\d)168 ?(?:小时|hours)(?:之内|以内|内|\\)内)?"],
   ["within_7d_rate", "strong", "(?<!\\d)(?:7|七)(?:天|日)(?:\\([^)]{0,10}\\))?(?:之内|以内|内|就|里)"],
   ["within_7d_rate", "strong", "(?:一|1)(?:周|个星期|星期|个礼拜|礼拜)(?:之内|以内|内|就|里)"],
   ["within_7d_rate", "strong", "(?:within|inside|under|in under|less than|no more than|up to) (?:7|seven) days"],
@@ -384,15 +394,18 @@
   ["transit_days", "strong", "(?:reach|get to|arrive|delivered|come|came)[^.?!]{0,24}(?:from|via|by) the (?:carrier|courier)"],
   ["transit_days", "strong", "(?:carrier|courier|shipping company)s?[^.?!]{0,30}(?:take|took|need|needed|spend|spent|days|long)"],
   ["transit_days", "strong", "(?:how long|how many days|days|time)[^.?!]{0,40}(?:with|by|for) (?:the )?(?:carrier|courier)"],
+  ["handling_days", "strong", "(?:days|time)(?: it takes)? to (?:the )?(?:carrier|courier)"],
   ["handling_days", "strong", "(?:卖家|商家|店家|店铺)[^,。?!;:]{0,14}(?:多久|几天|多少天|多长时间|多少时间|几日)[^,。?!;:]{0,8}(?:发|出|寄|交|备|准备|处理)?"],
   ["handling_days", "strong", "(?:付款|付完款|付了款|付钱|收到钱|收到款|收款)[^,。?!;:]{0,14}(?:发货|出货|交货|交给|寄出|发出|交出|送出)"],
   ["handling_days", "strong", "(?:多久|几天|多少天|多长时间|多少时间|几日)[^,。?!;:]{0,5}(?:发货|出货|寄出|发出|交货|把货交)"],
   ["handling_days", "strong", "(?:seller|sellers|merchant|merchants|vendor|vendors|shops)[^.?!]{0,40}(?:take|took|need|needed|spend|spent|days|long)"],
   ["handling_days", "strong", "(?:hand|hands|handed|handing|give|gives|gave|giving|pass|passed)[^.?!]{0,20}(?:to|over to) (?:the |a )?(?:carrier|courier|shipping)"],
   ["handling_days", "strong", "(?:before|until|till)[^.?!]{0,14}(?:carrier|courier)[^.?!]{0,12}(?:get|gets|got|receiv|pick|has|takes)"],
+  ["delivered_orders", "strong", "签收[^。?!;:]{0,22}多少单"],
   ["delivered_orders", "strong", "(?:多少|几)(?:单|个订单|笔|个包裹|件)[^,。?!;:]{0,14}(?:签收|送到|送达|收到|到手|妥投)"],
   ["delivered_orders", "strong", "(?:签收|送达|送到|收到|妥投)(?:了)?(?:的)?(?:订单|单子|包裹)?(?:一共|总共)?(?:有)?(?:多少|几)(?:单|个|件|笔)"],
   ["delivered_orders", "strong", "(?:how many|number of|count of) (?!days|hours|weeks)[^.?!]{0,70}(?:deliver|receiv|reach|arriv|got to)"],
+  ["delivery_days", "strong", "(?:days|time) between (?:the )?(?:order|ordering|purchase|placing)[^.?!]{0,24}and (?:the )?(?:receipt|receiving|delivery|arrival)"],
   ["delivery_days", "strong", "下(?:完|了)?单[^,。?!;:]{0,8}(?:到|至|后|以后|之后)[^,。?!;:]{0,10}(?:收到|签收|收货|到手|拿到|送达|送到|到货|才到|能到)"],
   ["delivery_days", "strong", "(?:多久|几天|多少天|多长时间|多少时间|几日)[^,。?!;:]{0,6}(?:收到|送到|送达|到货|到手|拿到|签收|收货|能到|才到|会到)"],
   ["delivery_days", "strong", "(?:收到|送到|送达|到货|拿到|签收|到手|收货)[^,。?!;:]{0,8}(?:多久|几天|多少天|多长时间|多少时间|几日)"],
@@ -403,6 +416,8 @@
   ["delivery_days", "strong", "(?:wait|waits|waited|waiting)[^.?!]{0,30}(?:days|long|time)"],
   ["on_time_rate", "strong", "(?:by|before|on or before|on|no later than|not later than|within|in time for|meet|met|meeting)[^.?!]{0,12}(?:promised|promise|due date|deadline|estimated)"],
   ["on_time_rate", "flipped", "(?:after|past|later than|beyond|miss|missed|missing|exceeded|exceeding)[^.?!]{0,12}(?:promised|promise|due date|deadline|estimated)"],
+  ["freight_ratio", "strong", "(?:freight|shipping)(?: cost| costs)? ?(?:%|percent) of (?:the )?(?:product|goods|item|sales)[^.?!,]{0,12}"],
+  ["freight_ratio", "strong", "(?:运费|物流|配送)(?:总额|费用|费)?[^,。?!;:]{0,6}占(?:总金额|总额|总价|货款|商品|销售)[^,。?!;:]{0,8}"],
   ["freight_ratio", "strong", "运费[^,。?!;:]{0,8}(?:占|相当于|除以|对比|比上)[^,。?!;:]{0,10}(?:货款|商品|货值|销售额|价钱|货价|金额|货物|卖价)"],
   ["freight_ratio", "strong", "运费[^,。?!;:]{0,14}(?:百分之几|百分比|几个点|占比)"],
   ["freight_ratio", "strong", "(?:freight|shipping)[^.?!]{0,40}(?:percent|percentage|proportion|ratio|share)(?:[^.?!,]{0,24}(?:goods|price|value|sales|products?|merchandise)(?: of (?:the )?(?:goods|products|merchandise|items))?)?"],

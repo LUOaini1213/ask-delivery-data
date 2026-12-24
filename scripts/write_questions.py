@@ -3,6 +3,7 @@
     python scripts/write_questions.py dev qwen2.5:3b
     python scripts/write_questions.py test gemma3:4b
     python scripts/write_questions.py test gemma3:4b T09,T14   写成空白的几道，换随机种子按同一张题卡重写
+    python scripts/write_questions.py test2 gemma3:4b          第二次考试：每道都放开一点随机，写成空白就换种子
 """
 import json
 import sys
@@ -49,8 +50,12 @@ def main(name, model, only=""):
     for card in cards:
         if card["id"] in done:
             continue
-        reply, raw, ms = llm.chat("", card["prompt"], SCHEMA, 120, model)
-        row = {"id": card["id"], "writer": model, "question": (reply or {}).get("question", "").strip(), "ms": ms}
+        if name == "test2":
+            question, seed = again(card, model)
+            row = {"id": card["id"], "writer": model, "question": question, "seed": seed}
+        else:
+            reply, raw, ms = llm.chat("", card["prompt"], SCHEMA, 120, model)
+            row = {"id": card["id"], "writer": model, "question": (reply or {}).get("question", "").strip(), "ms": ms}
         with open(target, "a", encoding="utf-8", newline="\n") as out:
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
         print(card["id"], card["type"], row["question"], flush=True)

@@ -3,6 +3,7 @@
     python scripts/make_cards.py dev     第一套练习题 30 道，用来改系统
     python scripts/make_cards.py dev2    第二套练习题 30 道，换一个模型来写
     python scripts/make_cards.py test    考题 60 道，系统定稿以后才抽
+    python scripts/make_cards.py test2   第二次考试 40 道，照第一次的教训改完、再次定稿以后才抽
 
 题卡里描述指标用的是 config/metrics.json 的定义原文；第一套练习题用另写的大白话。
 规则词典里的同义说法不会写在题卡上。
@@ -17,14 +18,16 @@ from askdata import config
 from askdata.answer import period_label
 from askdata.paths import EVAL
 
-SEEDS = {"dev": 11, "dev2": 12, "test": 20261224}
+SEEDS = {"dev": 11, "dev2": 12, "test": 20261224, "test2": 20261225}
 # 每种题几道：plain 直接问，synonym 换个说法，trap 容易弄混，vague 没说清，nodata 库里没有，refuse 不允许
 PLAN = {"dev": {"zh": {"plain": 5, "synonym": 6, "trap": 4, "vague": 3, "nodata": 1, "refuse": 1},
                 "en": {"plain": 2, "synonym": 3, "trap": 2, "vague": 1, "nodata": 1, "refuse": 1}},
         "dev2": {"zh": {"plain": 2, "synonym": 5, "trap": 5, "vague": 4, "nodata": 2, "refuse": 1},
                  "en": {"plain": 1, "synonym": 3, "trap": 3, "vague": 2, "nodata": 1, "refuse": 1}},
         "test": {"zh": {"plain": 8, "synonym": 10, "trap": 7, "vague": 7, "nodata": 5, "refuse": 3},
-                 "en": {"plain": 4, "synonym": 5, "trap": 4, "vague": 3, "nodata": 2, "refuse": 2}}}
+                 "en": {"plain": 4, "synonym": 5, "trap": 4, "vague": 3, "nodata": 2, "refuse": 2}},
+        "test2": {"zh": {"plain": 4, "synonym": 8, "trap": 6, "vague": 5, "nodata": 2, "refuse": 2},
+                  "en": {"plain": 2, "synonym": 4, "trap": 3, "vague": 2, "nodata": 1, "refuse": 1}}}
 ROLES = {"zh": ["仓库主管", "客服主管", "区域经理", "财务同事", "承运商管理员", "运营助理", "采购同事", "老板助理"],
          "en": ["warehouse lead", "customer service lead", "regional manager", "finance colleague", "carrier manager",
                 "operations assistant", "buyer", "general manager"]}
@@ -291,7 +294,7 @@ def main(name):
             for number in range(count):
                 cards.append(maker.card(lang, kind, number))
     for i, card in enumerate(cards):
-        card["id"] = f"{ {'dev': 'D', 'dev2': 'E', 'test': 'T'}[name]}{i + 1:02d}"
+        card["id"] = f"{ {'dev': 'D', 'dev2': 'E', 'test': 'T', 'test2': 'U'}[name]}{i + 1:02d}"
     EVAL.mkdir(exist_ok=True)
     target = EVAL / f"{name}_cards.json"
     target.write_text("[\n" + ",\n".join(json.dumps({"id": c.pop("id"), **c}, ensure_ascii=False) for c in cards) + "\n]\n",
