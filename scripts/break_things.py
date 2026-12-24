@@ -18,15 +18,15 @@ TARGET = ROOT / "results" / "broken_on_purpose.json"
 
 # 文件、改坏了什么、原来的写法、改坏的写法、该由哪个测试抓到
 CASES = [
-    ("sql/03_fact_orders.sql", "准时率比钟点，不比日期", "CAST(CAST(o.received_at AS DATE) <= CAST(o.promised_at AS DATE) AS INTEGER)", "CAST(o.received_at <= o.promised_at AS INTEGER)", "test_mart"),
-    ("sql/03_fact_orders.sql", "刚好 7 天的不算 7 天内", "<= 7 * 86400", "< 7 * 86400", "test_mart"),
-    ("sql/03_fact_orders.sql", "3 星也算差评", "review_score <= 2", "review_score <= 3", "test_mart"),
-    ("sql/03_fact_orders.sql", "取消了但有签收时间的也算签收", "order_status = 'delivered' AND received_at IS NOT NULL", "received_at IS NOT NULL", "test_mart"),
-    ("sql/03_fact_orders.sql", "先后记反的也算备货天数", "o.delivered AND o.picked_up_at >= o.paid_at", "o.delivered", "test_mart"),
+    ("sql/03_fact_orders.sql", "准时率比钟点，不比日期", "CAST(CAST(o.received_at AS DATE) <= CAST(o.promised_at AS DATE) AS INTEGER)", "CAST(o.received_at <= o.promised_at AS INTEGER)", "test_orders"),
+    ("sql/03_fact_orders.sql", "刚好 7 天的不算 7 天内", "<= 7 * 86400", "< 7 * 86400", "test_orders"),
+    ("sql/03_fact_orders.sql", "3 星也算差评", "review_score <= 2", "review_score <= 3", "test_orders"),
+    ("sql/03_fact_orders.sql", "取消了但有签收时间的也算签收", "order_status = 'delivered' AND received_at IS NOT NULL", "received_at IS NOT NULL", "test_orders"),
+    ("sql/03_fact_orders.sql", "先后记反的也算备货天数", "o.delivered AND o.picked_up_at >= o.paid_at", "o.delivered", "test_orders"),
     ("sql/03_fact_orders.sql", "按最便宜的商品定类别", "first(product_id ORDER BY price DESC", "first(product_id ORDER BY price ASC", "test_mart"),
     ("sql/04_daily.sql", "没有商品明细的订单也进单均运费的分母", "count(goods_value)    ", "count(*)              ", "test_mart"),
     ("src/askdata/sqlgen.py", "丢掉大区筛选", 'if intent["regions"]:', "if False:", "test_sql"),
-    ("src/askdata/sqlgen.py", "排名方向反了", '"DESC" if intent["order"] == "high_first" else "ASC"', '"ASC" if intent["order"] == "high_first" else "DESC"', "test_score test_rules test_parity"),
+    ("src/askdata/sqlgen.py", "排名方向反了", '"DESC" if intent["order"] == "high_first" else "ASC"', '"ASC" if intent["order"] == "high_first" else "DESC"', "test_answer"),
     ("src/askdata/sqlgen.py", "名单以外的州也放行", "if any(v not in allowed for v in clean[key]):", "if False:", "test_sql"),
     ("src/askdata/sqlgen.py", "不存在的日期也放行", "if not real_date(start) or not real_date(end) or start > end:", "if start > end:", "test_sql"),
     ("src/askdata/timewords.py", "季度算错一个月", 'atom["q"] * 3 - 2, atom["q"] * 3', 'atom["q"] * 3 - 1, atom["q"] * 3', "test_time"),
@@ -54,7 +54,7 @@ CASES = [
     ("src/askdata/score.py", "多问一句也算对", 'return "多问了一句", False, False', 'return "多问了一句", True, False', "test_score"),
     ("web/src/engine.js", "网页丢掉商品类别筛选", "if (okCategory && !okCategory[cube.category[i]]) continue;", "", "test_parity"),
     ("web/src/cube.js", "网页的星期差一天", "date.getUTCDay() || 7", "date.getUTCDay() + 1", "test_parity"),
-    ("config/words.json", "「备货」的词条被清空", '"平均备货天数", "备货天数", "备货时长", "备货时间", "备货", ', "", "test_parity test_rules"),
+    ("config/words.json", "「备货」的词条被清空", '"平均备货天数", "备货天数", "备货时长", "备货时间", "备货", ', "", "test_rules"),
     ("README.md", "说明里的数字被手改", None, None, "test_docs"),
     ("research/cells.json", "调研少了一处出处", None, None, "test_docs"),
 ]
@@ -87,8 +87,8 @@ def run_tests(folder, names):
     files = [f"tests/{n}.py" for n in names.split()]
     done = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *files], cwd=folder,
                           capture_output=True, text=True, encoding="utf-8", errors="replace")
-    failed = re.search(r"FAILED (\S+)|ERROR (\S+)", done.stdout)
-    return done.returncode, (failed.group(1) or failed.group(2)) if failed else ""
+    failed = re.search(r"(?:FAILED|ERROR) (tests/\w+\.py(?:::\w+)?)", done.stdout)
+    return done.returncode, failed.group(1) if failed else ""
 
 
 def count_tests():

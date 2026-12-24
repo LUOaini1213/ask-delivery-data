@@ -56,6 +56,19 @@ def test_either_reading_counts_when_the_wording_allows_both():
     assert verdict(g, gave([[15]])) == "答对" and verdict(g, gave([["SP", 10], ["RJ", 5]])) == "答对"
 
 
+def test_empty_groups_are_optional_but_extra_groups_are_not():
+    g = gold([(["SP"], [10]), (["RR"], [0])], by=["state"])
+    assert verdict(g, gave([["SP", 10]])) == "答对" and verdict(g, gave([["SP", 10], ["RR", 0]])) == "答对"
+    assert verdict(g, gave([["SP", 10], ["RJ", 3]])) == "给了错的数"
+
+
+def test_a_number_outside_the_metric_list_may_be_given_or_declined():
+    g = {**gold([([], [500.0])], metric="canceled_goods_value"), "may_decline": True}
+    assert score.judge(g, gave([[500.0]])) == ("答对", True, False)
+    assert score.judge(g, {"kind": "no_data"}) == ("说没有，也对", True, False)
+    assert score.judge(g, gave([[900.0]])) == ("给了错的数", False, True)
+
+
 def test_ranking_checks_name_number_and_order():
     rows = [(["RR"], [30.8]), (["AM"], [29.6]), (["PA"], [28.5])]
     g = gold(rows, metric="delivery_days", by=["state"], order="high_first", top=1)

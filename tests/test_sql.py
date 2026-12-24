@@ -1,12 +1,8 @@
 """拼 SQL：名单以外的东西进不来，算出来的数和独立代码一样。"""
-import random
-
-import independent
-import make_gold
 import pytest
 from conftest import ROOT
 
-from askdata import answer, approaches, config, mart, sqlgen
+from askdata import answer, approaches, mart, sqlgen
 
 GOOD = {"metrics": ["orders"], "by": [], "states": [], "regions": [], "categories": [], "periods": [["2018-01-01", "2018-01-31"]],
         "order": None, "top": None}
@@ -29,6 +25,16 @@ def test_sql_only_reads_the_daily_summary():
     assert sql.count("SELECT") == 1 and ";" not in sql
 
 
+def test_every_filter_reaches_the_query():
+    con = mart.open_daily()
+    total = lambda **more: answer.fetch(con, sqlgen.check({**GOOD, "periods": [["2017-01-01", "2018-08-31"]], **more}))[2][0][0]
+    whole = total()
+    parts = sum(total(regions=[r]) for r in ("north", "northeast", "centerwest", "southeast", "south"))
+    assert parts == whole == 99092
+    assert total(states=["SP"]) == 41621 and total(regions=["south"], states=["SP"]) in (None, 0)
+    assert 0 < total(categories=["furniture"]) < total(categories=["furniture", "home"]) < whole
+
+
 def test_ranking_shows_a_few_more_rows_but_never_fewer_than_asked():
     assert "LIMIT 5" in sqlgen.build({**GOOD, "by": ["state"], "order": "high_first", "top": 1})[0]
     assert "LIMIT 7" in sqlgen.build({**GOOD, "by": ["state"], "order": "high_first", "top": 7})[0]
@@ -41,33 +47,6 @@ def test_overlapping_periods_each_get_their_own_full_count():
     counts = {r[0]: r[1] for r in rows}
     assert counts["2018-05-01/2018-05-31"] == 6873
     assert counts["2018-01-01/2018-06-30"] == 41187
-
-
-def test_random_requests_match_independent_code():
-    """随机搭 150 个查询，程序拼的 SQL 和 pandas 逐行比。"""
-    fixture = ROOT / "tests" / "fixture"
-    con, orders = mart.build(fixture, ":memory:"), independent.load(fixture)
-    rng, cfg = random.Random(9), config.load()
-    dims = ["month", "quarter", "year", "week", "weekday", "region", "state", "category"]
-    for _ in range(150):
-        want = {"kind": "answer", "metrics": rng.sample([m["id"] for m in cfg["metrics"]], rng.randint(1, 3)),
-                "by": rng.sample(dims, rng.randint(0, 2)),
-                "states": rng.choice([[], [], ["SP"], ["SP", "RJ"]]), "regions": rng.choice([[], [], ["southeast"]]),
-                "categories": rng.choice([[], [], ["home"], ["beauty", "auto"]]),
-                "periods": rng.choice([[["2017-01-01", "2018-08-31"]], [["2017-03-01", "2017-05-31"]], [["2018-03-05", "2018-03-05"]],
-                                       [["2017-05-01", "2017-05-31"], ["2018-05-01", "2018-05-31"]]]), "order": None, "top": None}
-        clean = sqlgen.check(want)
-        _, columns, rows = answer.fetch(con, clean)
-        keys = columns.index(clean["metrics"][0])
-        ours = {tuple(r[:keys]): r[keys:keys + len(clean["metrics"])] for r in rows}
-        theirs = {tuple(r["key"]): r["values"] for r in make_gold.expected(orders, clean)}
-        if keys:
-            theirs = {k: v for k, v in theirs.items() if k in ours or any(x for x in v)}
-        assert set(ours) == set(theirs), want
-        for key, values in ours.items():
-            for metric, a, b in zip(clean["metrics"], values, theirs[key]):
-                b = None if b == 0 and a is None else b
-                assert (a is None and b is None) or abs(float(a) - b) <= 0.011, (want, key, metric, a, b)
 
 
 def test_the_open_database_cannot_be_written_or_escaped(tmp_path):

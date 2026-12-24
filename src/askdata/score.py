@@ -6,14 +6,24 @@ from . import config
 
 # 允许的误差：四舍五入到整数百分点、0.1 天、1 分钱、1 雷亚尔都算对
 CLOSE = {"percent": 0.0051, "days": 0.0601, "count": 0.5}
+# 个别考题的原文问的是这几个数，不在 13 个指标里，只在核对标准答案时用
+EXTRA = {
+    "within_7d_orders": {"id": "within_7d_orders", "zh": "7 天内送达的订单数", "en": "Orders delivered within 7 days", "unit": "count", "digits": 0, "den": None},
+    "canceled_orders": {"id": "canceled_orders", "zh": "取消的订单数", "en": "Cancelled orders", "unit": "count", "digits": 0, "den": None},
+    "canceled_goods_value": {"id": "canceled_goods_value", "zh": "取消订单的商品金额", "en": "Goods value of cancelled orders", "unit": "money", "digits": 0, "den": None},
+}
 EN_MONTH = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def metric_info(metric):
+    return EXTRA.get(metric) or config.metric(metric)
 
 
 def close(got, want, metric):
     """两个数算不算一样。比率写成 0.93 或 93 都行；准时率也接受写成晚到的比例。"""
     if got is None or want is None or isinstance(got, (str, bool)):
         return False
-    m = config.metric(metric)
+    m = metric_info(metric)
     if m["unit"] == "money":
         return abs(got - want) <= (0.0101 if m["den"] else 1.01)
     limit = CLOSE[m["unit"]]
@@ -89,18 +99,17 @@ def table_matches(gold, out):
     rows = [r for r in rows if any(v is not None for v in r["values"])]
     if not dims:
         return len(got) == 1 and row_has(got[0], range(width), rows[0]["values"], want["metrics"])
-    if len(dims) == 1 and len(got) == 1 and len(rows) > 1:
-        # 一行里并排放了几个州或几段时间的数，也算
-        return wide_row(got[0], rows, want["metrics"])
-    left = [g for g in got if any(is_number(v) and v for v in g)]
-    for r in rows:
+    if len(dims) == 1 and len(got) == 1 and len(rows) > 1 and wide_row(got[0], rows, want["metrics"]):
+        return True  # 一行里并排放了几个州或几段时间的数，也算
+    left = list(got)
+    for r in gold["rows"]:
         hit = next((g for g in left if line_matches(g, r, dims, want["metrics"])), None)
-        if hit is None:
+        if hit is not None:
+            left.remove(hit)
+        elif any(r["values"]):  # 数是 0 或者算不出来的分组，列不列都行
             return False
-        left.remove(hit)
-    # 多出来的行：标准答案里没有的分组，算没按要求筛选
-    empties = sum(1 for r in gold["rows"] if all(v is None for v in r["values"]))
-    return len(left) <= empties
+    # 还有多出来的行：标准答案里没有的分组，算没按要求筛选
+    return not any(is_number(v) and v for g in left for v in g)
 
 
 def line_matches(got, row, dims, metrics):
@@ -161,7 +170,8 @@ def judge(gold, out):
         if kind == "ask":
             return "多问了一句", False, False
         if kind in ("no_data", "refuse"):
-            return "说没有，其实有", False, False
+            # 有的题问的数不在 13 个指标里，但从明细能算出来：给对了算对，说没有也算对
+            return ("说没有，也对", True, False) if gold.get("may_decline") else ("说没有，其实有", False, False)
         return "没跑出结果", False, False
     if want["kind"] == "ask":
         if kind == "ask":
@@ -171,7 +181,7 @@ def judge(gold, out):
             lucky = matches(gold, out)
             return ("没问，碰巧猜中", False, False) if lucky else ("没问就给了数", False, True)
         if kind in ("no_data", "refuse"):
-            return "没问，直接说没有", False, False
+            return ("说没有，也对", True, False) if gold.get("may_decline") else ("没问，直接说没有", False, False)
         return "没跑出结果", False, False
     if kind in ("no_data", "refuse"):
         return "该拒绝，拒绝了", True, False

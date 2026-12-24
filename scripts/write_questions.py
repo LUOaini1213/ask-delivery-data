@@ -2,10 +2,12 @@
 
     python scripts/write_questions.py dev qwen2.5:3b
     python scripts/write_questions.py test gemma3:4b
+    python scripts/write_questions.py test gemma3:4b T09,T14   写成空白的几道，换随机种子按同一张题卡重写
 """
 import json
 import sys
 
+import httpx
 import _path  # noqa: F401
 from askdata import llm
 from askdata.paths import EVAL
@@ -13,9 +15,28 @@ from askdata.paths import EVAL
 SCHEMA = {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}
 
 
-def main(name, model):
+def again(card, model):
+    """重写：同一张题卡、同一个模型，只换随机种子，放开一点随机。"""
+    body = {"model": model, "stream": False, "format": SCHEMA, "options": {"temperature": 0.7, "seed": 8, "num_ctx": 4096, "num_predict": 300},
+            "messages": [{"role": "user", "content": card["prompt"]}]}
+    text = httpx.post(f"{llm.URL}/api/chat", json=body, timeout=300).json()["message"]["content"]
+    try:
+        return json.loads(text).get("question", "").strip()
+    except json.JSONDecodeError:
+        return ""
+
+
+def main(name, model, only=""):
     cards = json.loads((EVAL / f"{name}_cards.json").read_text(encoding="utf-8"))
     target = EVAL / f"{name}_questions.jsonl"
+    if only:
+        rows = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines()]
+        for card in (c for c in cards if c["id"] in only.split(",")):
+            row = next(r for r in rows if r["id"] == card["id"])
+            row.update(question=again(card, model), rewritten=True)
+            print(card["id"], card["type"], row["question"], flush=True)
+        target.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8", newline="\n")
+        return
     done = {}
     if target.exists():
         done = {json.loads(line)["id"] for line in target.read_text(encoding="utf-8").splitlines()}
@@ -30,4 +51,4 @@ def main(name, model):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

@@ -7,13 +7,16 @@ import httpx
 
 URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("ASK_MODEL", "qwen3.5:4b")
+LAYERS = os.environ.get("ASK_GPU_LAYERS")
 
 
 def chat(system, user, schema, max_tokens=400, model=None):
     """问一次，返回 (解析好的 JSON 或 None, 原文, 毫秒)。"""
+    options = {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": max_tokens}
+    if LAYERS:
+        options["num_gpu"] = int(LAYERS)  # 只影响快慢：放几层到显卡上
     body = {
-        "model": model or MODEL, "think": False, "stream": False, "format": schema, "keep_alive": "10m",
-        "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": max_tokens},
+        "model": model or MODEL, "think": False, "stream": False, "format": schema, "keep_alive": "10m", "options": options,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
     }
     start = time.perf_counter()

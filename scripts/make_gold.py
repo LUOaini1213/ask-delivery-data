@@ -53,6 +53,8 @@ def main(name):
             row["meant"] = target
         if item.get("also"):  # 原文还有别的读法也说得通，也算对
             row["also"] = [{"meant": other, "rows": expected(orders, other)} for other in item["also"]]
+        if item.get("may_decline"):
+            row["may_decline"] = True
         gold.append(row)
     target = ROOT / "eval" / f"{name}_gold.json"
     target.write_text("[\n" + ",\n".join(json.dumps(g, ensure_ascii=False) for g in gold) + "\n]\n", encoding="utf-8", newline="\n")

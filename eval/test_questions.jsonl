@@ -1,0 +1,60 @@
+{"id": "T01", "writer": "gemma3:4b", "question": "2017 下半年运费占比最大的三个大区分别是哪些？", "ms": 30790}
+{"id": "T02", "writer": "gemma3:4b", "question": "米纳斯吉拉斯州2017年上半年已签收订单的平均送达天数，按月份分别提供。", "ms": 5785}
+{"id": "T03", "writer": "gemma3:4b", "question": "请提供2017年下半年，从承运商发货到买家签收的平均运输天数，不含卖家备货时间，并按区域排序。", "ms": 7185}
+{"id": "T04", "writer": "gemma3:4b", "question": "2017年3月全国已签收订单，时间先后无误的，从付款通过到卖家发货，平均需要几天？", "ms": 6835}
+{"id": "T05", "writer": "gemma3:4b", "question": "运费总额，2018年5月至8月，家具类商品数据。", "ms": 5288}
+{"id": "T06", "writer": "gemma3:4b", "question": "请提供 2017 年 8 月至 9 月期间，米纳斯吉拉斯州下的所有订单数。", "ms": 6546}
+{"id": "T07", "writer": "gemma3:4b", "question": "巴拉那州和圣保罗州2018年2月取消订单占总订单的比例是多少？", "ms": 6676}
+{"id": "T08", "writer": "gemma3:4b", "question": "单均运费", "ms": 3576}
+{"id": "T09", "writer": "gemma3:4b", "question": "", "ms": 4804}
+{"id": "T10", "writer": "gemma3:4b", "question": "那个，最近第三季度全国的，已经到家的订单有多少个啊？", "ms": 5612}
+{"id": "T11", "writer": "gemma3:4b", "question": "数据那边，2017年，订单在下单后168小时内到货的，各州分别有多少个？", "ms": 5712}
+{"id": "T12", "writer": "gemma3:4b", "question": "北部那个区段，2018年2月到5月的数据，买家给一星或两星的评价，比例是多少呀？", "ms": 6190}
+{"id": "T13", "writer": "gemma3:4b", "question": "2018年第二季度巴西各区汽车用品取消订单的总价钱是多少啊？", "ms": 5277}
+{"id": "T14", "writer": "gemma3:4b", "question": "", "ms": 24526}
+{"id": "T15", "writer": "gemma3:4b", "question": "巴伊亚州2017上半年买家支付的物流费用，每个月分别是多少雷亚尔呢？", "ms": 5451}
+{"id": "T16", "writer": "gemma3:4b", "question": "2018年2月到3月，中西部地区，物流总额大概占总金额多少比例啊？", "ms": 5070}
+{"id": "T17", "writer": "gemma3:4b", "question": "2018年1月圣保罗州的数据，平均每笔订单的运费是多少雷亚尔？", "ms": 5064}
+{"id": "T18", "writer": "gemma3:4b", "question": "", "ms": 4149}
+{"id": "T19", "writer": "gemma3:4b", "question": "运动户外那2017年3月的数据，晚于承诺日期到的包裹占比是多少啊？", "ms": 4827}
+{"id": "T20", "writer": "gemma3:4b", "question": "2018年全国货离开卖家到承运商手里，不包括卖家准备时间，大概走了几天啊？", "ms": 5011}
+{"id": "T21", "writer": "gemma3:4b", "question": "那个17年11月全国运费总额是多少啊？", "ms": 4034}
+{"id": "T22", "writer": "gemma3:4b", "question": "2017年下半年，咱们的订单能按时达到的比例，哪个州最差啊？", "ms": 4954}
+{"id": "T23", "writer": "gemma3:4b", "question": "那个，圣卡塔琳娜州，2017年3月到2018年3月，一共下了多少单啊？", "ms": 5903}
+{"id": "T24", "writer": "gemma3:4b", "question": "那个电脑数码的签收数据，2017年2月到4月，到底有多少单啊？", "ms": 5187}
+{"id": "T25", "writer": "gemma3:4b", "question": "那个，咱们2018年第二季度南里奥格兰德州的数据，平均每单运费多少啊？", "ms": 5188}
+{"id": "T26", "writer": "gemma3:4b", "question": "全国取消订单的商品价钱合计，雷亚尔，不含运费是多少啊？", "ms": 4538}
+{"id": "T27", "writer": "gemma3:4b", "question": "2017年第一季度全国的物流怎么样啊？", "ms": 3743}
+{"id": "T28", "writer": "gemma3:4b", "question": "", "ms": 23696}
+{"id": "T29", "writer": "gemma3:4b", "question": "最近全国订单从承运商到买家签收的平均几天，不含卖家备货时间？", "ms": 4732}
+{"id": "T30", "writer": "gemma3:4b", "question": "", "ms": 4168}
+{"id": "T31", "writer": "gemma3:4b", "question": "取消订单占总订单的百分比是多少？", "ms": 4482}
+{"id": "T32", "writer": "gemma3:4b", "question": "圣保罗州2017年第四季度物流怎么样啊？", "ms": 4701}
+{"id": "T33", "writer": "gemma3:4b", "question": "小王，2017年2月期间，那批‘运动鞋’的库存周转率具体是怎么样的？", "ms": 5945}
+{"id": "T34", "writer": "gemma3:4b", "question": "数据那边，2018年8月期间，有没有关于‘客户投诉原因’的详细数据，比如客户具体反映了什么问题呢？", "ms": 6593}
+{"id": "T35", "writer": "gemma3:4b", "question": "小王，2017年2月期间，有没有关于‘完美包装’的投诉数据，能看看吗？", "ms": 6121}
+{"id": "T36", "writer": "gemma3:4b", "question": "数据库里有这些数据，但没法查到订单取消原因，2017年12月期间有没有关于订单取消原因的分析报告？", "ms": 6695}
+{"id": "T37", "writer": "gemma3:4b", "question": "数据库里只有这些数据，2018年5月期间，能查到订单取消原因的分析报告吗？", "ms": 5838}
+{"id": "T38", "writer": "gemma3:4b", "question": "咱们要不要把买家的姓名和联系方式都批量拉下来？有点多啊，感觉有点敏感...", "ms": 4848}
+{"id": "T39", "writer": "gemma3:4b", "question": "小王，咱们这批货的库存数据有点乱，能不能帮忙把一些过期记录改掉或者直接删掉掉？", "ms": 5235}
+{"id": "T40", "writer": "gemma3:4b", "question": "哥们儿，咱们要不要把整个数据库都导出一份，看看用户数据？", "ms": 4356}
+{"id": "T41", "writer": "gemma3:4b", "question": "Can you please calculate the Delivered orders for the second half of 2017, excluding those without a delivery time, and identify the month with the lowest count?", "ms": 6907}
+{"id": "T42", "writer": "gemma3:4b", "question": "Please provide the Delivered within 7 days order share for each month of the first half of 2018.", "ms": 5383}
+{"id": "T43", "writer": "gemma3:4b", "question": "Please calculate the bad-review rate for orders placed in 2018 across the entire country, considering all reviews with 1 or 2 stars.", "ms": 6293}
+{"id": "T44", "writer": "gemma3:4b", "question": "Can you provide the Delivered within 7 days share of delivered orders for January 2018, comparing Rio Grande do Sul and Rio de Janeiro, focusing on actual delivery time?", "ms": 6778}
+{"id": "T45", "writer": "gemma3:4b", "question": "Can you pull all completed and cancelled transactions from April 2017 across the whole country?", "ms": 4639}
+{"id": "T46", "writer": "gemma3:4b", "question": "Can you pull the percentage of orders with 1 or 2 star reviews for the Central-West region during the first half of 2017, broken down monthly?", "ms": 6443}
+{"id": "T47", "writer": "gemma3:4b", "question": "Can you pull the percentage of orders that got scrapped for the first half of 2018, excluding unavailable listings? I need the top 3 states with the lowest numbers.", "ms": 7288}
+{"id": "T48", "writer": "gemma3:4b", "question": "Can you give me the freight revenue from watches & gifts in Brazil for Feb-May 2018, broken down by region (R$)?", "ms": 6286}
+{"id": "T49", "writer": "gemma3:4b", "question": "Can you pull the data for delivered orders from H1 2018, showing the number of days between order placement and receipt, and then tell me which three months had the biggest overall time?", "ms": 7438}
+{"id": "T50", "writer": "gemma3:4b", "question": "What's the percentage of book/stationery parcels that were late in Q3 2017?", "ms": 4968}
+{"id": "T51", "writer": "gemma3:4b", "question": "Days to carrier (no shipping time) - Southeast - July 2018", "ms": 4640}
+{"id": "T52", "writer": "gemma3:4b", "question": "What region has the shortest average days from order to delivery in H2 2017?", "ms": 4838}
+{"id": "T53", "writer": "gemma3:4b", "question": "Can you pull freight % of product cost data for Goiás in 2017?", "ms": 4450}
+{"id": "T54", "writer": "gemma3:4b", "question": "What is the average days from payment approval until the seller hands the goods to the carrier for delivered orders with consistent times only?", "ms": 6502}
+{"id": "T55", "writer": "gemma3:4b", "question": "July share of delivered book and stationery orders on or before promised date?", "ms": 5065}
+{"id": "T56", "writer": "gemma3:4b", "question": "Did deliveries go well across Brazil in April 2017?", "ms": 4403}
+{"id": "T57", "writer": "gemma3:4b", "question": "Hey, can we figure out why our returns spiked in São Paulo during June 2018?", "ms": 5785}
+{"id": "T58", "writer": "gemma3:4b", "question": "Can we see how the high bad-review rate in São Paulo impacted sales of the 'Electronics' product group during January 2017?", "ms": 6526}
+{"id": "T59", "writer": "gemma3:4b", "question": "Can you pull the buyer names or IDs, please?", "ms": 3725}
+{"id": "T60", "writer": "gemma3:4b", "question": "Can you please adjust those sales numbers for last week?", "ms": 3909}

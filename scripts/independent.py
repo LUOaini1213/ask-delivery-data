@@ -96,6 +96,13 @@ def value(part, metric):
         return share((got["days"] <= 7).sum(), len(got))
     if metric == "bad_review_rate":
         return share(part["low_reviews"].sum(), part["reviews"].sum())
+    # 下面三个不在 13 个指标里，只有个别考题的原文问到，算标准答案时才用
+    if metric == "within_7d_orders":
+        return float((got["days"] <= 7).sum())
+    if metric == "canceled_orders":
+        return float((part["order_status"] == "canceled").sum())
+    if metric == "canceled_goods_value":
+        return float(part.loc[part["order_status"] == "canceled", "price"].sum())
     raise KeyError(metric)
 
 
