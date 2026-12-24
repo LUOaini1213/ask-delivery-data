@@ -87,16 +87,54 @@ def run_facts(f):
     f.add("vague_total", ours["vague"]["total"], f"{src}ours.vague.total")
     f.add("closed_total", ours["closed"]["total"], f"{src}ours.closed.total")
     f.add("open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
+    f.add("score_table", score_table(r), "results/first_run.json: approaches")
+    f.add("ours_wrong_total", n - ours["right"], f"{src}ours.right")
+    f.add("ours_wrong_table", wrong_table(r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
+    q = load("sentences")
+    for key in ("total", "blocked", "passed", "passed_wrong"):
+        f.add(f"sentence_{key}", q[key], f"results/sentences.json: {key}")
+
+
+def wrong_table(each):
+    """本方案没答对的每一道：问题、它怎么答的、为什么。"""
+    notes = json.loads((ROOT / "eval" / "test_notes.json").read_text(encoding="utf-8"))
+    asked = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "eval" / "test_questions.jsonl").read_text(encoding="utf-8").splitlines())}
+    lines = ["| 编号 | 问题 | 结果 | 原因 |", "|---|---|---|---|"]
+    for i, row in each.items():
+        if not row["right"]:
+            name = f"**{row['verdict']}**" if row["silent"] else row["verdict"]
+            lines.append(f"| {i} | {asked[i]} | {name} | {notes[i]} |")
+    return "\n".join(lines)
+
+
+def second_facts(f):
+    r, after = load("second_exam"), load("after_fixes")
+    src = "results/second_exam.json: approaches."
+    n = r["questions"]
+    f.add("s2_total", n, "results/second_exam.json: questions")
+    f.add("all_questions", n + load("first_run")["questions"], "results/first_run.json + second_exam.json: questions")
+    f.add("s2_relabelled", len(r["relabelled"]), "results/second_exam.json: relabelled")
+    for a, s in r["approaches"].items():
+        f.add(f"s2_{a}_right", s["right"], f"{src}{a}.right")
+        f.add(f"s2_{a}_right_pct", pct(s["right"], n), f"{src}{a}.right")
+        f.add(f"s2_{a}_silent", s["silent"], f"{src}{a}.silent")
+        f.add(f"s2_{a}_clear_right", s["clear"]["right"], f"{src}{a}.clear.right")
+        f.add(f"s2_{a}_overask", s["clear"]["asked"], f"{src}{a}.clear.asked")
+    f.add("s2_clear_total", r["approaches"]["ours"]["clear"]["total"], f"{src}ours.clear.total")
+    f.add("s2_table", score_table(r), "results/second_exam.json: approaches")
+    f.add("after_ours_right", after["ours"]["right"], "results/after_fixes.json: ours.right")
+    f.add("after_ours_silent", after["ours"]["silent"], "results/after_fixes.json: ours.silent")
+
+
+def score_table(r):
     table = ["| 做法 | 答对 | 答错但看着正常 | 没说清时问对 | 说清了还多问 | 不该答时没答 | 每题耗时 |", "|---|---:|---:|---:|---:|---:|---:|"]
     for a in ("ours", "pick", "sql", "words"):
         s = r["approaches"][a]
         bold = "**" if a == "ours" else ""
+        seconds = f"{s['median_seconds']:.0f} 秒" if s["median_seconds"] >= 1 else "不到 0.1 秒"
         table.append(f"| {bold}{NAMES[a]}{bold} | {s['right']} | {s['silent']} | {s['vague']['asked_right']}/{s['vague']['total']} | "
-                     f"{s['clear']['asked']}/{s['clear']['total']} | {s['closed']['refused']}/{s['closed']['total']} | {f.rows[a + '_seconds']['value']} |")
-    f.add("score_table", "\n".join(table), "results/first_run.json: approaches")
-    q = load("sentences")
-    for key in ("total", "blocked", "passed", "passed_wrong"):
-        f.add(f"sentence_{key}", q[key], f"results/sentences.json: {key}")
+                     f"{s['clear']['asked']}/{s['clear']['total']} | {s['closed']['refused']}/{s['closed']['total']} | {seconds} |")
+    return "\n".join(table)
 
 
 def source_facts(f):
@@ -136,7 +174,7 @@ def code_facts(f):
 
 def main():
     f = Facts()
-    for step in (data_facts, run_facts, source_facts, code_facts):
+    for step in (data_facts, run_facts, second_facts, source_facts, code_facts):
         step(f)
     check, different = "--check" in sys.argv, []
     outputs = {ROOT / target: f.fill((ROOT / "docs" / "templates" / name).read_text(encoding="utf-8")) for name, target in TARGETS.items()}

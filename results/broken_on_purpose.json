@@ -1,7 +1,7 @@
 {
  "tests": 0,
- "total": 37,
- "caught": 34,
+ "total": 41,
+ "caught": 41,
  "rows": [
   {
    "file": "sql/03_fact_orders.sql",
@@ -18,8 +18,8 @@
   {
    "file": "sql/03_fact_orders.sql",
    "what": "3 星也算差评",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "tests/test_orders.py::test_tricky_orders"
   },
   {
    "file": "sql/03_fact_orders.sql",
@@ -48,8 +48,8 @@
   {
    "file": "src/askdata/sqlgen.py",
    "what": "丢掉大区筛选",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "tests/test_sql.py::test_every_filter_reaches_the_query"
   },
   {
    "file": "src/askdata/sqlgen.py",
@@ -190,6 +190,30 @@
    "by": "tests/test_answer.py::test_a_plain_answer_carries_everything"
   },
   {
+   "file": "src/askdata/approaches.py",
+   "what": "解读里多说一个「最」也放行",
+   "caught": true,
+   "by": "tests/test_answer.py::test_model_sentences_are_checked"
+  },
+  {
+   "file": "src/askdata/approaches.py",
+   "what": "把全国的数安到别处也放行",
+   "caught": true,
+   "by": "tests/test_answer.py::test_model_sentences_are_checked"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "Feb-May 读成两个月",
+   "caught": true,
+   "by": "tests/test_time.py::test_clear_periods"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "没读懂的字不告诉人",
+   "caught": true,
+   "by": "tests/test_rules.py::test_words_that_were_not_used_are_reported"
+  },
+  {
    "file": "src/askdata/score.py",
    "what": "评分放宽到差 5 个百分点也算对",
    "caught": true,
@@ -222,8 +246,8 @@
   {
    "file": "config/words.json",
    "what": "「备货」的词条被清空",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "tests/test_rules.py::test_every_metric_is_found_by_its_own_name"
   }
  ]
 }

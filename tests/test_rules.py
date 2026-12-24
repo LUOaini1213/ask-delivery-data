@@ -100,6 +100,21 @@ def test_a_generic_word_is_not_enough_when_something_was_not_understood():
     assert got["kind"] == "ask" and got["missing"] == ["metric"]
 
 
+def test_everyday_words_do_not_trigger_a_refusal():
+    got = rules.parse("Freight revenue for Feb-May 2018, broken down by region")
+    assert (got["kind"], got["metrics"], got["by"], got["periods"]) == ("answer", ["freight_total"], ["region"], [["2018-02-01", "2018-05-31"]])
+    assert rules.parse("2018 年 5 月签收日期不晚于预计送达日期的比例")["metrics"] == ["on_time_rate"]
+
+
+@pytest.mark.parametrize("question, want", [
+    ("Can you adjust the sales numbers for May 2018?", ("refuse", "write")), ("Did late deliveries impact reviews in May 2018?", ("no_data", "reason")),
+    ("2018 年 5 月取消订单的商品总价是多少", ("no_data", "canceled_value")),
+])
+def test_lessons_from_the_first_test(question, want):
+    got = rules.parse(question)
+    assert (got["kind"], got["topic"]) == want
+
+
 def test_words_that_were_not_used_are_reported():
     assert rules.parse("2018 年 5 月圣保罗生鲜的准时率")["unread"] == ["生鲜"]
     assert rules.parse("2018 年 5 月圣保罗的准时率")["unread"] == []
