@@ -3,7 +3,7 @@ import json
 
 import _path  # noqa: F401
 from askdata import mart
-from askdata.paths import DAILY_FILE, RESULTS, WAREHOUSE
+from askdata.paths import DAILY_FILE, RAW, RESULTS, WAREHOUSE
 
 
 def main():
@@ -35,6 +35,15 @@ def main():
         "orders_without_items": one("SELECT count(*) FROM fact_orders WHERE item_count = 0")[0],
         "orders_with_two_or_more_reviews": one("SELECT count(*) FROM fact_orders WHERE review_count > 1")[0],
     }
+    # 口径的影响：承诺时间存的是当天零点，直接比时刻会多算出多少迟到
+    raw_orders = str(RAW / "olist_orders_dataset.csv").replace("\\", "/")
+    by_clock = one(f"SELECT count(*) FILTER (order_delivered_customer_date <= order_estimated_delivery_date) "
+                   f"FROM read_csv('{raw_orders}', header = true, sample_size = -1) "
+                   "WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL")[0]
+    by_date, delivered = one("SELECT sum(on_time_orders), sum(delivered_orders) FROM daily")
+    summary["on_time_by_date"] = round(by_date / delivered, 6)
+    summary["on_time_if_compared_by_clock"] = round(by_clock / delivered, 6)
+    summary["orders_wrongly_late_by_clock"] = int(by_date - by_clock)
     con.close()
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "data_summary.json").write_text(

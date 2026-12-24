@@ -64,5 +64,8 @@
  "handling_skipped": 1365,
  "transit_skipped": 24,
  "orders_without_items": 775,
- "orders_with_two_or_more_reviews": 547
+ "orders_with_two_or_more_reviews": 547,
+ "on_time_by_date": 0.932269,
+ "on_time_if_compared_by_clock": 0.918876,
+ "orders_wrongly_late_by_clock": 1292
 }

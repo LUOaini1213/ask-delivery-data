@@ -257,7 +257,7 @@
    "product": "quickbi",
    "topic": "price",
    "found": true,
-   "text": "先买 Quick BI：高级版年费 1,000 元起，专业版 120,000 元起；小Q问数另买，200 元一个账号。另有一个带智能分析的 AIPro 版，标价每席位每月 400 元。",
+   "text": "先买 Quick BI：高级版年费 1,000 元起，专业版 120,000 元起；小Q问数另买，200 元一个账号（页面没写按年还是按月）。另有一个带智能分析的 AIPro 版，标价每席位每月 400 元。",
    "checked_on": "2026-12-24",
    "sources": [
     {
@@ -736,14 +736,14 @@
    "product": "tableau",
    "topic": "residency",
    "found": true,
-   "text": "云上版本按地区选大模型的服务节点，只送到批准的地区；个人信息可以先打码。能用哪些地区，要看所连 Salesforce 的位置。",
+   "text": "云上版本就近选大模型的服务节点，看所连 Salesforce 在哪个地区；那个地区没有这个模型或者容量不够时，会转到美国处理。个人信息可以先打码。",
    "checked_on": "2026-12-24",
    "sources": [
     {
      "url": "https://help.tableau.com/current/tableau/en-us/tableau_gai_einstein_trust.htm",
      "words": [
       "Geo-aware routing",
-      "support regional data residency",
+      "the requests are routed to the US region",
       "Data Masking"
      ]
     }
@@ -786,12 +786,13 @@
    "product": "powerbi",
    "topic": "clarify",
    "found": true,
-   "text": "会。独立的 Copilot 觉得信息不够时，会先问几个简单的问题。",
+   "text": "会，但问的是另一件事：独立的 Copilot 拿不准该用哪份报表或数据模型时，会先问几个简单的问题。没查到它会追问口径或时间。",
    "checked_on": "2026-12-24",
    "sources": [
     {
      "url": "https://learn.microsoft.com/en-us/power-bi/explore-reports/copilot-chat-with-data-standalone",
      "words": [
+      "identify the right report or semantic model",
       "asks simple clarifying questions"
      ]
     }
@@ -801,13 +802,14 @@
    "product": "powerbi",
    "topic": "show",
    "found": true,
-   "text": "能。看得到生成的 DAX 查询、查询结果和每一步推理。",
+   "text": "能。在网页端看报表时提问，看得到生成的 DAX 查询、查询结果和每一步推理。",
    "checked_on": "2026-12-24",
    "sources": [
     {
      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
      "words": [
-      "the generated DAX query, and the query results"
+      "the generated DAX query, and the query results",
+      "only when viewing reports in the Power BI service"
      ]
     }
    ]
@@ -923,7 +925,7 @@
    "product": "powerbi",
    "topic": "residency",
    "found": true,
-   "text": "默认在容量所在的地区处理。公司账号在美国和欧盟以外时，Copilot 默认关闭，要管理员同意跨地区处理才能用。",
+   "text": "默认在容量所在的地区处理。账号或容量在美国和欧盟以外时，Copilot 默认关闭，要管理员同意跨地区处理才能用。",
    "checked_on": "2026-12-24",
    "sources": [
     {

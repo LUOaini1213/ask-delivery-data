@@ -57,6 +57,8 @@ def data_facts(f):
     t = c["totals"]
     f.add("total_on_time", f"{t['on_time_rate'] * 100:.1f}%", "results/metric_check.json: totals.on_time_rate")
     f.add("total_days", f"{t['delivery_days']:.1f}", "results/metric_check.json: totals.delivery_days")
+    f.add("clock_on_time", f"{d['on_time_if_compared_by_clock'] * 100:.1f}%", "results/data_summary.json: on_time_if_compared_by_clock")
+    f.add("clock_orders", f"{d['orders_wrongly_late_by_clock']:,}", "results/data_summary.json: orders_wrongly_late_by_clock")
     w = load("web")
     f.add("page_kb", round(w["page_bytes"] / 1024), "results/web.json: page_bytes")
 

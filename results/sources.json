@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-24 20:11",
+ "checked_at": "2026-12-24 20:27",
  "pages": 45,
- "keywords": 106,
+ "keywords": 108,
  "bad": [],
  "rows": [
   {
@@ -379,14 +379,14 @@
    "cell": "powerbi/clarify",
    "url": "https://learn.microsoft.com/en-us/power-bi/explore-reports/copilot-chat-with-data-standalone",
    "status": 200,
-   "words": 1,
+   "words": 2,
    "missing": []
   },
   {
    "cell": "powerbi/show",
    "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
    "status": 200,
-   "words": 1,
+   "words": 2,
    "missing": []
   },
   {

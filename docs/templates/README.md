@@ -36,7 +36,7 @@
 | 6. 一句解读 | 大模型写，程序逐个核对数字、方向和地名。{{sentence_total}} 句里换掉 {{sentence_blocked}} 句；放行的我逐句读过，{{sentence_passed_wrong}} 句说错 | `src/askdata/answer.py` |
 | 7. 网页 | 同一份词典、同一套规矩，用 JavaScript 另写一遍，在浏览器里算 | `web/src/engine.js` |
 
-口径会改变结论。原始数据里的承诺时间是当天零点，如果直接比时刻，承诺当天送到的订单都会算成迟到。这里只比日期，全部订单的准时率是 {{total_on_time}}。
+口径会改变结论。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。
 
 ## 文档
 
