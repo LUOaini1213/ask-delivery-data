@@ -19,7 +19,7 @@ def all_questions():
     for path in SETS:
         if path.exists():
             found += [json.loads(line)["question"] for line in path.read_text(encoding="utf-8").splitlines()]
-    return found
+    return list(dict.fromkeys(found))  # 两套考题里有一句一模一样的，只算一次
 
 
 def random_intents(count):

@@ -776,7 +776,7 @@
   "source": "research/cells.json: cells"
  },
  "parity_questions": {
-  "value": "270",
+  "value": "269",
   "source": "tests/test_parity.py: all_questions()"
  },
  "parity_random": {
