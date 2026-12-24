@@ -106,7 +106,9 @@ def count_tests():
 
 
 def main():
-    before = TARGET.read_text(encoding="utf-8")
+    tests = count_tests()
+    before = json.dumps({**json.loads(TARGET.read_text(encoding="utf-8")), "tests": tests}, indent=1, ensure_ascii=False) + "\n"
+    TARGET.write_text(before, encoding="utf-8", newline="\n")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docs.py")], cwd=ROOT, check=True, capture_output=True)
     rows = json.loads(before)["rows"]
     done = {r["what"] for r in rows if r["caught"]}
@@ -131,9 +133,9 @@ def main():
         print("抓到" if code == 1 else "漏了", what, by, flush=True)
         order = {c[1]: i for i, c in enumerate(CASES)}
         rows.sort(key=lambda r: order[r["what"]])
-        out = {"tests": 0, "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
+        out = {"tests": tests, "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
         TARGET.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    out = {"tests": count_tests(), "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
+    out = {"tests": tests, "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
     TARGET.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(out["caught"], "/", out["total"], "，测试共", out["tests"], "个")
 

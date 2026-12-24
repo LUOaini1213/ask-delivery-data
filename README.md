@@ -79,7 +79,7 @@
 ```
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt    # Linux 和 macOS 用 .venv/bin/python
-.venv/Scripts/python -m pytest                             # 269 个测试，不联网，不用大模型
+.venv/Scripts/python -m pytest                             # 271 个测试，不联网，不用大模型
 .venv/Scripts/python scripts/run_all.py                    # 下载数据，全部重算，打分，生成网页和文档
 ```
 

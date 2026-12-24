@@ -8,7 +8,7 @@ import check_sources
 import pytest
 from conftest import ROOT
 
-from askdata import config
+from askdata import config, rules
 
 
 def test_documents_match_the_results():
@@ -51,6 +51,22 @@ def test_live_check_result_is_clean():
     table = json.loads((ROOT / "research" / "cells.json").read_text(encoding="utf-8"))
     words = sum(len(s["words"]) for row in table["cells"] + table["products"] for s in row["sources"])
     assert got["bad"] == [] and got["keywords"] == words
+
+
+def test_the_number_of_tests_in_the_readme_is_current():
+    done = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    count = int(re.search(r"(\d+) tests? collected", done.stdout).group(1))
+    assert json.loads((ROOT / "results" / "broken_on_purpose.json").read_text(encoding="utf-8"))["tests"] == count
+
+
+def test_every_example_in_the_user_guide_works():
+    """手册「怎么问」那张表里的每一句，都要能直接得到答案。"""
+    text = (ROOT / "docs" / "使用手册.md").read_text(encoding="utf-8")
+    table = text.split("## 怎么问")[1].split("能查的数有")[0]
+    asked = [q.strip() for line in table.splitlines() if line.startswith("| ") and "可以这样问" not in line for q in line.split("|")[2].split("；")]
+    assert len(asked) >= 7
+    for q in asked:
+        assert rules.parse(q)["kind"] == "answer", q
 
 
 def public_files():
