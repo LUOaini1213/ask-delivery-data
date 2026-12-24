@@ -4,7 +4,7 @@
     python scripts/write_questions.py test gemma3:4b
     python scripts/write_questions.py test gemma3:4b T09,T14   写成空白的几道，换随机种子按同一张题卡重写
     python scripts/write_questions.py test2 gemma3:4b          第二次考试：每道都放开一点随机，写成空白就换种子
-    python scripts/write_questions.py test2 gemma3:4b "" 400   最多写 400 秒；没写完的下次接着写
+    python scripts/write_questions.py test2 gemma3:4b - 400    最多写 400 秒；没写完的下次接着写
 """
 import json
 import re
@@ -38,11 +38,11 @@ def again(card, model):
     return "", None
 
 
-def main(name, model, only="", seconds="inf"):
+def main(name, model, only="-", seconds="inf"):
     end = time.time() + float(seconds)
     cards = json.loads((EVAL / f"{name}_cards.json").read_text(encoding="utf-8"))
     target = EVAL / f"{name}_questions.jsonl"
-    if only:
+    if only != "-":
         rows = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines()]
         for card in (c for c in cards if c["id"] in only.split(",")):
             row = next(r for r in rows if r["id"] == card["id"])
