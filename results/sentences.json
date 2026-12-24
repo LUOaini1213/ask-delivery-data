@@ -1,0 +1,18 @@
+{
+ "total": 24,
+ "blocked": 3,
+ "blocked_reasons": {
+  "漏了答案本身": 1,
+  "方向对不上": 1,
+  "把全国的数": 1
+ },
+ "blocked_but_fine": 2,
+ "passed": 21,
+ "passed_wrong": 4,
+ "passed_wrong_ids": [
+  "T03",
+  "T05",
+  "T17",
+  "T23"
+ ]
+}

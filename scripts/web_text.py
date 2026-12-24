@@ -81,7 +81,8 @@ def score_text(text, run):
                         "大模型都是本机的 qwen3.5:4b，跑在一台同时忙着别的事的笔记本上，耗时只能当个大概。"],
         "recordsTitle": "逐题看：录好的回答",
         "recordsLead": "下面是考试当时存下来的回答，不是现场算的。选一种做法，再点开一道题，看它答了什么、标准答案是什么。",
-        "wanted": "标准答案", "said": "它的回答",
+        "wanted": "标准答案", "said": "它的回答", "wrote": "大模型写的一句解读",
+        "checks": {"used": "（程序核对通过）", "blocked": "（程序核对没过，没有用，换成了上面那句）", "slipped": "（程序放行了，但人工读出来有一句是事实里没有的；后来加了核对，现在会拦下）"},
         "filters": {"all": "全部", "right": "答对", "silent": "答错但看着正常", "other": "没答对，但看得出来"}, "verdicts": {}})
     text["en"].update({
         "scoresTitle": f"First-run scores on {n} test questions",
@@ -93,7 +94,8 @@ def score_text(text, run):
                         "The language model is qwen3.5:4b on a laptop that was busy with other work, so the times are only a rough guide."],
         "recordsTitle": "Question by question: recorded answers",
         "recordsLead": "These answers were saved during the test; nothing is computed live. Pick an approach, then open a question to compare its answer with the expected one.",
-        "wanted": "Expected", "said": "Its answer",
+        "wanted": "Expected", "said": "Its answer", "wrote": "Sentence written by the model",
+        "checks": {"used": "(passed the check)", "blocked": "(failed the check, so the sentence above was used instead)", "slipped": "(passed the check, but a human reader found a claim the facts do not support; a later check now blocks it)"},
         "filters": {"all": "All", "right": "Right", "silent": "Wrong but looks normal", "other": "Not right, but visibly so"}, "verdicts": VERDICTS})
 
 
@@ -137,7 +139,15 @@ def said_text(row, lang):
     return "没跑出结果：SQL 报错" if zh else "No result: the SQL failed"
 
 
+def written_lines():
+    """第一次考试里大模型写的解读：用上了、被程序拦下，还是放行以后被人读出毛病。"""
+    review = json.loads((EVAL / "sentence_review.json").read_text(encoding="utf-8"))
+    state = lambda r: "blocked" if r["sentence_problem"] else "used" if review[r["id"]]["ok"] else "slipped"
+    return {r["id"]: {"text": r["model_sentence"], "state": state(r)} for r in read_lines(EVAL / "runs" / "test" / "sentences.jsonl")}
+
+
 def question_rows(run):
+    written = written_lines()
     gold = {g["id"]: g for g in json.loads((EVAL / "test_gold.json").read_text(encoding="utf-8"))}
     answers = {a: {r["id"]: r for r in read_lines(EVAL / "runs" / "test" / f"{a}.jsonl")} for a in run["approaches"]}
     out = []
@@ -150,6 +160,8 @@ def question_rows(run):
                 table = {"columns": r["columns"][:6], "rows": [[round(v, 4) if isinstance(v, float) else v for v in row[:6]] for row in r["rows"][:6]]}
             shown[a] = {"verdict": verdict["verdict"], "good": verdict["right"], "silent": verdict["silent"],
                         "said": {lang: said_text(r, lang) for lang in ("zh", "en")}, "table": table, "sql": r.get("sql")}
+            if a == "ours" and q["id"] in written:
+                shown[a]["written"] = written[q["id"]]
         out.append({"id": q["id"], "question": q["question"], "lang": rules.language(q["question"]),
                     "wanted": {lang: wanted_text(gold[q["id"]], lang) for lang in ("zh", "en")}, "answers": shown})
     return out

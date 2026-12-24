@@ -10,7 +10,7 @@ import statistics
 import sys
 
 import _path  # noqa: F401
-from askdata import answer, mart, rules, score
+from askdata import answer, config, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 ORDER = ["words", "sql", "pick", "ours"]
@@ -43,10 +43,10 @@ def one(gold, card, row, con):
     verdict, right, silent = score.judge(gold, row)
     out = {"verdict": verdict, "right": right, "silent": silent, "ms": row["ms"], "after_reply": None}
     if row["kind"] == "ask" and gold["want"]["kind"] in ("answer", "ask"):
-        # 假设提问的人把缺的那几样照实补上，再查一次
+        # 假设提问的人把缺的那几样照实补上，再查一次。他要的数不在 13 个指标里，补了也答不出来
         filled = score.fill_in(gold, row)
-        lang = rules.language(row["question"])
-        out["after_reply"] = score.matches(gold, answer.respond(con, filled, lang)) if filled["metrics"] and filled["periods"] else False
+        can = filled["metrics"] and filled["periods"] and set(filled["metrics"]) <= {m["id"] for m in config.load()["metrics"]}
+        out["after_reply"] = bool(can) and score.matches(gold, answer.respond(con, filled, rules.language(row["question"])))
     return out
 
 

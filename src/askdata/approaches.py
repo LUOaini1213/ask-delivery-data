@@ -267,7 +267,7 @@ UP = {"zh": ["上升", "提高", "增加", "上涨", "增长", "变长", "变慢
 DOWN = {"zh": ["下降", "降低", "减少", "下跌", "变短", "变快", "更快", "更短", "低于", "少于", "回落"],
         "en": ["fell", "decreased", "dropped", "declined", "lower", "shorter", "faster", "down from", "below"]}
 MOST = re.compile("最[高低多少大小长短快慢]|highest|lowest|longest|shortest|largest|smallest|most|least|fewest|biggest")
-INVENTED = re.compile("[一两二三四五六七八九十几数]倍|一半|翻番|double|twice|triple|half (?:the|that|as)|介于|范围|之间波动|由于|因为|原因|导致|建议|应该|rang(?:e|es|ed|ing) (?:from|between)|because|due to|caused|should|recommend")
+INVENTED = re.compile("显著|明显|significant|[一两二三四五六七八九十几数]倍|一半|翻番|double|twice|triple|half (?:the|that|as)|介于|范围|之间波动|由于|因为|原因|导致|建议|应该|rang(?:e|es|ed|ing) (?:from|between)|because|due to|caused|should|recommend")
 WHOLE = re.compile("全国|brazil|national|nationwide|country|overall")
 
 
@@ -300,7 +300,8 @@ def sentence_problem(text, result, lang):
         if value not in answer.numbers_in(text) or (label and names_in(label) - names_in(text)):
             return "漏了答案本身：" + (label + " " + value).strip()
     whole = nation_value(result, lang)
-    if whole and whole in answer.numbers_in(text) and whole not in [v for _, v in headline(result, lang)]:
+    alone = answer.numbers_in(joined).count(whole) == 1  # 别的地方正好也是这个数，就分不清说的是谁，不查
+    if whole and alone and whole in answer.numbers_in(text) and whole not in [v for _, v in headline(result, lang)]:
         clause = next(c for c in re.split(r"[，,。；;]| while | whereas ", text) if whole in answer.numbers_in(c))
         if not WHOLE.search(clause.lower()) or names_in(clause):
             return f"把全国的数 {whole} 安到别处了"

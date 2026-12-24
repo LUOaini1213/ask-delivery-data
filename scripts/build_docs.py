@@ -91,7 +91,7 @@ def run_facts(f):
     f.add("ours_wrong_total", n - ours["right"], f"{src}ours.right")
     f.add("ours_wrong_table", wrong_table(r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
     q = load("sentences")
-    for key in ("total", "blocked", "passed", "passed_wrong"):
+    for key in ("total", "blocked", "blocked_but_fine", "passed", "passed_wrong"):
         f.add(f"sentence_{key}", q[key], f"results/sentences.json: {key}")
 
 

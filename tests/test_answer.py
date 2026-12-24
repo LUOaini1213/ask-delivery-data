@@ -60,6 +60,7 @@ def test_rounding_is_half_up(value, digits, want):
     ("圣保罗州准时率 95.7%，圣保罗州平时是 93.4%。", "把全国的数"),
     ("圣保罗州准时率 95.7%，由于仓库近，比全国高 2.3 个百分点。", "说了事实里没有的关系"),
     ("圣保罗州准时率 95.7%，是全国的两倍。", "说了事实里没有的关系"),
+    ("圣保罗州准时率 95.7%，显著高于全国。", "说了事实里没有的关系"),
     ("圣保罗州准时率 95.7%，在全国最高。", "事实里没有这个「最」"),
     ("", "空的"),
 ])
@@ -77,6 +78,12 @@ def test_national_figure_is_not_pinned_on_something_else(con, text, problem):
     row = ask(con, "Average transit time for watches and gifts by month in the first half of 2017")
     got = approaches.sentence_problem(text, row, "en")
     assert (got is None) if problem is None else (got is not None and got.startswith(problem)), got
+
+
+def test_a_tie_with_the_national_figure_is_not_an_error(con):
+    row = ask(con, "2017 年哪个大区备货最慢")
+    assert "东南部（3.0 天）" in row["sentence"] and "全国平均是 3.0 天" in row["sentence"]
+    assert approaches.sentence_problem("2017 年平均备货天数最长的是东北部（3.1 天），其次是东南部（3.0 天），同期全国为 3.0 天。", row, "zh") is None
 
 
 def test_the_winner_must_be_named(con):

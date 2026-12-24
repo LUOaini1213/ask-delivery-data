@@ -74,7 +74,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .verdict.good { color: var(--good-text); }
 .verdict.bad { color: var(--bad-text); border-color: var(--bad-text); font-weight: 600; }
 .split { display: flex; height: 28px; gap: 2px; margin: 4px 0 12px; }
-.split span { display: flex; align-items: center; padding: 0 8px; border-radius: 4px; font-size: 13px; color: #fff; overflow: hidden; white-space: nowrap; }
+.split span { display: flex; align-items: center; padding: 0 8px; border-radius: 4px; font-size: 13px; overflow: hidden; white-space: nowrap; }
 footer { color: var(--text-2); font-size: 14px; }
 footer li { margin-bottom: 6px; }
 @media (max-width: 560px) {

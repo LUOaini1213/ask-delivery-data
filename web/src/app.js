@@ -369,10 +369,10 @@
     const legend = [['var(--s1)', s.right], ['var(--neutral)', s.visible], ['var(--bad)', s.silent]];
     box.append(el('div', { class: 'legend' }, legend.map(([c, name]) => el('span', {}, el('i', { class: 'box', style: `background:${c}` }), name))));
     for (const row of recorded.scores) {
-      const parts = [['var(--s1)', row.right, s.right], ['var(--neutral)', row.total - row.right - row.silent, s.visible], ['var(--bad)', row.silent, s.silent]];
+      const parts = [['var(--s1)', row.right, s.right, '#fff'], ['var(--neutral)', row.total - row.right - row.silent, s.visible, 'var(--text)'], ['var(--bad)', row.silent, s.silent, '#fff']];
       box.append(el('div', { text: s.names[row.id], style: 'font-weight:600' }),
         el('div', { class: 'split', role: 'img', 'aria-label': parts.map((p) => `${p[2]} ${p[1]}`).join(', ') },
-          parts.filter((p) => p[1]).map(([c, n, name]) => el('span', { style: `background:${c};flex:${n} 0 0`, title: `${name}: ${n}`, text: String(n) }))));
+          parts.filter((p) => p[1]).map(([c, n, name, ink]) => el('span', { style: `background:${c};color:${ink};flex:${n} 0 0`, title: `${name}: ${n}`, text: String(n) }))));
     }
     const head = el('tr', {}, s.columns.map((c, i) => el('th', { class: i ? 'n' : '', text: c })));
     box.append(el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, recorded.scores.map((row) => el('tr', {}, [s.names[row.id], ...row.cells[lang]].map((c, i) => el('td', { class: i ? 'n' : '', text: c }))))))));
@@ -397,7 +397,9 @@
       const mark = r.good ? '✓ ' : r.silent ? '✕ ' : '– ';
       const item = el('details', { class: 'record' }, el('summary', {}, el('span', { text: q.question }), el('span', { class: `verdict ${r.good ? 'good' : r.silent ? 'bad' : ''}`, text: mark + (lang === 'zh' ? r.verdict : s.verdicts[r.verdict]) })));
       const line = (k, v) => (v ? el('p', { style: 'margin:0 0 6px' }, el('b', { text: `${k}${lang === 'zh' ? '：' : ': '}` }), v) : null);
-      item.append(line(s.wanted, q.wanted[lang]), line(s.said, r.said[lang]), r.table ? small(r.table) : null, r.sql ? el('pre', { text: r.sql }) : null);
+      const w = r.written; // 大模型写的那句解读，和程序核对的结果
+      item.append(...[line(s.wanted, q.wanted[lang]), line(s.said, r.said[lang]), w ? line(s.wrote, `${w.text} ${s.checks[w.state]}`) : null,
+        r.table ? small(r.table) : null, r.sql ? el('pre', { text: r.sql }) : null].filter(Boolean));
       box.append(item);
     }
   }
