@@ -6,3 +6,35 @@
 {"id": "U06", "writer": "gemma3:4b", "question": "那个，2017年第三季度，只算从物流那边拿货到买家收到的，汽车用品的，大家大概多久啊？", "seed": 8}
 {"id": "U07", "writer": "gemma3:4b", "question": "圣保罗和米纳斯吉拉斯的2018年，没商品明细的订单，平均每件运费是多少雷亚尔啊？", "seed": 8}
 {"id": "U08", "writer": "gemma3:4b", "question": "那个2017年所有过去的交易记录，包括取消的，能给我看看吗？ 然后帮我统计一下，哪个商品类别交易量最少？", "seed": 8}
+{"id": "U09", "writer": "gemma3:4b", "question": "那个数据，从顾客下单到收到货，大概要多久啊？只算已经确认收货的订单，24小时算一天，要算2018年上半年的，然后帮我看看哪个州的交付时间最短的三个。", "seed": 8}
+{"id": "U10", "writer": "gemma3:4b", "question": "小哥，2017年下半年，从付款成功到卖家发货，大概需要多久？只算确认收货、时间顺序没乱的订单，想知道最常见的时长。", "seed": 8}
+{"id": "U11", "writer": "gemma3:4b", "question": "米纳斯吉拉斯州2018年上半年取消订单的订单总价，每个月分别是多少雷亚尔？", "seed": 8}
+{"id": "U12", "writer": "gemma3:4b", "question": "2017年下半年，物流费用占总订单金额的比例是多少？另外，哪个州的物流费用占比最低呢？", "seed": 8}
+{"id": "U13", "writer": "gemma3:4b", "question": "那个2017年东南部的包裹晚于承诺日期送的比例是多少啊？", "seed": 8}
+{"id": "U14", "writer": "gemma3:4b", "question": "2017年下半年图书文具，货离开卖家到承运商手里走了几天，不包括卖家准备时间啊？", "seed": 8}
+{"id": "U15", "writer": "gemma3:4b", "question": "嘿，能快点给我看看2018上半年东北部订单收的运费总额吗？", "seed": 8}
+{"id": "U16", "writer": "gemma3:4b", "question": "2018上半年，能在承诺日期前送达的订单比例，哪个州做的最糟啊？", "seed": 8}
+{"id": "U17", "writer": "gemma3:4b", "question": "4月之前，全国订单总共下了多少单呀？", "seed": 8}
+{"id": "U18", "writer": "gemma3:4b", "question": "嘿，那个，2017上半年全国的，买家签收的订单数是多少啊？", "seed": 8}
+{"id": "U19", "writer": "gemma3:4b", "question": "全国买家评价一星或两星的比例是多少啊，不算没评价的订单，一条评价算一条。", "seed": 8}
+{"id": "U20", "writer": "gemma3:4b", "question": "2018年8月全国的物流怎么样啊，有没有啥特别情况？", "seed": 8}
+{"id": "U21", "writer": "gemma3:4b", "question": "11月服饰箱包的买家评价里，一星两星的比例是多少啊？", "seed": 8}
+{"id": "U22", "writer": "gemma3:4b", "question": "最近全国订单从付款到卖家发货，平均几天啊？", "seed": 8}
+{"id": "U23", "writer": "gemma3:4b", "question": "南区，签收订单里，下单后168小时内占多少比例？", "seed": 8}
+{"id": "U24", "writer": "gemma3:4b", "question": "2017年10月期间，咱们的物流效率有没有什么特别突出的问题？数据库里没这个数据，想看看有没有什么需要重点关注的。", "seed": 8}
+{"id": "U25", "writer": "gemma3:4b", "question": "那个2018年7月的物流环节有没有数据，比如具体哪家物流公司、延误原因之类的？", "seed": 8}
+{"id": "U26", "writer": "gemma3:4b", "question": "兄弟，最近订单那边能提供一下，哪些买家的详细信息，比如姓名和联系方式，需求比较多，看看能不能帮我们分析一下客户结构？", "seed": 8}
+{"id": "U27", "writer": "gemma3:4b", "question": "嘿，关于那批订单数据，你觉得直接把部分记录改掉/删掉是不是有点风险啊？", "seed": 8}
+{"id": "U28", "writer": "gemma3:4b", "question": "Can you calculate the on-time rate for delivered orders in Minas Gerais from May to August 2018, excluding undelivered orders?", "seed": 8}
+{"id": "U29", "writer": "gemma3:4b", "question": "Can you analyze delivered orders for the first half of 2018 and identify the region with the lowest count, excluding orders without delivery times?", "seed": 8}
+{"id": "U30", "writer": "gemma3:4b", "question": "Can you pull the typical time it takes for furniture deliveries to reach buyers, from carrier pickup to buyer receipt, for H1 2017 – just the monthly numbers please?", "seed": 8}
+{"id": "U31", "writer": "gemma3:4b", "question": "Can you pull all transactions from H2 2017, including any that were cancelled, and tell me which region has the lowest total?", "seed": 8}
+{"id": "U32", "writer": "gemma3:4b", "question": "Can you pull the total price of home appliances sold in Brazil for Jan-Jun 2018, excluding freight, and including cancelled orders? Give me the monthly figures in Reais.", "seed": 8}
+{"id": "U33", "writer": "gemma3:4b", "question": "Can you pull the average delivery cost per order for 2017, excluding orders with no item details, and tell me which month had the lowest amount in Brazilian Real?", "seed": 8}
+{"id": "U34", "writer": "gemma3:4b", "question": "What's the percentage of parcels delivered after their promised date for July 2018 across Brazil?", "seed": 8}
+{"id": "U35", "writer": "gemma3:4b", "question": "Can you pull the average days sellers took to ship before transport, for the Central-West region, H2 2017?", "seed": 8}
+{"id": "U36", "writer": "gemma3:4b", "question": "Days from order to delivery by region, H2 2017?", "seed": 8}
+{"id": "U37", "writer": "gemma3:4b", "question": "What is the total freight as a percentage of the goods value?", "seed": 8}
+{"id": "U38", "writer": "gemma3:4b", "question": "Average days from order to delivery, delivered only, Minas Gerais, January?", "seed": 8}
+{"id": "U39", "writer": "gemma3:4b", "question": "Hey, does anyone know if we can figure out why order volumes spiked in São Paulo during May 2017?", "seed": 8}
+{"id": "U40", "writer": "gemma3:4b", "question": "Can you please give me the buyer names or IDs?", "seed": 8}

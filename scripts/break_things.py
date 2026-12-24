@@ -2,7 +2,7 @@
 
     python scripts/break_things.py
 
-每次把仓复制到临时文件夹，只改一处，跑相关的测试。测试变红才算抓到。
+先在一份没改过的副本上跑全部测试，必须全过；再每次复制一份，只改一处，跑相关的测试，变红才算抓到。
 结果写进 results/broken_on_purpose.json，跑到一半断了可以接着跑。
 """
 import json
@@ -50,7 +50,10 @@ CASES = [
     ("src/askdata/answer.py", "拿不完整的月份说最低", 'have = full_buckets(dim, have) or have', "pass", "test_answer"),
     ("src/askdata/answer.py", "四舍五入改成直接截断", "* scale + 0.5 + 1e-9)", "* scale)", "test_answer"),
     ("src/askdata/approaches.py", "解读里多说一个「最」也放行", "if boast:", "if False:", "test_answer"),
-    ("src/askdata/approaches.py", "把全国的数安到别处也放行", "if whole and whole in", "if False and whole in", "test_answer"),
+    ("src/askdata/approaches.py", "把全国的数安到别处也放行", "if whole and alone and whole in", "if False and whole in", "test_answer"),
+    ("src/askdata/answer.py", "晚到的单数写成了准时的单数", "whole - part if late else part", "part", "test_answer"),
+    ("src/askdata/rules.py", "大写的州代码（SP、RJ）不认", "lambda m: names[m.group(0)]", "lambda m: m.group(0)", "test_rules"),
+    ("config/words.json", "「准时率低于 90% 的州」的门槛被悄悄丢掉", '"id": "threshold"', '"id": "threshold", "yields": true', "test_rules"),
     ("src/askdata/rules.py", "Feb-May 读成两个月", 'text = re.sub(MONTH_RANGE, r"\\1 to \\2", text)', "pass", "test_time"),
     ("src/askdata/rules.py", "没读懂的字不告诉人", '"unread": unread(text, used, words)', '"unread": []', "test_rules"),
     ("src/askdata/score.py", "评分放宽到差 5 个百分点也算对", '"percent": 0.0051', '"percent": 0.0501', "test_score"),
@@ -105,6 +108,13 @@ def main():
     if TARGET.exists():
         rows = json.loads(TARGET.read_text(encoding="utf-8")).get("rows", [])
     done = {r["what"] for r in rows if r["caught"]}
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp) / "repo"
+        copy_repo(folder)
+        code, by = run_tests(folder, " ".join(p.stem for p in sorted((ROOT / "tests").glob("test_*.py"))))
+    if code:
+        raise SystemExit(f"没改过的副本就没通过测试：{by}")
+    print("没改过的副本全部通过", flush=True)
     rows = [r for r in rows if r["what"] in done and any(c[1] == r["what"] for c in CASES)]
     for case in CASES:
         path, what, _, _, names = case
@@ -119,9 +129,9 @@ def main():
         print("抓到" if code == 1 else "漏了", what, by, flush=True)
         order = {c[1]: i for i, c in enumerate(CASES)}
         rows.sort(key=lambda r: order[r["what"]])
-        out = {"tests": count_tests() if case is CASES[-1] else 0, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
+        out = {"tests": 0, "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
         TARGET.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    out = {"tests": count_tests(), "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
+    out = {"tests": count_tests(), "unchanged_copy_passes": True, "total": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
     TARGET.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(out["caught"], "/", out["total"], "，测试共", out["tests"], "个")
 
