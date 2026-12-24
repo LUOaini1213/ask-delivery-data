@@ -78,3 +78,30 @@ Bad-review rate by region, May 2017 and May 2018
 2017 年第三季度从物流那边拿货到买家收到，汽车用品要多久
 2017 年下半年各州物流费用占总订单金额的比例
 All transactions by region in H2 2017
+里约以外的地区 2018 年准时率
+On-time rate outside São Paulo in 2018
+2018 年 6 月还没送到的订单有多少
+How many orders were not delivered in 2018?
+What share of orders were not delivered on time in June 2018?
+2018 年 6 月迟到的订单平均晚了几天
+How many days late were orders in June 2018?
+Which state had the most late orders in 2018?
+2018 年哪个州迟到的订单最多
+2018 年上半年运费超过 50 雷亚尔的订单占比
+Orders with freight above 50 in June 2018
+2018 年上半年订单数最多的州的准时率
+2018 年最慢的州，订单数是多少
+On-time rate in 2018 of the state with the most orders
+Orders in 2018 in the state with the slowest delivery
+圣保罗和南部 2018 年 5 月的准时率
+圣保罗和东南部 2018 年 5 月的准时率比较
+东南部的圣保罗 2018 年 5 月的准时率
+São Paulo in the Southeast, orders in May 2018
+2018 年 5 月圣保罗、里约一共有多少订单
+2018 年 5 月圣保罗、里约一共有多少订单，分别多少
+Orders in São Paulo and Bahia combined in 2018
+2018 年 2 月情人节那周的订单数
+除了圣保罗 2018 年 5 月的准时率
+除圣保罗外 2018 年的准时率
+On-time rate excluding São Paulo in 2018
+Orders except São Paulo in May 2018

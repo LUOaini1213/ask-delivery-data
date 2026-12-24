@@ -12,6 +12,7 @@ import unicodedata
 from . import config, timewords
 
 CJK = "\u4e00-\u9fff"
+CJK_ANY = re.compile(f"[{CJK}]")
 EN_MONTHS = "|".join(sorted(timewords.EN_MONTH, key=len, reverse=True))
 EN_PART = rf"{EN_MONTHS}|q[1-4]|h[12]"
 MONTH_RANGE = rf"(?<![a-z])({EN_PART}) ?[-\u2013] ?({EN_PART})(?![a-z0-9])"  # Feb-May 是从二月到五月，Q1-Q2 是两个季度连着
@@ -105,7 +106,7 @@ def scan(text, spans, words):
             used[i] = True
         hits.append((a, b, kind, key))
 
-    set_aside(text, words, claim)
+    set_aside(text, words, claim, used)
     for item in words["no_data"]:
         for pattern in item.get("patterns", []):
             for m in re.finditer(pattern, text):
@@ -122,15 +123,20 @@ def scan(text, spans, words):
     return sorted(prefer_patterns(text, hits, words, used)), used
 
 
-def set_aside(text, words, claim):
+def set_aside(text, words, claim, used):
     """补充说明里的词不当成要查的指标。但「除了圣保罗」是真的要排除，这里做不到，就说没有。"""
     places = [p for kind in ("states", "regions", "categories") for phrases in words[kind].values() for p in phrases]
     for pattern in words["asides"]["exclude"]:
         for m in re.finditer(pattern, text):
-            if timewords.contains(m.group(0), places):
-                claim(m.start(), m.end(), "no_data", "exclude")
-            else:
-                claim(m.start(), m.end(), "neutral", "")
+            end = next((i for i in range(m.start(), m.end()) if used[i]), m.end())  # 「除了圣保罗 2018 年」：碰到时间词就停
+            if timewords.contains(text[m.start():end], places):
+                claim(m.start(), end, "no_data", "exclude")
+            elif end > m.start():
+                claim(m.start(), end, "neutral", "")
+    for m in re.finditer(words["asides"]["exclude_after"], text):  # 「里约以外的地区」：前面是地名才算
+        place = max((p for p in places if text[:m.start()].endswith(p)), key=len, default="")
+        if place:
+            claim(m.start() - len(place), m.end(), "no_data", "exclude")
     for pattern in words["asides"]["patterns"]:
         for m in re.finditer(pattern, text):
             claim(m.start(), m.end(), "neutral", "")
@@ -234,6 +240,31 @@ def parse_unread(question):
     return unread(text, used, cfg["words"])
 
 
+def two_steps(hits, text, words):
+    """「订单最多的州，准时率是多少」：要先按一个数找出州，再看另一个数。这里一次只会做一步。"""
+    m = re.search(words["two_steps"], text)
+    if not m:
+        return False
+    metric = lambda ok: {key for a, b, kind, key in hits if kind.startswith("metric_") and ok(a, b)}
+    middle = (m.start() + m.end()) / 2
+    first, then = metric(lambda a, b: a < middle), metric(lambda a, b: a >= middle)
+    if timewords.contains(m.group(0), words["speed"]):
+        (first if CJK_ANY.search(m.group(0)) else then).add("delivery_days")
+    return bool(first and then and not first & then)
+
+
+def mixed_places(hits, text):
+    """「圣保罗和南部」：州和大区放在一起。只有「东南部的圣保罗」这种套着说的才懂。"""
+    region_of = {s["id"]: s["region"] for s in config.load()["states"]}
+    states = [h for h in hits if h[2] == "state"]
+    regions = [h for h in hits if h[2] == "region"]
+    if not states or not regions:
+        return False
+    gap = lambda one, two: text[min(one[1], two[1]):max(one[0], two[0])]
+    nested = any(region_of[s[3]] == r[3] and re.fullmatch(r" ?(?:的|地区的?|region|\(|, ?| in (?:the )?)? ?", gap(s, r)) for s in states for r in regions)
+    return not (nested and all(region_of[s[3]] in {r[3] for r in regions} for s in states))
+
+
 def order_for(direction, metric_id, flipped):
     """把「最高、最好、最快」变成从大到小或从小到大。"""
     better = config.metric(metric_id)["better"]
@@ -264,6 +295,10 @@ def parse(question):
     absent = [topic for topic in of("no_data") if not (topic in yields and other)]
     if absent:
         return {"kind": "no_data", "topic": absent[0]}
+    if two_steps(hits, text, words):
+        return {"kind": "no_data", "topic": "two_steps"}
+    if mixed_places(hits, text):
+        return {"kind": "no_data", "topic": "mixed_places"}
     vague = unique(of("vague_metric"))
     direction, top = read_rank(text, words)
     if direction is None and of("combo"):
@@ -281,8 +316,9 @@ def parse(question):
             if bare_after(text, used, bare):
                 by = [dim]
                 break
+    together = timewords.contains(text, words["together"]) and not timewords.contains(text, words["separately"]) and not direction  # 「三个州加起来」要一个总数，不拆开
     for dim, values in (("state", states), ("region", regions), ("category", categories)):
-        if len(values) > 1 and dim not in by:
+        if len(values) > 1 and dim not in by and not together:
             by.append(dim)
     if len(periods) > 1:
         by = [d for d in by if d not in ("month", "quarter", "year", "day", "week")]

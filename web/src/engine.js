@@ -361,9 +361,15 @@
       // 补充说明里的词不当成要查的指标。但「除了圣保罗」是真的要排除，这里做不到，就说没有
       for (const pattern of words.asides.exclude) {
         for (const m of text.matchAll(new RegExp(pattern, 'g'))) {
-          if (contains(m[0], placeWords)) claim(m.index, m.index + m[0].length, 'no_data', 'exclude');
-          else claim(m.index, m.index + m[0].length, 'neutral', '');
+          let end = m.index;
+          while (end < m.index + m[0].length && !used[end]) end += 1; // 「除了圣保罗 2018 年」：碰到时间词就停
+          if (contains(text.slice(m.index, end), placeWords)) claim(m.index, end, 'no_data', 'exclude');
+          else if (end > m.index) claim(m.index, end, 'neutral', '');
         }
+      }
+      for (const m of text.matchAll(new RegExp(words.asides.exclude_after, 'g'))) { // 「里约以外的地区」：前面是地名才算
+        const place = placeWords.filter((p) => text.slice(0, m.index).endsWith(p)).reduce((a, b) => (b.length > a.length ? b : a), '');
+        if (place) claim(m.index - place.length, m.index + m[0].length, 'no_data', 'exclude');
       }
       for (const pattern of words.asides.patterns) for (const m of text.matchAll(new RegExp(pattern, 'g'))) claim(m.index, m.index + m[0].length, 'neutral', '');
       for (const item of words.no_data) {
@@ -450,6 +456,29 @@
       return unique(found);
     }
 
+    // 「订单最多的州，准时率是多少」：要先按一个数找出州，再看另一个数。这里一次只会做一步
+    function twoSteps(hits, text) {
+      const m = text.match(new RegExp(words.two_steps));
+      if (!m) return false;
+      const middle = m.index + m[0].length / 2;
+      const metric = (ok) => new Set(hits.filter((h) => h[2].startsWith('metric_') && ok(h[0])).map((h) => h[3]));
+      const first = metric((a) => a < middle);
+      const then = metric((a) => a >= middle);
+      if (contains(m[0], words.speed)) (CJK.test(m[0]) ? first : then).add('delivery_days');
+      return first.size > 0 && then.size > 0 && ![...first].some((x) => then.has(x));
+    }
+
+    // 「圣保罗和南部」：州和大区放在一起。只有「东南部的圣保罗」这种套着说的才懂
+    function mixedPlaces(hits, text) {
+      const states = hits.filter((h) => h[2] === 'state');
+      const regions = hits.filter((h) => h[2] === 'region');
+      if (!states.length || !regions.length) return false;
+      const regionOf = (id) => table.states[id].region;
+      const gap = (one, two) => text.slice(Math.min(one[1], two[1]), Math.max(one[0], two[0]));
+      const nested = states.some((s) => regions.some((r) => regionOf(s[3]) === r[3] && /^ ?(?:的|地区的?|region|\(|, ?| in (?:the )?)? ?$/.test(gap(s, r))));
+      return !(nested && states.every((s) => regions.some((r) => regionOf(s[3]) === r[3])));
+    }
+
     function orderFor(direction, id, flipped) {
       const better = metricOf(id).better;
       let highFirst;
@@ -488,6 +517,8 @@
       const other = hits.some((h) => ['metric_strong', 'metric_flipped'].includes(h[2]) && h[3] !== 'orders');
       const absent = of('no_data').filter((topic) => !(yields.includes(topic) && other));
       if (absent.length) return { kind: 'no_data', topic: absent[0] };
+      if (twoSteps(hits, text)) return { kind: 'no_data', topic: 'two_steps' };
+      if (mixedPlaces(hits, text)) return { kind: 'no_data', topic: 'mixed_places' };
       const vague = unique(of('vague_metric'));
       let [direction, top] = readRank(text);
       if (direction === null && of('combo').length) direction = words.combo[of('combo')[0]].rank;
@@ -506,7 +537,8 @@
       if (direction && !by.length && !(states.length > 1 || regions.length > 1 || categories.length > 1 || periods.length > 1)) {
         for (const [dim, bare] of Object.entries(words.bare_dims)) if (bareAfter(text, used, bare)) { by = [dim]; break; }
       }
-      for (const [dim, values] of [['state', states], ['region', regions], ['category', categories]]) if (values.length > 1 && !by.includes(dim)) by.push(dim);
+      const together = contains(text, words.together) && !contains(text, words.separately) && !direction; // 「三个州加起来」要一个总数，不拆开
+      for (const [dim, values] of [['state', states], ['region', regions], ['category', categories]]) if (values.length > 1 && !by.includes(dim) && !together) by.push(dim);
       if (periods.length > 1) by = by.filter((d) => !timeDims.includes(d));
       by = by.slice(0, 2);
       if (periods.length && words.time_leftover.some((p) => Array.from(text.matchAll(new RegExp(p, 'g'))).some((m) => !used.slice(m.index, m.index + m[0].length).some(Boolean)))) {

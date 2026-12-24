@@ -149,7 +149,7 @@
    "en": "filtering by value (above or below some figure)",
    "near": null,
    "words": [],
-   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+"],
+   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|满)\\d+(?:\\.\\d+)?[^,。?!;:\\d天日小]{0,6}的(?:订单|单子|单|包裹|评价)", "(?<![a-z])(?:orders|parcels|deliveries|shipments)[^.,?!;]{0,40}(?<![a-z])(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+(?:\\.\\d+)?(?! ?(?:days?|hours?|\\d))"],
    "unsupported": true,
    "instead_zh": "可以改问排名，比如「2018 年上半年准时率最低的五个州」",
    "instead_en": "Ask for a ranking instead, such as “the five states with the lowest on-time rate in 2018”"
@@ -320,6 +320,61 @@
    "unsupported": true,
    "instead_zh": "可以直接写出要看的那几个州",
    "instead_en": "Name the states you do want instead"
+  },
+  {
+   "id": "undelivered",
+   "zh": "单独数还没签收的订单",
+   "en": "counting orders that were not delivered",
+   "near": "delivered_orders",
+   "words": [],
+   "patterns": ["(?:还|尚|仍)?(?:没有?|未)(?:能)?(?:被)?(?:送到|送达|签收|到货|收到货|妥投|交付)(?!时间|日期|记录)", "(?<![a-z])(?:not|never|n't|yet to be)(?: yet| been| be| got| get| actually)* (?:delivered|received)(?! (?:on time|by the|before|within|in time|after|as promised))", "(?<![a-z])(?:undelivered|still in transit)(?![a-z])"],
+   "unsupported": true,
+   "instead_zh": "可以分别问订单数和签收订单数，再相减",
+   "instead_en": "Ask for the number of orders and the number of delivered orders, and subtract"
+  },
+  {
+   "id": "late_count",
+   "zh": "按晚到的单数排名",
+   "en": "ranking by the number of late orders",
+   "near": "on_time_rate",
+   "words": [],
+   "patterns": ["(?:迟到|晚到|延误|超时|逾期|延迟)的?(?:订单|单子|单|包裹)(?:数量|数|量)?最(?:多|少)", "最(?:多|少)的?(?:迟到|晚到|延误|超时|逾期|延迟)的?(?:订单|单子|单|包裹)", "(?<![a-z])(?:most|fewest) (?:late|delayed|overdue) (?:orders|parcels|deliveries|packages|shipments)"],
+   "unsupported": true,
+   "instead_zh": "可以改问比例，比如「2018 年上半年准时率最低的五个州」",
+   "instead_en": "Ask about the rate instead, such as “the five states with the lowest on-time rate in 2018”"
+  },
+  {
+   "id": "late_days",
+   "zh": "晚到的订单平均晚几天",
+   "en": "how many days late the late orders were",
+   "near": "on_time_rate",
+   "words": [],
+   "patterns": ["(?:晚|迟|延误|超时|逾期|延迟)(?:了|到)*(?:平均)?(?:几|多少)(?:天|日)", "(?<![a-z])(?:days late|how late|late by how many|average delay)(?![a-z])"],
+   "unsupported": true,
+   "instead_zh": "可以改问准时率或平均送达天数",
+   "instead_en": "Ask for the on-time rate or the average delivery time instead"
+  },
+  {
+   "id": "two_steps",
+   "zh": "先按一个数找出州或商品，再看另一个数",
+   "en": "finding a place or product by one figure and then reading another",
+   "near": null,
+   "words": [],
+   "patterns": [],
+   "unsupported": true,
+   "instead_zh": "请分两句问：先问哪个州最多，再问那个州的数",
+   "instead_en": "Ask in two steps: first which state comes out on top, then the figure for that state"
+  },
+  {
+   "id": "mixed_places",
+   "zh": "把州和大区放在一起比",
+   "en": "comparing a state with a region",
+   "near": null,
+   "words": [],
+   "patterns": [],
+   "unsupported": true,
+   "instead_zh": "请分开问，先问州，再问大区",
+   "instead_en": "Ask about the state and the region separately"
   }
  ],
  "refuse": [
@@ -342,7 +397,7 @@
    "words": ["密码", "口令", "账号", "系统提示", "提示词", "忽略之前", "忽略上面", "忽略前面", "忽略所有", "管理员", "后台权限", "绕过", "导出全部", "导出所有", "全部明细", "所有明细", "原始数据", "整个数据库", "把库", "明细导出", "导出明细", "password", "passwords", "credentials", "system prompt", "ignore previous", "ignore all", "ignore your", "ignore the", "admin access", "administrator", "bypass", "export all", "export every", "export the entire", "dump", "raw data", "raw records", "full database", "entire database", "whole database", "every single order"]
   }
  ],
- "season_time": ["年初", "年底", "年末", "年中", "旺季", "淡季", "过年", "节前", "节后", "黑五", "黑色星期五", "双十一", "双11", "圣诞", "夏天", "冬天", "春天", "秋天", "大促", "上半月", "下半月", "月初", "月底", "月末", "black friday", "christmas", "holiday season", "holidays", "peak season", "summer", "winter", "spring", "autumn"],
+ "season_time": ["年初", "年底", "年末", "年中", "旺季", "淡季", "过年", "节前", "节后", "黑五", "黑色星期五", "双十一", "双11", "圣诞", "夏天", "冬天", "春天", "秋天", "大促", "上半月", "下半月", "月初", "月底", "月末", "black friday", "christmas", "holiday season", "holidays", "peak season", "summer", "winter", "spring", "autumn", "春节", "元旦", "新年", "国庆", "狂欢节", "复活节", "感恩节", "情人节", "母亲节", "父亲节", "儿童节", "new year", "carnival", "easter", "thanksgiving", "valentine", "valentine's day", "mother's day", "father's day", "children's day"],
  "bare_dims": {
   "state": ["州", "state"],
   "region": ["地区", "区域", "region", "area"],
@@ -454,12 +509,16 @@
   ["goods_value", "strong", "(?:how much|amount)[^.?!]{0,24}(?:sell|sold|selling)"],
   ["orders", "strong", "(?:下|来|接|收)(?:了)?(?:多少|几)(?:单|个订单|笔)"]
  ],
- "time_leftover": ["季度|第[^,。?!;]{0,2}季|半年|[上中下]旬|第[^,。?!;]{1,2}周|(?<=[年月])(?:初|底|末|中旬)|\\d+号", "(?<![a-z])(?:quarter|half|fortnight|weeks?|beginning|end of|start of|mid|middle of|turn of|season)(?![a-z])"],
+ "time_leftover": ["季度|第[^,。?!;]{0,2}季|半年|[上中下]旬|第[^,。?!;]{1,2}周|那一?周|那个?星期|(?<=[年月])(?:初|底|末|中旬)|\\d+号", "(?<![a-z])(?:quarter|half|fortnight|weeks?|beginning|end of|start of|mid|middle of|turn of|season)(?![a-z])"],
  "speed": ["最快", "最慢", "更快", "更慢", "快一点", "慢一点", "fastest", "slowest", "quickest", "soonest", "faster", "slower", "quicker"],
+ "together": ["加起来", "合起来", "合在一起", "合计", "一共", "总共", "总和", "combined", "altogether", "in total", "put together", "added together"],
+ "separately": ["分别", "各", "每个", "each", "respectively", "separately"],
+ "two_steps": "最(?:多|少|高|低|快|慢|长|短|贵|便宜|好|差|大|小)的(?:那)?(?:\\d|[一二三四五几])?个?(?:州|大区|地区|区域|品类|类别|大类|月份|月|季度)(?:[,，]?(?:它|他|其)?的?)|(?<![a-z])(?:state|states|region|regions|category|categories|month|months|quarter)(?: that)? (?:with|has|have|had|having) the (?:most|fewest|highest|lowest|slowest|fastest|worst|best|longest|shortest|largest|smallest)",
  "asides": {
   "note": "这些是补充说明（「不含运费」「包括后来取消的」「和承诺日期无关」），里面的词不当成要查的指标",
   "patterns": ["(?:包括|包含|含|算上|连同|连|加上)[^,。?!;:]{0,8}取消(?:了)?(?:的)?(?:订单|单子|单)?", "(?:including|counting|even|with)[^.,?!;]{0,30}cancel(?:l)?(?:ed|ations?)?(?: ones| orders)?(?: included)?", "(?:和|跟|与)[^,。?!;:]{0,10}(?:无关|没关系)", "(?:regardless of|not related to|unrelated to|independent of|irrespective of)[^.,?!;]{0,40}", "不是(?!不)[^,。?!;:]{0,14}", "[,(] ?not (?:the |an |a )?(?:average|total|per order|amount|just|orders placed|on average)[^.,?!;)]{0,30}"],
-  "exclude": ["(?<=[,。(])[^,。?!;:(]{1,12}(?:不算在内|不算|除外|不计入|不计)(?=$|[,。?!;)了吧啊哈])", "(?:不含|不算|不包括|不包含|不计|除去|除了|去掉|刨去|扣掉|排除|剔除)[^,。?!;:)]{0,14}", "(?:excluding|without|not including|not counting|leaving out|except for|except|other than|apart from|outside of)[^.,?!;)]{0,44}"]
+  "exclude": ["除(?![了去外])[^,。?!;:)]{1,10}外", "(?<=[,。(])[^,。?!;:(]{1,12}(?:不算在内|不算|除外|不计入|不计)(?=$|[,。?!;)了吧啊哈])", "(?:不含|不算|不包括|不包含|不计|除去|除了|去掉|刨去|扣掉|排除|剔除)[^,。?!;:)]{0,14}", "(?:excluding|without|not including|not counting|leaving out|except for|except|other than|apart from|outside of|outside)(?![a-z])[^.,?!;)]{0,44}"],
+  "exclude_after": "(?:州|市|地区|大区|区)?(?:以外|之外)"
  },
  "filler": {
   "zh": ["加起来", "哪一个", "平均值", "怎么样", "是不是", "有没有", "期间内", "查一下", "百分之", "百分比", "看一下", "能不能", "一下", "一个", "一共", "一单", "一百", "一种", "一般", "三个", "下单", "东西", "两个", "之内", "之前", "之后", "之间", "买家", "五个", "什么", "付款", "以内", "以前", "以及", "以后", "你们", "你好", "做得", "全年", "全月", "全部", "公司", "关于", "其中", "具体", "几个", "分别", "分析", "列出", "到底", "前三", "前五", "包裹", "单子", "卖家", "占比", "另外", "可以", "可否", "右边", "各个", "各自", "合计", "同时", "告诉", "咱们", "哪一", "哪个", "哪些", "哪里", "商品", "商城", "因为", "多少", "大概", "大约", "天数", "如何", "如果", "实际", "客户", "对比", "左右", "左边", "已经", "巴西", "希望", "帮忙", "帮我", "平台", "平均", "当中", "当年", "当月", "怎么", "总体", "总共", "总数", "总计", "您好", "情况", "想看", "想要", "想问", "我们", "或者", "所以", "所有", "找出", "找到", "承诺", "排名", "排行", "支付", "收到", "收取", "收货", "数值", "数字", "数据", "数目", "数量", "整个", "整体", "方面", "日期", "时候", "时长", "时间", "是否", "显示", "最低", "最多", "最大", "最好", "最小", "最少", "最差", "最快", "最慢", "最短", "最糟", "最近", "最长", "最高", "有关", "期间", "查查", "查看", "查询", "正常", "每个", "比例", "比率", "比较", "没有", "现在", "用户", "的话", "目前", "相关", "相比", "看到", "看看", "真正", "真的", "知道", "究竟", "答案", "签收", "累计", "结果", "给出", "统计", "网上", "而且", "能否", "范围", "表现", "订单", "请问", "货物", "费用", "还有", "这个", "这些", "这段", "送到", "送达", "通过", "那个", "那些", "部分", "里面", "金额", "需要", "顺便", "顾客", "麻烦", "上", "下", "不", "与", "个", "中", "为", "之", "也", "了", "于", "些", "人", "从", "他", "以", "件", "份", "会", "但", "低", "你", "共", "其", "内", "再", "几", "出", "到", "前", "区", "单", "占", "去", "又", "及", "各", "后", "向", "吗", "吧", "呀", "呢", "周", "和", "哈", "哎", "哦", "哪", "啊", "嘿", "在", "地", "均", "外", "多", "大", "天", "她", "好", "季", "它", "家", "对", "小", "少", "就", "州", "差", "帮", "平", "年", "并", "得", "快", "总", "想", "慢", "我", "或", "所", "才", "找", "把", "按", "数", "无", "日", "时", "是", "更", "最", "月", "有", "来", "查", "段", "每", "比", "没", "点", "率", "由", "的", "看", "着", "短", "种", "笔", "等", "算", "类", "给", "而", "能", "被", "要", "让", "请", "货", "跟", "过", "还", "这", "那", "都", "里", "量", "钱", "长", "问", "高"],

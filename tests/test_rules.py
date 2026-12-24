@@ -168,3 +168,42 @@ def test_dictionary_is_consistent():
     assert all(m in metrics for m, _, _ in words["metric_patterns"])
     fillers = words["filler"]["zh"]
     assert fillers == sorted(fillers, key=lambda x: (-len(x), x))
+
+
+# 复核时随口问出来的：以前这些都悄悄给了别的数，或者说没有订单
+@pytest.mark.parametrize("question, topic", [
+    ("里约以外的地区 2018 年准时率", "exclude"), ("On-time rate outside São Paulo in 2018", "exclude"),
+    ("除了圣保罗 2018 年 5 月的准时率", "exclude"), ("除圣保罗外 2018 年的准时率", "exclude"), ("On-time rate excluding São Paulo in 2018", "exclude"),
+    ("2018 年 6 月还没送到的订单有多少", "undelivered"), ("How many orders were not delivered in 2018?", "undelivered"),
+    ("2018 年 6 月迟到的订单平均晚了几天", "late_days"), ("How many days late were orders in June 2018?", "late_days"),
+    ("2018 年哪个州迟到的订单最多", "late_count"), ("Which state had the most late orders in 2018?", "late_count"),
+    ("2018 年上半年运费超过 50 雷亚尔的订单占比", "threshold"), ("Orders with freight above 50 in June 2018", "threshold"),
+    ("2018 年上半年订单数最多的州的准时率", "two_steps"), ("On-time rate in 2018 of the state with the most orders", "two_steps"),
+    ("圣保罗和南部 2018 年 5 月的准时率", "mixed_places"), ("圣保罗和东南部 2018 年 5 月的准时率比较", "mixed_places"),
+])
+def test_what_it_cannot_do_is_said_and_not_swallowed(question, topic):
+    got = rules.parse(question)
+    assert (got["kind"], got.get("topic")) == ("no_data", topic), got
+    item = next(x for x in config.load()["words"]["no_data"] if x["id"] == topic)
+    assert item["unsupported"] and item["instead_zh"] and item["instead_en"]
+
+
+@pytest.mark.parametrize("question, metric", [
+    ("2018 年 6 月没按时送到的占多少", "on_time_rate"), ("What share of orders were not delivered on time in June 2018?", "on_time_rate"),
+    ("2018 年 6 月迟到了多少单", "on_time_rate"), ("2018 年最慢的三个州", "delivery_days"), ("东南部的圣保罗 2018 年 5 月的准时率", "on_time_rate"),
+    ("2018 年上半年准时率最低的州", "on_time_rate"),
+])
+def test_wording_close_to_that_is_still_answered(question, metric):
+    got = rules.parse(question)
+    assert got["kind"] == "answer" and got["metrics"] == [metric], got
+
+
+def test_places_added_together_give_one_total():
+    assert rules.parse("2018 年 5 月圣保罗、里约一共有多少订单")["by"] == []
+    assert rules.parse("2018 年 5 月圣保罗、里约分别有多少订单")["by"] == ["state"]
+    assert rules.parse("2018 年 5 月圣保罗、里约一共有多少订单，分别多少")["by"] == ["state"]
+
+
+def test_a_holiday_week_is_not_the_whole_month():
+    got = rules.parse("2018 年 2 月情人节那周的订单数")
+    assert got["kind"] == "ask" and "time" in got["missing"]

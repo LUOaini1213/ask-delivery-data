@@ -3,6 +3,8 @@
     python scripts/score_run.py test          重新打分，写 results/first_run.json
     python scripts/score_run.py test --check  重新打分，和已有的结果逐项比，不一样就报错
     python scripts/score_run.py test2         第二次考试，写 results/second_exam.json
+    python scripts/score_run.py free          复核时随口问的 40 句，写 results/free_questions.json
+    python scripts/score_run.py sql_ask       直接写 SQL、但允许追问的那种做法，两次考试的题一起，写 results/sql_ask.json
     python scripts/score_run.py again         重新答的那一遍，写 results/again.json（不进仓）
 
 打分只用存下来的回答，不调用大模型，也不需要原始数据。
@@ -16,7 +18,8 @@ from askdata import answer, config, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 ORDER = ["words", "sql", "pick", "ours"]
-TARGET = {"test": "first_run", "test2": "second_exam", "again": "again", "dev": "practice_1", "dev2": "practice_2"}
+MORE = {"free": ["words", "sql", "sql_ask", "ours"]}  # 每套题考了哪几种做法，没写的就是上面四种
+TARGET = {"test": "first_run", "test2": "second_exam", "again": "again", "dev": "practice_1", "dev2": "practice_2", "free": "free_questions"}
 
 
 def read_lines(path):
@@ -28,12 +31,12 @@ def paper(name, part):
     return json.loads((EVAL / f"{'test' if name == 'again' else name}_{part}.json").read_text(encoding="utf-8"))
 
 
-def grade(name):
+def grade(name, order=None):
     """返回 (逐题结论, 汇总)。"""
     cards, gold = {c["id"]: c for c in paper(name, "cards")}, {g["id"]: g for g in paper(name, "gold")}
     con = mart.open_daily()
     details, summary = {}, {}
-    for approach in ORDER:
+    for approach in order or MORE.get(name, ORDER):
         path = EVAL / "runs" / name / f"{approach}.jsonl"
         if not path.exists():
             continue
@@ -85,13 +88,21 @@ def total(rows, gold, cards):
     }
 
 
-def main(name, check=False):
+def report(name):
+    if name == "sql_ask":  # 两次考试以后补的对照，单独放一个文件，不进当时的成绩
+        sets = {part: grade(part, ["sql_ask"]) for part in ("test", "test2")}
+        out = {part: {"questions": len(paper(part, "labels")), **summary["sql_ask"], "each": details["sql_ask"]} for part, (details, summary) in sets.items()}
+        return {"note": "看过两次考试的成绩以后才补的，不算第一次成绩", **out}, {f"sql_ask {part}": summary["sql_ask"] for part, (_, summary) in sets.items()}
     details, summary = grade(name)
     labels = paper(name, "labels")
-    out = {"set": name, "questions": len(labels), "relabelled": sorted(x["id"] for x in labels if x.get("changed")),
-           "approaches": summary, "each": details}
+    return {"set": name, "questions": len(labels), "relabelled": sorted(x["id"] for x in labels if x.get("changed")),
+            "approaches": summary, "each": details}, summary
+
+
+def main(name, check=False):
+    out, summary = report(name)
     text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"
-    target = RESULTS / f"{TARGET[name]}.json"
+    target = RESULTS / f"{TARGET.get(name, name)}.json"
     if check:
         if target.read_text(encoding="utf-8") != text:
             raise SystemExit(f"{target.name} 和重新打的分不一样")
