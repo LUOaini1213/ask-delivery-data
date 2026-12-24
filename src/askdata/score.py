@@ -9,6 +9,7 @@ CLOSE = {"percent": 0.0051, "days": 0.0601, "count": 0.5}
 # 个别考题的原文问的是这几个数，不在 13 个指标里，只在核对标准答案时用
 EXTRA = {
     "within_7d_orders": {"id": "within_7d_orders", "zh": "7 天内送达的订单数", "en": "Orders delivered within 7 days", "unit": "count", "digits": 0, "den": None},
+    "on_time_orders": {"id": "on_time_orders", "zh": "准时签收的订单数", "en": "Orders received on time", "unit": "count", "digits": 0, "den": None},
     "canceled_orders": {"id": "canceled_orders", "zh": "取消的订单数", "en": "Cancelled orders", "unit": "count", "digits": 0, "den": None},
     "canceled_goods_value": {"id": "canceled_goods_value", "zh": "取消订单的商品金额", "en": "Goods value of cancelled orders", "unit": "money", "digits": 0, "den": None},
 }

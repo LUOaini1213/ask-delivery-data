@@ -16,14 +16,19 @@ SCHEMA = {"type": "object", "properties": {"question": {"type": "string"}}, "req
 
 
 def again(card, model):
-    """重写：同一张题卡、同一个模型，只换随机种子，放开一点随机。"""
-    body = {"model": model, "stream": False, "format": SCHEMA, "options": {"temperature": 0.7, "seed": 8, "num_ctx": 4096, "num_predict": 300},
-            "messages": [{"role": "user", "content": card["prompt"]}]}
-    text = httpx.post(f"{llm.URL}/api/chat", json=body, timeout=300).json()["message"]["content"]
-    try:
-        return json.loads(text).get("question", "").strip()
-    except json.JSONDecodeError:
-        return ""
+    """重写：同一张题卡、同一个模型，换随机种子，放开一点随机。写成空白就再换一个，最多换 8 个。"""
+    for seed in range(8, 16):
+        body = {"model": model, "stream": False, "format": SCHEMA, "options": {"temperature": 0.7, "seed": seed, "num_ctx": 4096, "num_predict": 300},
+                "messages": [{"role": "user", "content": card["prompt"]}]}
+        text = httpx.post(f"{llm.URL}/api/chat", json=body, timeout=300).json().get("message", {}).get("content", "")
+        try:
+            question = json.loads(text).get("question", "").strip()
+        except json.JSONDecodeError:
+            question = ""
+        if question:
+            return question, seed
+        print("空白", card["id"], seed, repr(text[:80]), flush=True)
+    return "", None
 
 
 def main(name, model, only=""):
@@ -33,9 +38,10 @@ def main(name, model, only=""):
         rows = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines()]
         for card in (c for c in cards if c["id"] in only.split(",")):
             row = next(r for r in rows if r["id"] == card["id"])
-            row.update(question=again(card, model), rewritten=True)
+            question, seed = again(card, model)
+            row.update(question=question, rewritten_with_seed=seed)
             print(card["id"], card["type"], row["question"], flush=True)
-        target.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8", newline="\n")
+            target.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8", newline="\n")
         return
     done = {}
     if target.exists():

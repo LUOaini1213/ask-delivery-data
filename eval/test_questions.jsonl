@@ -6,16 +6,16 @@
 {"id": "T06", "writer": "gemma3:4b", "question": "请提供 2017 年 8 月至 9 月期间，米纳斯吉拉斯州下的所有订单数。", "ms": 6546}
 {"id": "T07", "writer": "gemma3:4b", "question": "巴拉那州和圣保罗州2018年2月取消订单占总订单的比例是多少？", "ms": 6676}
 {"id": "T08", "writer": "gemma3:4b", "question": "单均运费", "ms": 3576}
-{"id": "T09", "writer": "gemma3:4b", "question": "", "ms": 4804}
+{"id": "T09", "writer": "gemma3:4b", "question": "2017年下半年，已完成的订单里，签收日期早于或等于承诺日期的一共有多少个占比？ 要找出数量最多的三个商品系列，请帮忙看看。", "ms": 4804, "rewritten": true, "rewritten_with_seed": 11}
 {"id": "T10", "writer": "gemma3:4b", "question": "那个，最近第三季度全国的，已经到家的订单有多少个啊？", "ms": 5612}
 {"id": "T11", "writer": "gemma3:4b", "question": "数据那边，2017年，订单在下单后168小时内到货的，各州分别有多少个？", "ms": 5712}
 {"id": "T12", "writer": "gemma3:4b", "question": "北部那个区段，2018年2月到5月的数据，买家给一星或两星的评价，比例是多少呀？", "ms": 6190}
 {"id": "T13", "writer": "gemma3:4b", "question": "2018年第二季度巴西各区汽车用品取消订单的总价钱是多少啊？", "ms": 5277}
-{"id": "T14", "writer": "gemma3:4b", "question": "", "ms": 24526}
+{"id": "T14", "writer": "gemma3:4b", "question": "2017年，付款成功到卖家发货，整个流程的耗时大概是多久？另外，哪个区域的订单最慢呢？", "ms": 24526, "rewritten": true, "rewritten_with_seed": 12}
 {"id": "T15", "writer": "gemma3:4b", "question": "巴伊亚州2017上半年买家支付的物流费用，每个月分别是多少雷亚尔呢？", "ms": 5451}
 {"id": "T16", "writer": "gemma3:4b", "question": "2018年2月到3月，中西部地区，物流总额大概占总金额多少比例啊？", "ms": 5070}
 {"id": "T17", "writer": "gemma3:4b", "question": "2018年1月圣保罗州的数据，平均每笔订单的运费是多少雷亚尔？", "ms": 5064}
-{"id": "T18", "writer": "gemma3:4b", "question": "", "ms": 4149}
+{"id": "T18", "writer": "gemma3:4b", "question": "4月东北部的已签收订单里，签收日期不晚于承诺日期的比例是多少啊？", "ms": 4149, "rewritten": true, "rewritten_with_seed": 9}
 {"id": "T19", "writer": "gemma3:4b", "question": "运动户外那2017年3月的数据，晚于承诺日期到的包裹占比是多少啊？", "ms": 4827}
 {"id": "T20", "writer": "gemma3:4b", "question": "2018年全国货离开卖家到承运商手里，不包括卖家准备时间，大概走了几天啊？", "ms": 5011}
 {"id": "T21", "writer": "gemma3:4b", "question": "那个17年11月全国运费总额是多少啊？", "ms": 4034}
@@ -25,9 +25,9 @@
 {"id": "T25", "writer": "gemma3:4b", "question": "那个，咱们2018年第二季度南里奥格兰德州的数据，平均每单运费多少啊？", "ms": 5188}
 {"id": "T26", "writer": "gemma3:4b", "question": "全国取消订单的商品价钱合计，雷亚尔，不含运费是多少啊？", "ms": 4538}
 {"id": "T27", "writer": "gemma3:4b", "question": "2017年第一季度全国的物流怎么样啊？", "ms": 3743}
-{"id": "T28", "writer": "gemma3:4b", "question": "", "ms": 23696}
+{"id": "T28", "writer": "gemma3:4b", "question": "5月米纳斯吉拉斯州的所有订单数据都给我看看，包括取消的都算上哦。", "ms": 23696, "rewritten": true}
 {"id": "T29", "writer": "gemma3:4b", "question": "最近全国订单从承运商到买家签收的平均几天，不含卖家备货时间？", "ms": 4732}
-{"id": "T30", "writer": "gemma3:4b", "question": "", "ms": 4168}
+{"id": "T30", "writer": "gemma3:4b", "question": "中西部已签收订单，下单到签收的平均天数是多少？", "ms": 4168, "rewritten": true, "rewritten_with_seed": 9}
 {"id": "T31", "writer": "gemma3:4b", "question": "取消订单占总订单的百分比是多少？", "ms": 4482}
 {"id": "T32", "writer": "gemma3:4b", "question": "圣保罗州2017年第四季度物流怎么样啊？", "ms": 4701}
 {"id": "T33", "writer": "gemma3:4b", "question": "小王，2017年2月期间，那批‘运动鞋’的库存周转率具体是怎么样的？", "ms": 5945}
