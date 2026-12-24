@@ -21,6 +21,7 @@
       detail: '看数字', definition: '口径', formula: '算法', owner: '负责人', sql: '看 SQL', sql2: '对照数用的 SQL', copy: '复制', copied: '已复制',
       askHead: '还差一样没说清，选一个：', askWhich: { metric: '想看哪个数？', time: '哪段时间？', place: '哪个地方？', dim: '按什么来比？' },
       why: { relative: '数据是 2016 到 2018 年的，「最近、上个月」这类话对不上具体日子。', no_year: '只说了月份，没说哪一年。', season: '年底、旺季、节日这类说法没有统一的起止日期。', half_read: '有一部分时间词没读懂，怕算错范围。', none: '' },
+      cannot: (what, instead) => `这里还做不到${what}。${instead}。`,
       noData: '这个库里没有', noDataPlain: '这个库里查不到这个问题。', near: '相近的有：', refuse: '这个不能查：', refuseNote: '这里只给汇总数字，不给单个买家或卖家的信息，也不能改数据。',
       empty: '这个范围里没有订单，算不出来。', outside: '数据只有 2016 年 9 月到 2018 年 10 月，你问的时间不在里面。',
       canAsk: '能查的有这些，点一个试试：', chartFirst: (n) => `图里只画订单最多的 ${n} 个，全部在「看数字」里。`, noChart: '这种分组不画图，请看数字。',
@@ -39,6 +40,7 @@
       detail: 'Show the figures', definition: 'Definition', formula: 'Formula', owner: 'Owner', sql: 'Show the SQL', sql2: 'SQL for the comparison figure', copy: 'Copy', copied: 'Copied',
       askHead: 'One thing is still open. Pick one:', askWhich: { metric: 'Which number?', time: 'Which period?', place: 'Which place?', dim: 'Compare what?' },
       why: { relative: 'The data covers 2016 to 2018, so “recently” or “last month” does not point to a date.', no_year: 'You gave a month but no year.', season: 'Year-end, peak season and holidays have no agreed start and end dates.', half_read: 'Part of the period was not understood, so the range could be wrong.', none: '' },
+      cannot: (what, instead) => `Not supported yet: ${what}. ${instead}.`,
       noData: 'This database has no data on ', noDataPlain: 'This database cannot answer that question.', near: 'The closest it has: ', refuse: 'Not allowed: ', refuseNote: 'Only totals and averages are shown here. No information about a single buyer or seller, and no changes to the data.',
       empty: 'There are no orders in this range, so there is nothing to compute.', outside: 'The data runs from September 2016 to October 2018. Your period is outside it.',
       canAsk: 'These are the numbers it has. Pick one to try:', chartFirst: (n) => `The chart shows the ${n} with the most orders; the figures list them all.`, noChart: 'This split has no chart; see the figures.',
@@ -134,8 +136,9 @@
       box.append(el('p', { class: 'sentence', text: t().refuse + (item ? item[lang] : '') }), el('p', { text: t().refuseNote }));
       return;
     }
-    const text = read.topic === 'period' ? t().outside : item ? (lang === 'zh' ? `${t().noData}「${item.zh}」。` : `${t().noData}${item.en}.`) : t().noDataPlain;
-    box.append(el('p', { class: 'sentence', text }));
+    if (item && item.unsupported) box.append(el('p', { class: 'sentence', text: t().cannot(item[lang], item[`instead_${lang}`]) }));
+    const text = item && item.unsupported ? '' : read.topic === 'period' ? t().outside : item ? (lang === 'zh' ? `${t().noData}「${item.zh}」。` : `${t().noData}${item.en}.`) : t().noDataPlain;
+    if (text) box.append(el('p', { class: 'sentence', text }));
     if (item && item.near) box.append(el('p', { text: t().near + engine.metricOf(item.near)[lang] }));
     box.append(el('p', { class: 'quiet', text: t().canAsk }));
     const row = el('div', { class: 'chips' });

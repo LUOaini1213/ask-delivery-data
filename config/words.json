@@ -145,11 +145,14 @@
  "no_data": [
   {
    "id": "threshold",
-   "zh": "「低于多少、高于多少」这种筛选（可以改问排名，比如「准时率最低的五个州」）",
-   "en": "“above or below some value” filters (ask for a ranking instead, such as “the five states with the lowest on-time rate”)",
+   "zh": "按数值筛选（低于多少、高于多少）",
+   "en": "filtering by value (above or below some figure)",
    "near": null,
    "words": [],
-   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+"]
+   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+"],
+   "unsupported": true,
+   "instead_zh": "可以改问排名，比如「2018 年上半年准时率最低的五个州」",
+   "instead_en": "Ask for a ranking instead, such as “the five states with the lowest on-time rate in 2018”"
   },
   {
    "id": "canceled_value",
@@ -311,9 +314,12 @@
   {
    "id": "exclude",
    "zh": "「除了某地以外」这种排除法",
-   "en": "“everything except …” filters",
+   "en": "leaving some places out (“everything except …”)",
    "near": null,
-   "words": []
+   "words": [],
+   "unsupported": true,
+   "instead_zh": "可以直接写出要看的那几个州",
+   "instead_en": "Name the states you do want instead"
   }
  ],
  "refuse": [
