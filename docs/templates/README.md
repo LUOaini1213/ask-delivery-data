@@ -1,0 +1,87 @@
+# 用一句话查物流数据
+
+不会写 SQL 的人，用一句中文或英文，就能查巴西一个电商平台 {{orders}} 个真实订单的物流数字；每个答案都带口径、时间范围和 SQL。
+{{test_total}} 道没见过的题，只看第一次成绩：答对 {{ours_right}} 道，**答错但看着正常的 {{ours_silent}} 道**；让同一个大模型直接写 SQL，是 {{sql_right}} 道和 {{sql_silent}} 道。
+最大的局限：题目由另一个小模型照题卡写，比真人的问法规整；数据是 2016 到 2018 年的公开样本，不是任何公司的内部数据。
+
+**打开网页就能试**：下载后双击 `web/index.html`，不用联网，手机也能看。
+
+![网页截图：问「2018 年上半年哪个州送得最慢」，给出一句解读、条形图、口径和提醒](docs/img/page_answer.png)
+
+## 为什么做这个
+
+用大模型查数，最怕的不是答不出来，而是给了一个错的数，看上去却很正常。比如问「退货率」，库里没有，它拿取消率顶上；问「5 月的准时率」，没说哪一年，它自己挑一年。这个项目就围着一件事做：**宁可多问一句，也不给看不出来的错数。**
+
+## 成绩
+
+{{score_table}}
+
+- 「看着正常的错」：给了数，但不是问的人要的，而且没有任何提示。没说清却不问、库里没有却硬答，都算。
+- 后三种做法用同一个本机大模型 qwen3.5:4b，看到同样的指标定义和例子，都被告知哪些不能查。
+- 追问一次以后：说得清楚和没说清的 {{open_total}} 道里，本方案答对 {{ours_after}} 道。这里假设提问的人照实补上了缺的那一样。
+- 每题耗时是大模型读一次问题的时间。跑的时候笔记本还在忙别的，只能当个大概。
+- 评分办法在出题以前就写好提交了，看到成绩以后没有改，见 [评分办法](docs/评分办法.md)。错在哪、为什么，见 [成绩与教训](docs/成绩与教训.md)。
+
+![四种做法的成绩](docs/img/page_scores.png)
+
+## 怎么做到的
+
+| 步骤 | 做法 | 代码 |
+|---|---|---|
+| 1. 建小数仓 | 原始文件变成一单一行的明细，再加总成「哪天下单 × 收货州 × 商品大类」。{{metric_count}} 个指标的口径写死在一处 | `sql/`、`config/metrics.json` |
+| 2. 核对指标 | 另写一段代码，用 pandas 直接从原始文件重算，{{metric_checks}} 个数逐个比，对不上 {{metric_wrong}} 个 | `scripts/independent.py`、`scripts/check_metrics.py` |
+| 3. 读问题 | 词典读字面，大模型读意思，各读一遍。指标要两边都认；时间和地名只由程序读 | `src/askdata/rules.py`、`src/askdata/approaches.py` |
+| 4. 没说清就问 | 缺时间、缺年份、指标说得笼统、地方含糊，或者两边读法不一致，都先追问，给选项 | 同上 |
+| 5. 程序拼 SQL | 指标、分组、州名只能从名单里选；大模型写的字不进 SQL | `src/askdata/sqlgen.py` |
+| 6. 一句解读 | 大模型写，程序逐个核对数字、方向和地名。{{sentence_total}} 句里换掉 {{sentence_blocked}} 句；放行的我逐句读过，{{sentence_passed_wrong}} 句说错 | `src/askdata/answer.py` |
+| 7. 网页 | 同一份词典、同一套规矩，用 JavaScript 另写一遍，在浏览器里算 | `web/src/engine.js` |
+
+口径会改变结论。原始数据里的承诺时间是当天零点，如果直接比时刻，承诺当天送到的订单都会算成迟到。这里只比日期，全部订单的准时率是 {{total_on_time}}。
+
+## 文档
+
+- [产品文档](docs/产品文档.md)（[English](docs/product_brief_en.md)）：给谁用、优先级、流程、验收标准、上线步骤、看哪些数。用户是设想的，没有做过访谈。
+- [竞品调研](docs/竞品调研.md)（[English](docs/competitor_summary_en.md)）：Quick BI 智能小Q、帆软 FineChatBI、Tableau、Power BI Copilot 各看七件事，另加一节给海外团队用要多想什么。只读官方文档，没有试用。
+- [使用手册](docs/使用手册.md)：怎么问，哪些不能问，答案不对找谁。
+- [设计说明](docs/设计说明.md)、[评分办法](docs/评分办法.md)、[成绩与教训](docs/成绩与教训.md)。
+
+## 哪些是真的，哪些不是
+
+| 类别 | 内容 |
+|---|---|
+| 真实公开数据 | 订单、运费、各个时间点、评价。来自 Olist，原始文件不进仓 |
+| 自己定的 | 指标口径；73 个葡萄牙语类别归成 14 个大类；州和大区的中文名 |
+| 模型写的 | 考题（gemma3:4b）和练习题（qwen2.5:3b、phi4-mini:3.8b）；标准答案由人读题后定，由程序算 |
+| 虚构 | `tests/fixture/` 里的 411 个小订单，只给测试用 |
+| 设想的 | 产品文档里的用户、上线人数和门槛；指标的负责人都是占位 |
+
+## 局限
+
+- 考题只有 {{test_total}} 道，差一两道说明不了什么。题目由小模型照题卡写，比真人规整；真人会有错别字、半句话和黑话。
+- 标准答案由做系统的人读题后定，虽然定的时候不看任何回答，仍可能有偏向。
+- 词典是手工攒的，换一个行业要重写。网页里能随便问的是词典版，不是大模型版。
+- 没有按人限定能看哪些州，没有多币种和多时区，不记得上一句问了什么。
+- 数据只完整到 2018 年 8 月，只是平台订单的一部分。
+
+## 怎么运行
+
+需要 Python 3.11 和 Node（只有测试和截图用得到 Node）。
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt    # Linux 和 macOS 用 .venv/bin/python
+.venv/Scripts/python -m pytest                             # {{tests}} 个测试，不联网，不用大模型
+.venv/Scripts/python scripts/run_all.py                    # 下载数据，全部重算，打分，生成网页和文档
+```
+
+`run_all.py` 用存下来的大模型回答打分。要让大模型重新答一遍，先装 Ollama 和 `qwen3.5:4b`，再加 `--ask-model`。文档里的数字都由 `scripts/build_docs.py` 从 `results/` 填，出处在 `results/facts.json`。故意改坏 {{broken_total}} 处关键代码，测试抓到 {{broken_caught}} 处，见 `results/broken_on_purpose.json`。
+
+## 数据和许可
+
+- 数据：[olist/work-at-olist-data](https://github.com/olist/work-at-olist-data) 的一个固定提交，每个文件的 SHA-256 在 `data/raw_manifest.json`。那个仓附的是 MIT 许可；同一份数据在 [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 上标的是 CC BY-NC-SA 4.0（署名、非商业、相同方式共享）。这里按更严的后者对待。
+- `data/daily.csv.gz` 和网页里的数据由它加总而来，同样按 CC BY-NC-SA 4.0 提供，不作商业用途。
+- 代码：MIT，见 `LICENSE`。作者 Wenjie Luo，在 AI 助手协助下完成，包括代码、测试和文档。
+
+## English summary
+
+Ask delivery data in one sentence, in Chinese or English. The data is a public sample of {{orders}} real orders from a Brazilian marketplace (Olist, 2016 to 2018). A dictionary reads the words and a local language model reads the meaning; if they agree and nothing is missing, a program writes the SQL from an allow-list. If something is unclear, it asks; if the data is not there, it says so. Every answer comes with its definition, dates and SQL, and the numbers in the one-sentence explanation are checked by code. On {{test_total}} questions written by another model that never saw the code, scored once under rules fixed in advance: {{ours_right}} right and {{ours_silent}} wrong but normal-looking, against {{sql_right}} and {{sql_silent}} when the same model writes SQL directly, and {{words_right}} and {{words_silent}} for keyword rules alone. The page in `web/index.html` works offline and runs the keyword version; the model's answers are recorded. Limits: small test set, questions tidier than real ones, old public data. Built with AI assistance.
