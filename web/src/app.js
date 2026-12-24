@@ -374,9 +374,11 @@
         el('div', { class: 'split', role: 'img', 'aria-label': parts.map((p) => `${p[2]} ${p[1]}`).join(', ') },
           parts.filter((p) => p[1]).map(([c, n, name, ink]) => el('span', { style: `background:${c};color:${ink};flex:${n} 0 0`, title: `${name}: ${n}`, text: String(n) }))));
     }
-    const head = el('tr', {}, s.columns.map((c, i) => el('th', { class: i ? 'n' : '', text: c })));
-    box.append(el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, recorded.scores.map((row) => el('tr', {}, [s.names[row.id], ...row.cells[lang]].map((c, i) => el('td', { class: i ? 'n' : '', text: c }))))))));
+    const table = (rows) => el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, s.columns.map((c, i) => el('th', { class: i ? 'n' : '', text: c })))),
+      el('tbody', {}, rows.map((row) => el('tr', {}, [s.names[row.id], ...row.cells[lang]].map((c, i) => el('td', { class: i ? 'n' : '', text: c })))))));
+    box.append(table(recorded.scores));
     for (const line of s.scoresNotes) box.append(el('p', { class: 'quiet', style: 'margin:10px 0 0', text: line }));
+    if (recorded.second) box.append(el('h3', { text: s.secondTitle }), el('p', { class: 'quiet', text: s.secondLead }), table(recorded.second));
   }
 
   let approach = 'ours';

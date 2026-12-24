@@ -10,7 +10,7 @@ import re
 import sys
 
 import _path  # noqa: F401
-from askdata import config
+from askdata import answer, config, score
 from askdata.paths import RESULTS, ROOT
 
 TARGETS = {"README.md": "README.md", "产品文档.md": "docs/产品文档.md", "product_brief_en.md": "docs/product_brief_en.md",
@@ -78,6 +78,8 @@ def run_facts(f):
         f.add(f"{a}_overask", s["clear"]["asked"], f"{src}{a}.clear.asked")
         f.add(f"{a}_refused", s["closed"]["refused"], f"{src}{a}.closed.refused")
         f.add(f"{a}_clear_right", s["clear"]["right"], f"{src}{a}.clear.right")
+        f.add(f"{a}_clear_silent", s["clear"]["silent"], f"{src}{a}.clear.silent")
+        f.add(f"{a}_vague_silent", s["vague"]["silent"], f"{src}{a}.vague.silent")
         f.add(f"{a}_after", s["clear"]["right_after_one_reply"] + s["vague"]["right_after_one_reply"], f"{src}{a}.*.right_after_one_reply")
         sec = s["median_seconds"]
         f.add(f"{a}_seconds", f"{sec:.0f} 秒" if sec >= 1 else "不到 0.1 秒", f"{src}{a}.median_seconds")
@@ -88,6 +90,7 @@ def run_facts(f):
     f.add("closed_total", ours["closed"]["total"], f"{src}ours.closed.total")
     f.add("open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
     f.add("score_table", score_table(r), "results/first_run.json: approaches")
+    f.add("example_table", example_table(), "eval/runs/test/ 和 eval/test_gold.json")
     f.add("ours_wrong_total", n - ours["right"], f"{src}ours.right")
     f.add("ours_wrong_table", wrong_table(r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
     q = load("sentences")
@@ -107,6 +110,33 @@ def wrong_table(each):
     return "\n".join(lines)
 
 
+# 挑几道「看着正常的错」给人看：题号、哪种做法、看哪一行、问的是什么、错在哪
+EXAMPLES = [
+    ("T13", "pick", ["southeast"], "2018 年第 2 季度，东南部取消的汽车用品订单值多少钱", "把没取消的也算进去了"),
+    ("T11", "pick", ["SP"], "2017 年圣保罗州有多少单在 168 小时内送到", "给的是全部签收的订单"),
+    ("T04", "sql", [], "2017 年 3 月从付款到卖家发货平均几天，时间记反的不算", "条件写反了：该去掉时间记反的订单，它偏偏只留下这种"),
+    ("T51", "sql", ["southeast"], "2018 年 7 月东南部的卖家几天把货交出去", "拿成了路上的天数；大模型选指标也错成一样"),
+    ("T08", "sql", [], "单均运费（没说哪段时间）", "自己当成了全部时间；大模型选指标也没问"),
+]
+
+
+def example_table():
+    runs = {a: {r["id"]: r for r in map(json.loads, (ROOT / "eval" / "runs" / "test" / f"{a}.jsonl").read_text(encoding="utf-8").splitlines())}
+            for a in ("pick", "sql")}
+    gold = {g["id"]: g for g in json.loads((ROOT / "eval" / "test_gold.json").read_text(encoding="utf-8"))}
+    lines = ["| 问的是 | 做法 | 它给的 | 应该是 | 错在哪 |", "|---|---|---:|---:|---|"]
+    for i, a, key, question, why in EXAMPLES:
+        meant = gold[i]["meant"]
+        metric = score.metric_info(meant["metrics"][0])
+        got = next(r for r in runs[a][i]["rows"] if r[:len(key)] == key)[len(key)]
+        if gold[i]["want"]["kind"] == "ask":
+            right = "先问时间"
+        else:
+            right = answer.show(next(r for r in gold[i]["rows"] if r["key"] in (key, []))["values"][0], metric, "zh")
+        lines.append(f"| {question} | {NAMES[a].split('，')[0]} | {answer.show(got, metric, 'zh')} | {right} | {why} |")
+    return "\n".join(lines)
+
+
 def second_facts(f):
     r, after = load("second_exam"), load("after_fixes")
     src = "results/second_exam.json: approaches."
@@ -119,6 +149,7 @@ def second_facts(f):
         f.add(f"s2_{a}_right_pct", pct(s["right"], n), f"{src}{a}.right")
         f.add(f"s2_{a}_silent", s["silent"], f"{src}{a}.silent")
         f.add(f"s2_{a}_clear_right", s["clear"]["right"], f"{src}{a}.clear.right")
+        f.add(f"s2_{a}_clear_silent", s["clear"]["silent"], f"{src}{a}.clear.silent")
         f.add(f"s2_{a}_overask", s["clear"]["asked"], f"{src}{a}.clear.asked")
         f.add(f"s2_{a}_silent_pct", pct(s["silent"], n, 1 if s["silent"] else 0), f"{src}{a}.silent")
         f.add(f"s2_{a}_asked_right", s["vague"]["asked_right"], f"{src}{a}.vague.asked_right")

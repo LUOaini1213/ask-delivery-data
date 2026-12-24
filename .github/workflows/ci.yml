@@ -17,5 +17,7 @@ jobs:
       # 不联网、不用大模型、不需要原始数据：用虚构小数据测数仓，用存下来的回答重新打分
       - run: python -m pytest -q
       - run: python scripts/score_run.py test --check
+      - run: python scripts/score_run.py test2 --check
+      - run: python scripts/replay.py --check
       - run: python scripts/check_sources.py
       - run: python scripts/build_docs.py --check

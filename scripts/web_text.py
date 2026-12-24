@@ -38,7 +38,7 @@ def recorded():
         return {"text": text}
     run = json.loads(path.read_text(encoding="utf-8"))
     score_text(text, run)
-    return {"text": text, "scores": score_rows(run), "questions": question_rows(run)}
+    return {"text": text, "scores": score_rows(run), "second": second_exam(text), "questions": question_rows(run)}
 
 
 def score_rows(run):
@@ -54,21 +54,20 @@ def score_rows(run):
     return out
 
 
-def second_exam():
-    """第二次考试的成绩，写成一段话；还没考就不写。"""
+def second_exam(text):
+    """第二次考试的成绩；还没考就不放。"""
     path = RESULTS / "second_exam.json"
     if not path.exists():
-        return {"zh": [], "en": []}
+        return None
     run = json.loads(path.read_text(encoding="utf-8"))
-    n, a = run["questions"], run["approaches"]
-    return {"zh": [f"照这次的教训改完，又用 {n} 道新题考了一次：本方案答对 {a['ours']['right']} 道、看着正常的错 {a['ours']['silent']} 道；"
-                   f"大模型选指标 {a['pick']['right']} 道和 {a['pick']['silent']} 道；直接写 SQL {a['sql']['right']} 道和 {a['sql']['silent']} 道；关键词规则 {a['words']['right']} 道和 {a['words']['silent']} 道。"],
-            "en": [f"After fixing what this test showed, a second set of {n} new questions gave: this project {a['ours']['right']} right and {a['ours']['silent']} silent errors; "
-                   f"model picks metrics {a['pick']['right']} and {a['pick']['silent']}; model writes SQL {a['sql']['right']} and {a['sql']['silent']}; keyword rules {a['words']['right']} and {a['words']['silent']}."]}
+    n = run["questions"]
+    text["zh"].update({"secondTitle": f"照教训改完，又考了一次：{n} 道新题", "secondLead": "换随机种子抽新题卡，还是另一个模型写题，评分办法不变，同样只答一次。"})
+    text["en"].update({"secondTitle": f"After the fixes, a second test: {n} new questions", "secondLead": "New cards from a new random seed, written by the same other model, scored by the same rules, answered once."})
+    return score_rows(run)
 
 
 def score_text(text, run):
-    n, second = run["questions"], second_exam()
+    n = run["questions"]
     clear = {a: s["clear"] for a, s in run["approaches"].items()}
     ours, sql = run["approaches"]["ours"], run["approaches"]["sql"]
     text["zh"].update({
@@ -76,8 +75,9 @@ def score_text(text, run):
         "scoresLead": f"最怕的不是答不出来，是给了错的数却看着正常。{n} 道题里，大模型直接写 SQL 有 {sql['silent']} 道这样的错，本方案有 {ours['silent']} 道。",
         "right": "答对（含该问就问、该拒就拒）", "visible": "没答对，但看得出来", "silent": "答错但看着正常",
         "columns": ["做法", "答对", "答错但看着正常", "没说清时问对", "说清了还多问", "该拒绝时拒绝", "每题耗时中位数"],
-        "scoresNotes": [f"代价是多问：说得清楚的 {clear['ours']['total']} 道里，本方案直接答对 {clear['ours']['right']} 道，大模型选指标是 {clear['pick']['right']} 道。词典不认识的说法，本方案宁可停下来问。"]
-                       + second["zh"] + ["题目由另一个模型（gemma3:4b）照题卡写，它没看过代码和词典；标准答案由另一段代码从原始文件算。评分办法在出题前写好，只报第一次成绩。",
+        "scoresNotes": [f"代价是多问：说得清楚的 {clear['ours']['total']} 道里，本方案直接答对 {clear['ours']['right']} 道，大模型选指标是 {clear['pick']['right']} 道。词典不认识的说法，本方案宁可停下来问。",
+                        f"中间两种做法按设计不会追问，没说清的题一定拿不到分。只看说得清楚的题，看着正常的错是：本方案 {clear['ours']['silent']} 道，大模型选指标 {clear['pick']['silent']} 道，直接写 SQL {clear['sql']['silent']} 道，关键词规则 {clear['words']['silent']} 道。"]
+                       + ["题目由另一个模型（gemma3:4b）照题卡写，它没看过代码和词典；标准答案由另一段代码从原始文件算。评分办法在出题前写好，只报第一次成绩。",
                         "大模型都是本机的 qwen3.5:4b，跑在一台同时忙着别的事的笔记本上，耗时只能当个大概。"],
         "recordsTitle": "逐题看：录好的回答",
         "recordsLead": "下面是考试当时存下来的回答，不是现场算的。选一种做法，再点开一道题，看它答了什么、标准答案是什么。",
@@ -89,8 +89,9 @@ def score_text(text, run):
         "scoresLead": f"The worst case is not “no answer” but a wrong number that looks normal. Out of {n} questions, letting the model write SQL gave {sql['silent']} of those; this project gave {ours['silent']}.",
         "right": "Right (including asking or declining when it should)", "visible": "Not right, but visibly so", "silent": "Wrong but looks normal",
         "columns": ["Approach", "Right", "Wrong but looks normal", "Asked right when unclear", "Asked needlessly", "Declined when it should", "Median time"],
-        "scoresNotes": [f"The price is more questions back: of {clear['ours']['total']} clear questions this project answers {clear['ours']['right']} at once, against {clear['pick']['right']} when the model picks metrics. It stops and asks when it meets wording it does not know."]
-                       + second["en"] + ["The questions were written by another model (gemma3:4b) from question cards; it never saw the code or the dictionary. Expected answers come from separate code that reads the raw files. The scoring rules were written first and only the first run is reported.",
+        "scoresNotes": [f"The price is more questions back: of {clear['ours']['total']} clear questions this project answers {clear['ours']['right']} at once, against {clear['pick']['right']} when the model picks metrics. It stops and asks when it meets wording it does not know.",
+                        f"The two middle approaches cannot ask back by design, so unclear questions always count against them. On clear questions alone, silent errors are: this project {clear['ours']['silent']}, model picks metrics {clear['pick']['silent']}, model writes SQL {clear['sql']['silent']}, keyword rules {clear['words']['silent']}."]
+                       + ["The questions were written by another model (gemma3:4b) from question cards; it never saw the code or the dictionary. Expected answers come from separate code that reads the raw files. The scoring rules were written first and only the first run is reported.",
                         "The language model is qwen3.5:4b on a laptop that was busy with other work, so the times are only a rough guide."],
         "recordsTitle": "Question by question: recorded answers",
         "recordsLead": "These answers were saved during the test; nothing is computed live. Pick an approach, then open a question to compare its answer with the expected one.",

@@ -17,9 +17,10 @@
 {{score_table}}
 
 - 「看着正常的错」：给了数，但不是问的人要的，而且没有任何提示。没说清却不问、库里没有却硬答，都算。
-- **代价是多问。** 说得清楚的 {{clear_total}} 道里，本方案直接答对 {{ours_clear_right}} 道，比「大模型选指标」的 {{pick_clear_right}} 道少，因为词典不认识的说法它宁可停下来问。提问的人答一句以后，{{open_total}} 道该给数的题能对 {{ours_after}} 道。
-- **加了大模型，答对的没有变多。** 只靠词典也是 {{words_right}} 道；大模型的好处是看着正常的错从 {{words_silent}} 道减到 {{ours_silent}} 道。
-- 照这次的教训改完，又用 {{s2_total}} 道新题考了一次：本方案答对 {{s2_ours_right}} 道，看着正常的错 {{s2_ours_silent}} 道；直接写 SQL 是 {{s2_sql_right}} 道和 {{s2_sql_silent}} 道。
+- 「大模型选指标」和「直接写 SQL」按设计不会追问，没说清的 {{vague_total}} 道一定拿不到分。**只看说得清楚的 {{clear_total}} 道**，看着正常的错是：本方案 {{ours_clear_silent}} 道，大模型选指标 {{pick_clear_silent}} 道，直接写 SQL {{sql_clear_silent}} 道。
+- **代价是多问。** 同样这 {{clear_total}} 道，本方案直接答对 {{ours_clear_right}} 道，大模型选指标是 {{pick_clear_right}} 道，因为词典不认识的说法，本方案宁可停下来问。提问的人答一句以后，{{open_total}} 道该给数的题能对 {{ours_after}} 道。
+- **加了大模型，答对的没有变多。** 只靠词典也是 {{words_right}} 道；大模型的好处是看着正常的错从 {{words_silent}} 道减到 {{ours_silent}} 道。题少，差两道说明不了太多。
+- **照这次的教训改完，又用 {{s2_total}} 道新题考了一次**：本方案答对 {{s2_ours_right}} 道，看着正常的错 {{s2_ours_silent}} 道；直接写 SQL 是 {{s2_sql_right}} 道和 {{s2_sql_silent}} 道。
 - 前三种做法用同一个本机小模型 qwen3.5:4b，看到同样的指标定义和五个例子，都被告知哪些不能查；本方案另有两个「该追问」的例子。换更大的模型，直接写 SQL 会好不少，差距会变小，这里没有测。
 - 每题耗时是大模型读一次问题的时间，跑的时候笔记本还在忙别的，只能当个大概。
 - 评分办法在出题以前就写好提交了，看到成绩以后没有改，见 [评分办法](docs/评分办法.md)。每道错题和原因，见 [成绩与教训](docs/成绩与教训.md)。
@@ -35,7 +36,7 @@
 | 3. 读问题 | 词典读字面，大模型读意思，各读一遍。指标要两边都认；时间和地名只由程序读 | `src/askdata/rules.py`、`src/askdata/approaches.py` |
 | 4. 没说清就问 | 缺时间、缺年份、指标说得笼统、地方含糊，或者两边读法不一致，都先追问，给选项 | 同上 |
 | 5. 程序拼 SQL | 指标、分组、州名只能从名单里选；大模型写的字不进 SQL | `src/askdata/sqlgen.py` |
-| 6. 一句解读 | 大模型写，程序核对数字、方向、地名和指标，对不上就换成程序写的。第一次 {{sentence_total}} 句里拦下 {{sentence_blocked}} 句；放行的我逐句读过，{{sentence_passed_wrong}} 句说了事实里没有的话，后来又加了两项核对 | `src/askdata/approaches.py` |
+| 6. 一句解读 | 大模型写，程序核对数字、方向、地名和指标，对不上就换成程序写的。第一次考试放行的 {{sentence_passed}} 句我逐句读过，{{sentence_passed_wrong}} 句说了事实里没有的话；补了两项核对以后，第二次放行 {{s2_sentence_passed}} 句，{{s2_sentence_passed_wrong}} 句说错 | `src/askdata/approaches.py` |
 | 7. 网页 | 同一份词典、同一套规矩，用 JavaScript 另写一遍，在浏览器里算 | `web/src/engine.js` |
 
 口径会改变结论。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。

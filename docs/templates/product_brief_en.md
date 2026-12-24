@@ -13,12 +13,13 @@
 | Later | Limits by person and state; remembering choices; weekly list of unknown words; currencies and time zones | Not done |
 | Will not do | Forecasts, reasons, single buyers or sellers, edits | – |
 
-| Acceptance | Target | First run on {{test_total}} unseen questions |
-|---|---|---|
-| Wrong but looks normal | at most 5% | {{ours_silent}} ({{ours_silent_pct}}) |
-| Right | at least 75% | {{ours_right}} ({{ours_right_pct}}) |
-| Unclear questions asked back correctly | at least 8 in 10 | {{ours_asked_right}} of {{vague_total}} |
-| Questions it must decline | all | {{ours_refused}} of {{closed_total}} |
+| Acceptance | Target | First test, {{test_total}} unseen questions | After fixes, {{s2_total}} new ones |
+|---|---|---|---|
+| Wrong but looks normal | at most 5% | {{ours_silent}} ({{ours_silent_pct}}) | {{s2_ours_silent}} ({{s2_ours_silent_pct}}) |
+| Right | at least 75% | {{ours_right}} ({{ours_right_pct}}) | {{s2_ours_right}} ({{s2_ours_right_pct}}) |
+| Unclear questions asked back correctly | at least 8 in 10 | {{ours_asked_right}} of {{vague_total}} | {{s2_ours_asked_right}} of {{s2_vague_total}} |
+| Questions it must decline | all | {{ours_refused}} of {{closed_total}} | {{s2_ours_refused}} of {{s2_closed_total}} |
+| Model-written sentences shown without a false claim | all | {{sentence_passed}} shown, {{sentence_passed_wrong}} wrong | {{s2_sentence_passed}} shown, {{s2_sentence_passed_wrong}} wrong |
 
 **Rollout.** (1) Shadow run by the data team, 200 questions checked by hand. (2) Ten users in one region for two weeks. (3) One department. (4) Everyone. A step back is triggered by one wrong figure that would have changed a decision, or by a lower test score after a model or dictionary change.
 

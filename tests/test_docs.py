@@ -16,8 +16,9 @@ def test_documents_match_the_results():
     assert done.returncode == 0, done.stderr
 
 
-def test_scores_can_be_recomputed_from_the_saved_answers():
-    done = subprocess.run([sys.executable, "scripts/score_run.py", "test", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+@pytest.mark.parametrize("command", [["score_run.py", "test"], ["score_run.py", "test2"], ["replay.py"]])
+def test_scores_can_be_recomputed_from_the_saved_answers(command):
+    done = subprocess.run([sys.executable, "scripts/" + command[0], *command[1:], "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     assert done.returncode == 0, done.stderr
 
 
@@ -53,7 +54,7 @@ def test_live_check_result_is_clean():
 
 
 def public_files():
-    listed = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    listed = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     names = listed.stdout.splitlines() if listed.returncode == 0 and listed.stdout else [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file()]
     return [ROOT / n for n in names if n.endswith((".md", ".py", ".js", ".cjs", ".json", ".jsonl", ".html", ".css", ".sql", ".csv", ".yml", ".txt")) and (ROOT / n).exists()]
 
@@ -78,8 +79,10 @@ def test_page_is_built_from_the_current_sources():
     assert "http://" not in re.sub(r"http://www\.w3\.org/\S+", "", page) and "https://" not in page
 
 
-def test_first_run_was_not_touched_after_the_fact():
-    """第一次成绩里，每种做法都答满 60 道，而且只答一次。"""
-    for name in ("words", "sql", "pick", "ours"):
-        ids = [json.loads(line)["id"] for line in (ROOT / "eval" / "runs" / "test" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()]
-        assert len(ids) == len(set(ids)) == 60, name
+@pytest.mark.parametrize("name, size", [("test", 60), ("test2", 40)])
+def test_every_test_question_was_answered_exactly_once(name, size):
+    asked = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "eval" / f"{name}_questions.jsonl").read_text(encoding="utf-8").splitlines())}
+    assert len(asked) == size and all(q.strip() for q in asked.values())
+    for approach in ("words", "sql", "pick", "ours"):
+        rows = [json.loads(line) for line in (ROOT / "eval" / "runs" / name / f"{approach}.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert len(rows) == size and {r["id"]: r["question"] for r in rows} == asked, approach
