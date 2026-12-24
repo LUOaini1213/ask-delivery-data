@@ -103,6 +103,8 @@ def value(part, metric):
         return float(got["punctual"].astype(float).sum())
     if metric == "canceled_orders":
         return float((part["order_status"] == "canceled").sum())
+    if metric == "freight_share_paid":
+        return share(part["freight_value"].sum(), part["price"].sum() + part["freight_value"].sum())
     if metric == "canceled_goods_value":
         return float(part.loc[part["order_status"] == "canceled", "price"].sum())
     raise KeyError(metric)

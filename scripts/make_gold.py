@@ -1,6 +1,6 @@
 """给每道题算标准答案。用 independent.py（pandas 读原始文件）算，不碰数仓和系统的代码。
 
-    python scripts/make_gold.py dev|test
+    python scripts/make_gold.py dev|dev2|test|test2
 
 标准的「该怎么答」来自 eval/<名字>_labels.json：每道题由人读过一遍问题原文以后定下来。
 """

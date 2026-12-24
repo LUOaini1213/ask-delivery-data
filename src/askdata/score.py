@@ -11,6 +11,7 @@ EXTRA = {
     "within_7d_orders": {"id": "within_7d_orders", "zh": "7 天内送达的订单数", "en": "Orders delivered within 7 days", "unit": "count", "digits": 0, "den": None},
     "on_time_orders": {"id": "on_time_orders", "zh": "准时签收的订单数", "en": "Orders received on time", "unit": "count", "digits": 0, "den": None},
     "canceled_orders": {"id": "canceled_orders", "zh": "取消的订单数", "en": "Cancelled orders", "unit": "count", "digits": 0, "den": None},
+    "freight_share_paid": {"id": "freight_share_paid", "zh": "运费占买家付款的比例", "en": "Freight as a share of what buyers paid", "unit": "percent", "digits": 1, "den": "paid"},
     "canceled_goods_value": {"id": "canceled_goods_value", "zh": "取消订单的商品金额", "en": "Goods value of cancelled orders", "unit": "money", "digits": 0, "den": None},
 }
 EN_MONTH = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
