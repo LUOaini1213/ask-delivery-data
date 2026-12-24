@@ -21,6 +21,8 @@
 | Questions it must decline | all | {{ours_refused}} of {{closed_total}} | {{s2_ours_refused}} of {{s2_closed_total}} |
 | Model-written sentences shown without a false claim | all | {{sentence_passed}} shown, {{sentence_passed_wrong}} wrong | {{s2_sentence_passed}} shown, {{s2_sentence_passed_wrong}} wrong |
 
+The last target is still missed, so the rollout starts with sentences written by the program; the model's own sentences stay in the background.
+
 **Rollout.** (1) Shadow run by the data team, 200 questions checked by hand. (2) Ten users in one region for two weeks. (3) One department. (4) Everyone. A step back is triggered by one wrong figure that would have changed a decision, or by a lower test score after a model or dictionary change.
 
 **What to watch.** Main figure: questions answered each week that were not rephrased or disliked. Must not get worse: errors reported, and silent errors in a weekly sample of 30. For improvement: how often it asks, how often people give up, topics it does not have, words it did not understand, waiting time.

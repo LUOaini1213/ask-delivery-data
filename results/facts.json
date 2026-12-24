@@ -608,15 +608,15 @@
   "source": "tests/test_parity.py: RANDOM"
  },
  "tests": {
-  "value": "0",
+  "value": "269",
   "source": "results/broken_on_purpose.json: tests"
  },
  "broken_total": {
-  "value": "41",
+  "value": "46",
   "source": "results/broken_on_purpose.json: total"
  },
  "broken_caught": {
-  "value": "41",
+  "value": "46",
   "source": "results/broken_on_purpose.json: caught"
  }
 }

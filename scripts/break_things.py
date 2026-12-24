@@ -3,7 +3,7 @@
     python scripts/break_things.py
 
 先在一份没改过的副本上跑全部测试，必须全过；再每次复制一份，只改一处，跑相关的测试，变红才算抓到。
-结果写进 results/broken_on_purpose.json，跑到一半断了可以接着跑。
+结果写进 results/broken_on_purpose.json，跑到一半断了可以接着跑。跑完再运行一次 build_docs.py，把新的数填进说明。
 """
 import json
 import re
@@ -85,9 +85,11 @@ def break_it(folder, case):
     file.write_text(broken, encoding="utf-8", newline="\n")
 
 
-def copy_repo(folder):
+def copy_repo(folder, results):
+    """复制一份。结果文件用开跑前的样子，和说明文档对得上；不然文档测试本来就会红，不算抓到。"""
     skip = shutil.ignore_patterns(".git", "raw", "*.duckdb", "*.duckdb.wal", "__pycache__", ".pytest_cache", "tmp", "node_modules")
     shutil.copytree(ROOT, folder, ignore=skip, dirs_exist_ok=True)
+    (folder / "results" / TARGET.name).write_text(results, encoding="utf-8", newline="\n")
 
 
 def run_tests(folder, names):
@@ -104,13 +106,13 @@ def count_tests():
 
 
 def main():
-    rows = []
-    if TARGET.exists():
-        rows = json.loads(TARGET.read_text(encoding="utf-8")).get("rows", [])
+    before = TARGET.read_text(encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docs.py")], cwd=ROOT, check=True, capture_output=True)
+    rows = json.loads(before)["rows"]
     done = {r["what"] for r in rows if r["caught"]}
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp) / "repo"
-        copy_repo(folder)
+        copy_repo(folder, before)
         code, by = run_tests(folder, " ".join(p.stem for p in sorted((ROOT / "tests").glob("test_*.py"))))
     if code:
         raise SystemExit(f"没改过的副本就没通过测试：{by}")
@@ -122,7 +124,7 @@ def main():
             continue
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "repo"
-            copy_repo(folder)
+            copy_repo(folder, before)
             break_it(folder, case)
             code, by = run_tests(folder, names)
         rows.append({"file": path, "what": what, "caught": code == 1, "by": by})

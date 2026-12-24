@@ -1,7 +1,8 @@
 {
- "tests": 0,
- "total": 41,
- "caught": 41,
+ "tests": 269,
+ "unchanged_copy_passes": true,
+ "total": 46,
+ "caught": 46,
  "rows": [
   {
    "file": "sql/03_fact_orders.sql",
@@ -202,6 +203,24 @@
    "by": "tests/test_answer.py::test_model_sentences_are_checked"
   },
   {
+   "file": "src/askdata/answer.py",
+   "what": "晚到的单数写成了准时的单数",
+   "caught": true,
+   "by": "tests/test_answer.py::test_a_plain_answer_carries_everything"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "大写的州代码（SP、RJ）不认",
+   "caught": true,
+   "by": "tests/test_rules.py::test_state_codes_in_capitals"
+  },
+  {
+   "file": "config/words.json",
+   "what": "「准时率低于 90% 的州」的门槛被悄悄丢掉",
+   "caught": true,
+   "by": "tests/test_rules.py::test_filters_by_value_are_not_silently_dropped"
+  },
+  {
    "file": "src/askdata/rules.py",
    "what": "Feb-May 读成两个月",
    "caught": true,
@@ -248,6 +267,18 @@
    "what": "「备货」的词条被清空",
    "caught": true,
    "by": "tests/test_rules.py::test_every_metric_is_found_by_its_own_name"
+  },
+  {
+   "file": "README.md",
+   "what": "说明里的数字被手改",
+   "caught": true,
+   "by": "tests/test_docs.py::test_documents_match_the_results"
+  },
+  {
+   "file": "research/cells.json",
+   "what": "调研少了一处出处",
+   "caught": true,
+   "by": "tests/test_docs.py::test_documents_match_the_results"
   }
  ]
 }

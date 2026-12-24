@@ -79,11 +79,11 @@
 ```
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt    # Linux 和 macOS 用 .venv/bin/python
-.venv/Scripts/python -m pytest                             # 0 个测试，不联网，不用大模型
+.venv/Scripts/python -m pytest                             # 269 个测试，不联网，不用大模型
 .venv/Scripts/python scripts/run_all.py                    # 下载数据，全部重算，打分，生成网页和文档
 ```
 
-`run_all.py` 用存下来的大模型回答打分。要让大模型重新答一遍，先装 Ollama 和 `qwen3.5:4b`，再加 `--ask-model`。文档里的数字都由 `scripts/build_docs.py` 从 `results/` 填，出处在 `results/facts.json`。故意改坏 41 处关键代码，测试抓到 41 处，见 `results/broken_on_purpose.json`。
+`run_all.py` 用存下来的大模型回答打分。要让大模型重新答一遍，先装 Ollama 和 `qwen3.5:4b`，再加 `--ask-model`。文档里的数字都由 `scripts/build_docs.py` 从 `results/` 填，出处在 `results/facts.json`。故意改坏 46 处关键代码，测试抓到 46 处，见 `results/broken_on_purpose.json`。
 
 ## 数据和许可
 

@@ -1,6 +1,6 @@
 # Four products that answer data questions in plain language
 
-One-page summary of [竞品调研](竞品调研.md). Based on official documentation only, read on 2026-12-24; none of the products was tried hands-on. A script re-opened 45 pages and found all but 0 of 108 keywords. "Not found" means the official pages checked do not say; it does not mean the feature is missing.
+One-page summary of [竞品调研](竞品调研.md). Based on official documentation only, read on 2026-12-24; none of the products was tried hands-on. A script re-opened 45 pages and checked 108 keywords; 0 were missing. "Not found" means the official pages checked do not say; it does not mean the feature is missing.
 
 | | Quick BI (Smart Q) | FineChatBI | Tableau Agent in Pulse | Power BI Copilot |
 |---|---|---|---|---|
