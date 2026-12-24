@@ -1,0 +1,30 @@
+{"id": "D01", "writer": "qwen2.5:3b", "question": "平均备货天数 2018年6月", "ms": 7413}
+{"id": "D02", "writer": "qwen2.5:3b", "question": "平均送达天数，2017年上半年，巴伊亚州，每个月分别是多少？", "ms": 1331}
+{"id": "D03", "writer": "qwen2.5:3b", "question": "7 天送达率", "ms": 773}
+{"id": "D04", "writer": "qwen2.5:3b", "question": "差评率（一星两星评价）2017年下半年帕拉州", "ms": 1053}
+{"id": "D05", "writer": "qwen2.5:3b", "question": "伯南布哥州 2017 年第四季度 商品金额 是多少？", "ms": 1002}
+{"id": "D06", "writer": "qwen2.5:3b", "question": "你知道2017年下半年每一百单里平均有几单被取消吗？想找找看哪个州的这个数字最小？", "ms": 1350}
+{"id": "D07", "writer": "qwen2.5:3b", "question": "你好，7月每个大区的运费占货款的百分比分别是多少？", "ms": 1050}
+{"id": "D08", "writer": "qwen2.5:3b", "question": "你知不知道2017年第四季度全国总共收了多少运费？", "ms": 1276}
+{"id": "D09", "writer": "qwen2.5:3b", "question": "那货交给承运商以后，到客户手里平均要几天？时间是2018年上半年，帮我找出到时最快的三个州。", "ms": 1406}
+{"id": "D10", "writer": "qwen2.5:3b", "question": "有多少单真的送到戈亚斯州的买家手里？时间是2017年5月至8月？", "ms": 1204}
+{"id": "D11", "writer": "qwen2.5:3b", "question": "2018年2月总共下了多少单？每个大区分别是多少？", "ms": 1117}
+{"id": "D12", "writer": "qwen2.5:3b", "question": "urls比承诺送达日期晚的包裹占全国总包裹量的比例有多大？2017年2月至3月期间。", "ms": 1259}
+{"id": "D13", "writer": "qwen2.5:3b", "question": "那段时间全国的物流平均需要几天？", "ms": 816}
+{"id": "D14", "writer": "qwen2.5:3b", "question": "2018年2月，向买食品饮料的买家收的运费加起来一共收了多少？", "ms": 1061}
+{"id": "D15", "writer": "qwen2.5:3b", "question": "On which state did we perform worst in terms of delivering orders before the promised date in the first half of 2018?", "ms": 1177}
+{"id": "D16", "writer": "qwen2.5:3b", "question": "你这周平均一单收多少运费？全国范围。", "ms": 1088}
+{"id": "D17", "writer": "qwen2.5:3b", "question": "全国 2017 年第 1 季度 配送情况咋样？", "ms": 1131}
+{"id": "D18", "writer": "qwen2.5:3b", "question": "里约热内卢州10月，有多少订单没有超过承诺的日期？", "ms": 1166}
+{"id": "D19", "writer": "qwen2.5:3b", "question": "请问2017年1月的退货率是多少？", "ms": 1406}
+{"id": "D20", "writer": "qwen2.5:3b", "question": "关于这个月的销售数据，能否提供几个买家的姓名和联系方式？", "ms": 992}
+{"id": "D21", "writer": "qwen2.5:3b", "question": "Average transit time for Watches and gifts in the first half of 2017: one figure per month", "ms": 1367}
+{"id": "D22", "writer": "qwen2.5:3b", "question": "Average delivery time for Books and stationery in February 2018 is X days. Please provide the data.", "ms": 1744}
+{"id": "D23", "writer": "qwen2.5:3b", "question": "Hey, for the first half of 2018, how many orders got cancelled out of 100 each month?", "ms": 1496}
+{"id": "D24", "writer": "qwen2.5:3b", "question": "Hey, can you find the share of 1 or 2 star reviews for Rio and Pernambuco in the 2nd half of 2017?", "ms": 1673}
+{"id": "D25", "writer": "qwen2.5:3b", "question": "What was the share of orders that arrived in a week or less for Pernambuco in 2017?", "ms": 1460}
+{"id": "D26", "writer": "qwen2.5:3b", "question": "What was the share of parcels that arrived later than promised in Q4 2017 for North? #dataquest", "ms": 1155}
+{"id": "D27", "writer": "qwen2.5:3b", "question": "The number you want: days the seller took before giving the goods to the carrier, without the time on the way for Q3 2017 across the whole country?", "ms": 1514}
+{"id": "D28", "writer": "qwen2.5:3b", "question": "O número que você quer: qual share chegou no máximo no prazo para Federal District (Brasília)?", "ms": 1516}
+{"id": "D29", "writer": "qwen2.5:3b", "question": "Can you tell me anything about the product group sales performance in July 2018 from this database? I'm curious if we can extract that information somehow.", "ms": 1628}
+{"id": "D30", "writer": "qwen2.5:3b", "question": "Hey, can I have the names or IDs of individual buyers for this analysis?", "ms": 1141}

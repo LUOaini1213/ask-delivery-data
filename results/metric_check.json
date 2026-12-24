@@ -1,0 +1,50 @@
+{
+ "splits": [
+  "全部",
+  "year",
+  "quarter",
+  "month",
+  "week",
+  "weekday",
+  "region",
+  "state",
+  "category",
+  "month+region",
+  "month+state",
+  "month+category",
+  "state+category"
+ ],
+ "checks": 20059,
+ "wrong": 0,
+ "first_wrong": [],
+ "largest_gap": {
+  "orders": 0.0,
+  "delivered_orders": 0.0,
+  "cancel_rate": 0.0,
+  "goods_value": 3.11434268951416e-06,
+  "freight_total": 4.7497451305389404e-08,
+  "freight_per_order": 4.831690603168681e-13,
+  "freight_ratio": 3.4555691641458e-14,
+  "delivery_days": 0.004814814814814383,
+  "handling_days": 0.005034722222220012,
+  "transit_days": 0.004907407407406694,
+  "on_time_rate": 0.0,
+  "within_7d_rate": 0.0,
+  "bad_review_rate": 0.0
+ },
+ "totals": {
+  "orders": 99441.0,
+  "delivered_orders": 96470.0,
+  "cancel_rate": 0.006285133898492574,
+  "goods_value": 13591643.7,
+  "freight_total": 2256599.44,
+  "freight_per_order": 22.871094804694625,
+  "freight_ratio": 0.1660284429027521,
+  "delivery_days": 12.558217098051976,
+  "handling_days": 2.8533912426470156,
+  "transit_days": 9.33330167197764,
+  "on_time_rate": 0.9322690992018244,
+  "within_7d_rate": 0.2699906706748212,
+  "bad_review_rate": 0.14688986535515602
+ }
+}

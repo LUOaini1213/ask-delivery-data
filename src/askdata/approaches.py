@@ -1,0 +1,241 @@
+"""四种查数的做法，输出格式一样，方便放在一起评。
+
+  words  关键词规则：只靠词典，不用大模型
+  sql    大模型直接写 SQL，只读执行
+  pick   大模型只填表（选指标），程序拼 SQL
+  ours   本方案：大模型填一遍，词典也读一遍，两边一致才出数；没说清或读法不一致就追问
+"""
+import re
+
+import duckdb
+
+from . import answer, config, llm, prompts, rules, sqlgen, timewords
+from .paths import WAREHOUSE
+
+MAX_SQL_ROWS = 1000
+
+
+# ---------- 关键词规则 ----------
+
+def words(question, con):
+    read = rules.parse(question)
+    return finish(read, con, rules.language(question))
+
+
+def finish(read, con, lang):
+    """结构有了，能查就查；查出来是空的就说没有。"""
+    if read["kind"] != "answer":
+        return dict(read)
+    try:
+        return answer.respond(con, read, lang)
+    except sqlgen.BadIntent as problem:
+        return {"kind": "error", "why": str(problem)}
+
+
+# ---------- 大模型直接写 SQL ----------
+
+def open_warehouse(path=WAREHOUSE):
+    """只读打开明细库，关掉读写别的文件的能力。"""
+    con = duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false", "threads": "2"})
+    con.execute("SET lock_configuration = true")
+    return con
+
+
+def sql(question, warehouse):
+    reply, raw, ms = llm.chat(prompts.for_sql(), question, prompts.SQL_SCHEMA, 500)
+    out = {"ms": ms, "raw": raw}
+    if reply is None:
+        return {"kind": "error", "why": "不是 JSON", **out}
+    text = reply.get("sql", "").strip().rstrip(";")
+    if not text:
+        return {"kind": "no_data", "topic": "model", "why": reply.get("cannot", ""), **out}
+    return {**run_sql(text, warehouse), **out}
+
+
+def run_sql(text, warehouse):
+    """只放行一条 SELECT。写错了就报错，不重试。"""
+    if ";" in text or not re.match(r"(?is)^\s*(select|with)\b", text):
+        return {"kind": "error", "why": "不是一条 SELECT", "sql": text}
+    try:
+        cursor = warehouse.execute(text)
+        columns = [c[0] for c in cursor.description]
+        rows = cursor.fetchmany(MAX_SQL_ROWS)
+    except duckdb.Error as problem:
+        return {"kind": "error", "why": str(problem).splitlines()[0][:200], "sql": text}
+    plain = [[v if isinstance(v, (int, float, str, type(None))) else float(v) if hasattr(v, "as_tuple") else str(v)
+              for v in row] for row in rows]
+    return {"kind": "answer", "sql": text, "columns": columns, "rows": plain}
+
+
+# ---------- 大模型填表，程序拼 SQL ----------
+
+def table_to_intent(table):
+    """把大模型填的表变成结构。这里只搬运，不替它改。"""
+    order = table.get("order") if table.get("order") in ("high_first", "low_first") else None
+    places = table.get("places") or []
+    return {
+        "kind": "answer", "metrics": table.get("metrics") or [], "by": table.get("by") or [],
+        "states": [p for p in places if p in config.names("states")],
+        "regions": [p for p in places if p in config.names("regions")],
+        "categories": table.get("categories") or [],
+        "periods": [[p.get("start", ""), p.get("end", "")] for p in table.get("periods") or []],
+        "order": order, "top": (table.get("top") or 1) if order else None,
+    }
+
+
+def pick(question, con):
+    table, raw, ms = llm.chat(prompts.for_pick(), question, prompts.table_schema(False), 400)
+    out = {"ms": ms, "raw": raw}
+    if table is None:
+        return {"kind": "error", "why": "不是 JSON", **out}
+    if table["kind"] != "answer":
+        return {"kind": table["kind"], "topic": "model", **out}
+    data = config.load()["data"]
+    intent = table_to_intent(table)
+    if not intent["periods"]:
+        intent["periods"] = [[data["first"], data["last"]]]
+    return {**finish(intent, con, rules.language(question)), **out}
+
+
+# ---------- 本方案 ----------
+
+def ours(question, con):
+    table, raw, ms = llm.chat(prompts.for_ours(), question, prompts.table_schema(True), 500)
+    read = rules.parse(question)
+    result = combine(question, table, read)
+    return {**finish(result, con, rules.language(question)), "ms": ms, "raw": raw,
+            "asked_by": result.get("asked_by")}
+
+
+def combine(question, table, read):
+    """大模型的读法 table 和词典的读法 read 合成一个。规矩：
+    1. 任何一边说不允许，就不查；词典认出库里没有的东西，就说没有。
+    2. 时间只由程序读；缺时间、缺年份或说得含糊，就追问。
+    3. 指标两边一样就用；两边不一样就问；词典没认出来，要大模型能从问题里抄出对应的字才算数。
+    4. 地方以词典认出来的为准；大模型抄出了词典不认识的地方，就问。
+    """
+    if read["kind"] in ("refuse", "no_data") or table is None:
+        return read
+    if table["kind"] == "refuse":
+        return {"kind": "refuse", "topic": "model"}
+    text, cfg = rules.normalise(question), config.load()["words"]
+    told = read["partial"] if read["kind"] == "ask" else read
+    missing, options = list(read.get("missing", [])), dict(read.get("options", {}))
+    asked_by = ["words"] if missing else []
+
+    # 指标
+    guess = [m for m in table.get("metrics") or [] if m in config.names("metrics")]
+    quoted = quote_found(table.get("metric_words"), text)
+    known, sure = told["metrics"], is_sure(text)
+    if table["kind"] == "no_data" and not sure:
+        return {"kind": "no_data", "topic": "model"}
+    metrics = known
+    if not sure:
+        vague = timewords.contains(quoted or text, [w for v in cfg["vague_metrics"] for w in v["words"]])
+        if guess and quoted and not vague and table["kind"] == "answer":
+            metrics = guess
+            missing = [m for m in missing if m != "metric"]
+        elif not known or (guess and set(guess) != set(known)) or table["kind"] == "ask":
+            metrics = []
+            if "metric" not in missing:
+                missing.append("metric")
+                options["metric"] = list(dict.fromkeys(known + guess)) or ["orders", "delivery_days", "on_time_rate", "freight_per_order"]
+                asked_by.append("model")
+    elif guess and table["kind"] == "answer" and set(guess) != set(known):
+        metrics = []
+        missing.append("metric")
+        options["metric"] = list(dict.fromkeys(known + guess))
+        asked_by.append("conflict")
+
+    # 地方
+    named = quote_found(table.get("place_words"), text)
+    if named and "place" not in missing and not place_known(named, cfg):
+        missing.append("place")
+        options["place"] = list(dict.fromkeys(p for p in table.get("places") or [])) or [r["id"] for r in config.load()["regions"]]
+        asked_by.append("model")
+
+    # 分组和排名：词典没认出来时，大模型说的分组要在问题里找得到字
+    intent = {**told, "metrics": metrics}
+    direction, _ = rules.read_rank(text, cfg)
+    if not told["by"] and len(told["periods"]) < 2:
+        intent["by"] = [d for d in table.get("by") or [] if timewords.contains(text, cfg["bare_dims"].get(d, []))][:2]
+        if intent["by"] and direction:
+            intent["top"] = max(1, table.get("top") or 1)
+            missing = [m for m in missing if m != "dim"]
+    if metrics and direction and (intent["by"] or len(told["periods"]) > 1) and (metrics != known or not intent.get("order")):
+        intent["order"] = rules.order_for(direction, metrics[0], False)
+        intent["top"] = intent.get("top") or 1
+    if missing:
+        order = ["metric", "place", "dim", "time"]
+        return {"kind": "ask", "missing": sorted(missing, key=order.index), "options": options, "why": read.get("why"),
+                "partial": intent, "asked_by": asked_by or ["model"]}
+    return {**intent, "kind": "answer"}
+
+
+def place_known(named, cfg):
+    """大模型抄下来的地方，词典认不认识（包括「全国」「哪个州」和「那边」这类已经处理过的）。"""
+    if named in cfg["bare_dims"]["state"] + cfg["bare_dims"]["region"]:
+        return True
+    hits, _ = rules.scan(named, [], cfg)
+    return any(kind in ("state", "region", "nationwide", "vague_place", "no_data", "dim") for _, _, kind, _ in hits)
+
+
+def quote_found(quote, text):
+    """大模型抄下来的字，真的在问题里才算数。"""
+    quote = rules.normalise(quote or "")
+    return quote if quote and quote in text else ""
+
+
+def is_sure(text):
+    """词典是不是靠明确的说法认出了指标。只看到「订单」「orders」这种泛称，不算。"""
+    cfg = config.load()["words"]
+    time = timewords.read(text, cfg, config.load()["data"])
+    hits, _ = rules.scan(text, time["spans"], cfg)
+    return any(kind in ("metric_strong", "metric_flipped", "metric_count", "combo") for _, _, kind, _ in hits)
+
+
+# ---------- 解读 ----------
+
+def explain(result, lang):
+    """让大模型把算好的事实说成一句话；数字、方向或地名对不上，就用程序写的那句。"""
+    if result.get("kind") != "answer" or not result.get("facts"):
+        return result
+    listed = "\n".join(f"- {f}" for f in result["facts"])
+    reply, raw, ms = llm.chat(prompts.SENTENCE_SYSTEM[lang], listed, prompts.SENTENCE_SCHEMA, 200)
+    text = (reply or {}).get("sentence", "").strip()
+    problem = sentence_problem(text, result["facts"], lang)
+    return {**result, "sentence": result["sentence"] if problem else text, "sentence_by": "program" if problem else "model",
+            "model_sentence": text, "sentence_problem": problem, "sentence_ms": ms}
+
+
+UP = {"zh": ["上升", "提高", "增加", "上涨", "增长", "变长", "变慢", "更慢", "更久", "高出", "高于", "多出"],
+      "en": ["rose", "increased", "grew", "higher", "longer", "slower", "up from", "above"]}
+DOWN = {"zh": ["下降", "降低", "减少", "下跌", "变短", "变快", "更快", "更短", "低于", "少于", "回落"],
+        "en": ["fell", "decreased", "dropped", "declined", "lower", "shorter", "faster", "down from", "below"]}
+
+
+def sentence_problem(text, fact_list, lang):
+    """返回这句解读的毛病；没毛病返回 None。"""
+    if not text:
+        return "空的"
+    extra = answer.unsupported_numbers(text, fact_list)
+    if extra:
+        return "数字对不上：" + "、".join(extra)
+    joined = " ".join(fact_list)
+    for word in UP[lang] + DOWN[lang]:
+        if word in text and not direction_known(word, joined, lang):
+            return f"方向对不上：{word}"
+    cfg = config.load()["words"]
+    seen = lambda t: {(k, v) for _, _, k, v in rules.scan(rules.normalise(t), [], cfg)[0] if k in ("state", "region", "category")}
+    foreign = seen(text) - seen(joined)
+    if foreign:
+        return "地名或类别对不上：" + "、".join(sorted(v for _, v in foreign))
+    return None
+
+
+def direction_known(word, facts_text, lang):
+    """事实里说的是高还是低，解读不能反着说。"""
+    up = {"zh": ["高 ", "多 ", "变成", "最高", "最长", "最多"], "en": ["higher", "longer", "highest", "longest", "went from"]}[lang]
+    down = {"zh": ["低 ", "少 ", "变成", "最低", "最短", "最少"], "en": ["lower", "shorter", "lowest", "shortest", "went from"]}[lang]
+    side = up if word in UP[lang] else down
+    return any(s in facts_text for s in side)

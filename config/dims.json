@@ -1,0 +1,55 @@
+{
+ "dims": [
+  {"id": "day", "zh": "天", "en": "day", "time": true},
+  {"id": "week", "zh": "周（从周一算起）", "en": "week (starting Monday)", "time": true},
+  {"id": "month", "zh": "月", "en": "month", "time": true},
+  {"id": "quarter", "zh": "季度", "en": "quarter", "time": true},
+  {"id": "year", "zh": "年", "en": "year", "time": true},
+  {"id": "weekday", "zh": "星期几", "en": "day of the week", "time": false},
+  {"id": "region", "zh": "大区", "en": "region", "time": false},
+  {"id": "state", "zh": "收货州", "en": "delivery state", "time": false},
+  {"id": "category", "zh": "商品大类", "en": "product group", "time": false}
+ ],
+ "regions": [
+  {"id": "north", "zh": "北部", "en": "North"},
+  {"id": "northeast", "zh": "东北部", "en": "Northeast"},
+  {"id": "centerwest", "zh": "中西部", "en": "Central-West"},
+  {"id": "southeast", "zh": "东南部", "en": "Southeast"},
+  {"id": "south", "zh": "南部", "en": "South"}
+ ],
+ "categories": [
+  {"id": "home", "zh": "家居日用", "en": "Home and living"},
+  {"id": "digital", "zh": "电脑数码", "en": "Computers and electronics"},
+  {"id": "beauty", "zh": "美妆个护", "en": "Health and beauty"},
+  {"id": "gifts", "zh": "手表礼品", "en": "Watches and gifts"},
+  {"id": "sports", "zh": "运动户外", "en": "Sports and outdoors"},
+  {"id": "kids", "zh": "母婴玩具", "en": "Baby and toys"},
+  {"id": "tools", "zh": "工具园艺", "en": "Tools and garden"},
+  {"id": "auto", "zh": "汽车用品", "en": "Car accessories"},
+  {"id": "fashion", "zh": "服饰箱包", "en": "Fashion and bags"},
+  {"id": "books", "zh": "图书文具", "en": "Books and stationery"},
+  {"id": "furniture", "zh": "家具", "en": "Furniture"},
+  {"id": "appliances", "zh": "家用电器", "en": "Home appliances"},
+  {"id": "food", "zh": "食品饮料", "en": "Food and drinks"},
+  {"id": "other", "zh": "其他或没有记录", "en": "Other or not recorded"}
+ ],
+ "weekdays": [
+  {"id": "1", "zh": "周一", "en": "Monday"},
+  {"id": "2", "zh": "周二", "en": "Tuesday"},
+  {"id": "3", "zh": "周三", "en": "Wednesday"},
+  {"id": "4", "zh": "周四", "en": "Thursday"},
+  {"id": "5", "zh": "周五", "en": "Friday"},
+  {"id": "6", "zh": "周六", "en": "Saturday"},
+  {"id": "7", "zh": "周日", "en": "Sunday"}
+ ],
+ "data": {
+  "first": "2016-09-04",
+  "last": "2018-10-17",
+  "full_from": "2017-01-01",
+  "full_to": "2018-08-31",
+  "last_full_month": "2018-08",
+  "early_orders": 329,
+  "late_orders": 20,
+  "small_sample": 30
+ }
+}

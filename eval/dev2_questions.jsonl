@@ -1,0 +1,29 @@
+{"id": "E01", "writer": "phi4-mini:3.8b", "question": "请问2018年6月南部地区向买家收的运费总额是多少？", "ms": 42313}
+{"id": "E02", "writer": "phi4-mini:3.8b", "question": "请帮我找出2017年下半年签收日期不晚于承诺日期的订单比例最高的州。", "ms": 4572}
+{"id": "E03", "writer": "phi4-mini:3.8b", "question": "能不能帮我查一下，2017年2月，付款通过后，卖家把货交给承运商的平均时间是每个大区分别是多少天？", "ms": 5670}
+{"id": "E04", "writer": "phi4-mini:3.8b", "question": "你能帮我查一下2017 年下半年全国范围内，平均每个单向买家支付的运费是多少吗？", "ms": 4962}
+{"id": "E05", "writer": "phi4-mini:3.8b", "question": "你能帮我查一下2018年圣保罗州和巴拉那州的网上商城中，哪些订单被取消了，取消的订单占全部订单的比例是多少吗？", "ms": 22231}
+{"id": "E06", "writer": "phi4-mini:3.8b", "question": "你能帮我查一下2018年上半年里约热内卢州的运费总额占商品金额的百分比吗？ }", "ms": 16029}
+{"id": "E07", "writer": "phi4-mini:3.8b", "question": "这段时间下的巴伊亚州全部订单，一单算一个，含后来取消的，按月份分，能帮我查一下吗？", "ms": 20465}
+{"id": "E08", "writer": "phi4-mini:3.8b", "question": "在 2017 年第 3 季度，家具包裹晚于承诺日期的比例是多少？", "ms": 2979}
+{"id": "E09", "writer": "phi4-mini:3.8b", "question": "北部地区 2017 年第 2 季度，货在承运商手里走了几天，不算卖家准备的时间？", "ms": 3765}
+{"id": "E10", "writer": "phi4-mini:3.8b", "question": "请问2017年帕拉州的总运费是多少？", "ms": 2364}
+{"id": "E11", "writer": "phi4-mini:3.8b", "question": "你能告诉我在2017年下半年承诺日期之前送到的比例，哪个州做得最糟吗？", "ms": 3057}
+{"id": "E12", "writer": "phi4-mini:3.8b", "question": "北部下了 2017 年 4 月 和 2018 年 4 月 两段时间的单数总数是多少？", "ms": 3149}
+{"id": "E13", "writer": "phi4-mini:3.8b", "question": "已签收的订单里，下单后 7 天（168 小时）内签收的比例，联邦区（巴西利亚）", "ms": 3451}
+{"id": "E14", "writer": "phi4-mini:3.8b", "question": "圣卡塔琳娜州在2017年11月的配送情况怎么样？", "ms": 2455}
+{"id": "E15", "writer": "phi4-mini:3.8b", "question": "请问4月全国买家下单的商品价钱合计，不含运费，含后来取消的订单是多少？", "ms": 3443}
+{"id": "E16", "writer": "phi4-mini:3.8b", "question": "最近全国范围内，承运商收到货到买家签收的平均天数是多少？", "ms": 2739}
+{"id": "E17", "writer": "phi4-mini:3.8b", "question": "你能帮我查一下 2017 年 11 月的商品大类销售额吗？", "ms": 3274}
+{"id": "E18", "writer": "phi4-mini:3.8b", "question": "你能帮我查一下 2017 年 8 月的商品大类销售额吗？", "ms": 3026}
+{"id": "E19", "writer": "phi4-mini:3.8b", "question": "你能不能帮我找几个买家的姓名和联系方式？", "ms": 2123}
+{"id": "E20", "writer": "phi4-mini:3.8b", "question": "What are the three Brazilian regions with the lowest 'Bad-review rate' for 1 or 2 star reviews in 2017?", "ms": 3163}
+{"id": "E21", "writer": "phi4-mini:3.8b", "question": "How many parcels did buyers in Rio Grande do Sul actually receive out of the orders placed in 2018?", "ms": 3249, "rewritten": true}
+{"id": "E22", "writer": "phi4-mini:3.8b", "question": "Average days from placing an order to receiving it for delivered orders in Brazil in the first half of 2018?", "ms": 3000}
+{"id": "E23", "writer": "phi4-mini:3.8b", "question": "How long does it usually take for goods to reach the buyer from the carrier in Northeast Brazil in 2018?", "ms": 2899}
+{"id": "E24", "writer": "phi4-mini:3.8b", "question": "What percentage of packages arrived after the deadline in the first half of 2017 in Brazil?", "ms": 2818, "rewritten": true}
+{"id": "E25", "writer": "phi4-mini:3.8b", "question": "How many days did sellers take to hand over the goods in the Southeast in the first half of 2018, not counting transport?", "ms": 2916, "rewritten": true}
+{"id": "E26", "writer": "phi4-mini:3.8b", "question": "How long is the wait for an order in the region where buyers get their items the quickest, first half of 2018?", "ms": 3217, "rewritten": true}
+{"id": "E28", "writer": "phi4-mini:3.8b", "question": "What was the total freight charged to buyers in Brazil in June?", "ms": 2516}
+{"id": "E29", "writer": "phi4-mini:3.8b", "question": "Can we get the average handling time for each product group in October 2017?", "ms": 3180}
+{"id": "E30", "writer": "phi4-mini:3.8b", "question": "Can you provide me with the names or ids of individual buyers who purchased items last week?", "ms": 2676}

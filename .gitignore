@@ -1,0 +1,12 @@
+# 原始数据和数据库文件不进仓：用 scripts/fetch_data.py 下载，用 scripts/run_all.py 重建
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
+data/tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+*.part
+.DS_Store

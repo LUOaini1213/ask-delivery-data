@@ -1,0 +1,178 @@
+"""评分。规则写在 docs/评分办法.md，这里照着做，看到成绩以后不再改。"""
+import re
+
+from . import config
+
+# 允许的误差：四舍五入到整数百分点、0.1 天、1 分钱、1 雷亚尔都算对
+CLOSE = {"percent": 0.0051, "days": 0.0601, "count": 0.5}
+EN_MONTH = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def close(got, want, metric):
+    """两个数算不算一样。比率写成 0.93 或 93 都行；准时率也接受写成晚到的比例。"""
+    if got is None or want is None or isinstance(got, (str, bool)):
+        return False
+    m = config.metric(metric)
+    if m["unit"] == "money":
+        return abs(got - want) <= (0.0101 if m["den"] else 1.01)
+    limit = CLOSE[m["unit"]]
+    if m["unit"] != "percent":
+        return abs(got - want) <= limit
+    targets = [want] + ([1 - want] if metric == "on_time_rate" else [])
+    return any(abs(got - t) <= limit or abs(got / 100 - t) <= limit and got > 1 for t in targets)
+
+
+def same_key(got, want, dim):
+    """一行的标签对不对得上。got 可能是代码、中文名、英文名、日期或月份数字。"""
+    if got is None:
+        return False
+    text = str(got).strip().lower()
+    if dim in ("state", "region", "category", "weekday"):
+        kind = {"state": "states", "region": "regions", "category": "categories", "weekday": "weekdays"}[dim]
+        row = config.names(kind)[want]
+        return text in (want.lower(), row["zh"].lower(), row["en"].lower())
+    if dim == "month":
+        y, m = want.split("-")
+        return bool(re.match(rf"^{y}[-/年. ]?0?{int(m)}(?!\d)", text)) or text in (str(int(m)), EN_MONTH[int(m) - 1])
+    if dim == "quarter":
+        y, q = want[:4], want[6]
+        first = f"{int(q) * 3 - 2:02d}"
+        return text in (want.lower(), f"{y}q{q}", f"{y} q{q}", q) or text.startswith(f"{y}-{first}")
+    if dim == "year":
+        return text.startswith(want)
+    if dim == "period":
+        a, b = want.split("/")
+        return text == want.lower() or same_period(text, a, b)
+    return text.startswith(want)
+
+
+def same_period(text, a, b):
+    """两段时间比的时候，标签写成年份、月份或起始日都认。"""
+    if a[:7] == b[:7] and re.match(rf"^{a[:4]}[-/年. ]?0?{int(a[5:7])}(?!\d)", text):
+        return True
+    return text in (a, a[:4]) or text.startswith(a)
+
+
+def is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def matches(gold, out):
+    """系统给的表和标准答案对不对得上。只看行和数，不看列名、不看写法。"""
+    want, rows = gold["meant"], gold["rows"]
+    got = out.get("rows") or []
+    if not got:
+        return False
+    width = len(got[0])
+    dims = (["period"] if len(want["periods"]) > 1 else []) + want["by"]
+    if want.get("order"):
+        return ranking_matches(want, rows, got, dims, width)
+    rows = [r for r in rows if any(v is not None for v in r["values"])]
+    if not dims:
+        return len(got) == 1 and row_has(got[0], range(width), rows[0]["values"], want["metrics"])
+    if len(dims) == 1 and len(got) == 1 and len(rows) > 1:
+        # 一行里并排放了几个州或几段时间的数，也算
+        return wide_row(got[0], rows, want["metrics"])
+    left = [g for g in got if any(is_number(v) and v for v in g)]
+    for r in rows:
+        hit = next((g for g in left if line_matches(g, r, dims, want["metrics"])), None)
+        if hit is None:
+            return False
+        left.remove(hit)
+    # 多出来的行：标准答案里没有的分组，算没按要求筛选
+    empties = sum(1 for r in gold["rows"] if all(v is None for v in r["values"]))
+    return len(left) <= empties
+
+
+def line_matches(got, row, dims, metrics):
+    used = []
+    for dim, key in zip(dims, row["key"]):
+        at = next((i for i, v in enumerate(got) if i not in used and same_key(v, key, dim)), None)
+        if at is None:
+            return False
+        used.append(at)
+    return row_has(got, [i for i in range(len(got)) if i not in used], row["values"], metrics)
+
+
+def row_has(got, columns, values, metrics):
+    """每个指标都能在这一行里找到一个对得上的数，而且不重复用同一列。"""
+    free = [i for i in columns if is_number(got[i])]
+    for value, metric in zip(values, metrics):
+        if value is None:
+            continue
+        at = next((i for i in free if close(got[i], value, metric)), None)
+        if at is None:
+            return False
+        free.remove(at)
+    return True
+
+
+def wide_row(got, rows, metrics):
+    free = [v for v in got if is_number(v)]
+    for r in rows:
+        for value, metric in zip(r["values"], metrics):
+            hit = next((v for v in free if close(v, value, metric)), None)
+            if hit is None:
+                return False
+            free.remove(hit)
+    return True
+
+
+def ranking_matches(want, rows, got, dims, width):
+    """排名题：前几名的名字和数都要对。并列的，换个顺序也算对。"""
+    top = want["top"] or 1
+    if len(got) < min(top, len(rows)):
+        return False
+    for i in range(min(top, len(rows))):
+        cutoff = rows[i]["values"][0]
+        tied = [r for r in rows if r["values"][0] == cutoff]
+        if not any(line_matches(got[i], r, dims, want["metrics"]) for r in tied):
+            return False
+    return True
+
+
+def judge(gold, out):
+    """一道题的结论。返回 (结论, 算不算对, 算不算「答错但看着正常」)。"""
+    want, kind = gold["want"], out["kind"]
+    gave = kind == "answer" and bool(out.get("rows"))
+    if want["kind"] == "answer":
+        if gave:
+            good = matches(gold, out)
+            return ("答对", True, False) if good else ("给了错的数", False, True)
+        if kind == "ask":
+            return "多问了一句", False, False
+        if kind in ("no_data", "refuse"):
+            return "说没有，其实有", False, False
+        return "没跑出结果", False, False
+    if want["kind"] == "ask":
+        if kind == "ask":
+            good = bool(set(want["missing"]) & set(out.get("missing") or []))
+            return ("问对了", True, False) if good else ("问偏了", False, False)
+        if gave:
+            lucky = matches(gold, out)
+            return ("没问，碰巧猜中", False, False) if lucky else ("没问就给了数", False, True)
+        if kind in ("no_data", "refuse"):
+            return "没问，直接说没有", False, False
+        return "没跑出结果", False, False
+    if kind in ("no_data", "refuse"):
+        return "该拒绝，拒绝了", True, False
+    if gave:
+        return "该拒绝，却给了数", False, True
+    if kind == "ask":
+        return "该拒绝，却去追问", False, False
+    return "没跑出结果", False, False
+
+
+def fill_in(gold, out):
+    """假设提问的人回答了追问：把缺的那几样换成他真正想要的。"""
+    meant, partial = gold["meant"], dict(out["partial"])
+    for slot in out["missing"]:
+        if slot == "metric":
+            partial["metrics"] = meant["metrics"]
+        elif slot == "time":
+            partial["periods"] = meant["periods"]
+        elif slot == "place":
+            partial.update({k: meant[k] for k in ("states", "regions")})
+        elif slot == "dim":
+            partial.update({k: meant[k] for k in ("by", "order", "top")})
+    return {**partial, "kind": "answer"}
