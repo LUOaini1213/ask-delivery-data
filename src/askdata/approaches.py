@@ -234,13 +234,13 @@ def is_sure(text):
 # ---------- 解读 ----------
 
 def explain(result, lang):
-    """让大模型把算好的事实说成一句话；数字、方向或地名对不上，就用程序写的那句。"""
+    """让大模型把算好的事实说成一句话；有一处对不上，就用程序写的那句。"""
     if result.get("kind") != "answer" or not result.get("facts"):
         return result
     listed = "\n".join(f"- {f}" for f in result["facts"])
     reply, raw, ms = llm.chat(prompts.SENTENCE_SYSTEM[lang], listed, prompts.SENTENCE_SCHEMA, 200)
     text = (reply or {}).get("sentence", "").strip()
-    problem = sentence_problem(text, result["facts"], lang)
+    problem = sentence_problem(text, result, lang)
     return {**result, "sentence": result["sentence"] if problem else text, "sentence_by": "program" if problem else "model",
             "model_sentence": text, "sentence_problem": problem, "sentence_ms": ms}
 
@@ -249,25 +249,76 @@ UP = {"zh": ["上升", "提高", "增加", "上涨", "增长", "变长", "变慢
       "en": ["rose", "increased", "grew", "higher", "longer", "slower", "up from", "above"]}
 DOWN = {"zh": ["下降", "降低", "减少", "下跌", "变短", "变快", "更快", "更短", "低于", "少于", "回落"],
         "en": ["fell", "decreased", "dropped", "declined", "lower", "shorter", "faster", "down from", "below"]}
+INVENTED = re.compile("介于|范围|之间波动|由于|因为|原因|导致|建议|应该|rang(?:e|es|ed|ing) (?:from|between)|because|due to|caused|should|recommend")
+WHOLE = re.compile("全国|brazil|national|nationwide|country|overall")
 
 
-def sentence_problem(text, fact_list, lang):
-    """返回这句解读的毛病；没毛病返回 None。"""
+def sentence_problem(text, result, lang):
+    """返回这句解读的毛病；没毛病返回 None。查七样：
+    数字都出自事实；方向没说反；没有冒出别的地名和类别；没有编区间、原因或建议；
+    说的是同一个指标；答案本身没漏；全国的数没有安到别处头上。"""
     if not text:
         return "空的"
-    extra = answer.unsupported_numbers(text, fact_list)
+    joined = " ".join(result["facts"])
+    extra = answer.unsupported_numbers(text, result["facts"])
     if extra:
         return "数字对不上：" + "、".join(extra)
-    joined = " ".join(fact_list)
     for word in UP[lang] + DOWN[lang]:
-        if word in text and not direction_known(word, joined, lang):
+        if word in text.lower() and not direction_known(word, joined, lang):
             return f"方向对不上：{word}"
-    cfg = config.load()["words"]
-    seen = lambda t: {(k, v) for _, _, k, v in rules.scan(rules.normalise(t), [], cfg)[0] if k in ("state", "region", "category")}
-    foreign = seen(text) - seen(joined)
+    foreign = names_in(text) - names_in(joined)
     if foreign:
         return "地名或类别对不上：" + "、".join(sorted(v for _, v in foreign))
+    made_up = INVENTED.search(text.lower())
+    if made_up:
+        return "说了事实里没有的关系：" + made_up.group(0)
+    lost = [m for m in result["intent"]["metrics"] if m not in metrics_in(text)]
+    if lost:
+        return "没说清是哪个指标：" + "、".join(lost)
+    for label, value in headline(result, lang):
+        if value not in answer.numbers_in(text) or (label and names_in(label) - names_in(text)):
+            return "漏了答案本身：" + (label + " " + value).strip()
+    whole = nation_value(result, lang)
+    if whole and whole in answer.numbers_in(text) and whole not in [v for _, v in headline(result, lang)]:
+        clause = next(c for c in re.split(r"[，,。；;]| while | whereas ", text) if whole in answer.numbers_in(c))
+        if not WHOLE.search(clause.lower()) or names_in(clause):
+            return f"把全国的数 {whole} 安到别处了"
     return None
+
+
+def names_in(text):
+    """句子里出现的州、大区和商品类别。"""
+    hits, _ = rules.scan(rules.normalise(text), [], config.load()["words"])
+    return {(kind, key) for _, _, kind, key in hits if kind in ("state", "region", "category")}
+
+
+def metrics_in(text):
+    hits, _ = rules.scan(rules.normalise(text), [], config.load()["words"])
+    return {key for _, _, kind, key in hits if kind.startswith("metric_")}
+
+
+def headline(result, lang):
+    """这一问的答案本身：一个数，或者排在最前面的那个名字和它的数。返回 [(名字, 数字)]。"""
+    intent, columns, rows = result["intent"], result["columns"], result["rows"]
+    m = config.metric(intent["metrics"][0])
+    at = columns.index(m["id"])
+    number = lambda row: answer.numbers_in(answer.show(row[at], m, lang))[0]
+    have = [r for r in rows if r[at] is not None]
+    if at == 0:
+        return [("", number(have[0]))]
+    if at > 1 or columns[0] == "period":
+        return [("", number(r)) for r in have[:2]] if at == 1 else []
+    if columns[0] in ("day", "week", "month", "quarter", "year"):
+        have = answer.full_buckets(columns[0], have) or have
+    first = have[0] if intent["order"] else max(have, key=lambda r: r[at])
+    label = answer.key_label(columns[0], first[0], lang) if columns[0] in ("state", "region", "category") else ""
+    return [(label, number(first))]
+
+
+def nation_value(result, lang):
+    """事实里「同期全国」的那个数。"""
+    found = re.search(r"(?:同期全国(?:平均)?是|all of Brazil in the same period:) (?:R\$)?([\d,]+(?:\.\d+)?)", " ".join(result["facts"]))
+    return found.group(1).replace(",", "") if found else None
 
 
 def direction_known(word, facts_text, lang):

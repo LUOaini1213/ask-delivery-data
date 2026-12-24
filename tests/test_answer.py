@@ -47,21 +47,39 @@ def test_rounding_is_half_up(value, digits, want):
     assert answer.fixed(value, digits) == want
 
 
-FACTS = ["2018 年 5 月，圣保罗州的准时率是 95.7%（4.3% 晚到），按 3,138 单算", "同期全国是 93.4%，这里高 2.3 个百分点"]
-
-
 @pytest.mark.parametrize("text, problem", [
     ("2018 年 5 月圣保罗州准时率 95.7%，比全国高 2.3 个百分点。", None),
-    ("2018 年 5 月圣保罗州准时率 95.7%，按 3138 单算。", None),
+    ("2018 年 5 月圣保罗州准时率 95.7%，按 3138 单算，同期全国是 93.4%。", None),
     ("圣保罗州准时率 96%，比全国高。", "数字"),
     ("圣保罗州准时率 95.7%，比全国高 2.5%。", "数字"),
     ("圣保罗州准时率 95.7%，低于全国的 93.4%。", "方向"),
     ("里约热内卢州准时率 95.7%。", "地名"),
+    ("圣保罗州 95.7%，比全国高 2.3 个百分点。", "没说清是哪个指标"),
+    ("圣保罗州准时率比全国高 2.3 个百分点。", "漏了答案本身"),
+    ("圣保罗州准时率 95.7%，圣保罗州平时是 93.4%。", "把全国的数"),
+    ("圣保罗州准时率 95.7%，由于仓库近，比全国高 2.3 个百分点。", "说了事实里没有的关系"),
     ("", "空的"),
 ])
-def test_model_sentences_are_checked(text, problem):
-    got = approaches.sentence_problem(text, FACTS, "zh")
+def test_model_sentences_are_checked(con, text, problem):
+    got = approaches.sentence_problem(text, ask(con, "2018 年 5 月圣保罗的准时率"), "zh")
     assert (got is None) if problem is None else (got is not None and got.startswith(problem)), got
+
+
+@pytest.mark.parametrize("text, problem", [
+    ("Transit time for Watches and gifts was longest in April 2017 (11.4 days), against 9.4 days for all of Brazil.", None),
+    ("Average transit time for watches and gifts in Brazil was 9.4 days, with a high of 11.4 days in April.", "把全国的数"),
+    ("The average transit time in Brazil was 9.4 days.", "漏了答案本身"),
+])
+def test_national_figure_is_not_pinned_on_something_else(con, text, problem):
+    row = ask(con, "Average transit time for watches and gifts by month in the first half of 2017")
+    got = approaches.sentence_problem(text, row, "en")
+    assert (got is None) if problem is None else (got is not None and got.startswith(problem)), got
+
+
+def test_the_winner_must_be_named(con):
+    row = ask(con, "2018 年上半年哪个州送得最慢")
+    assert approaches.sentence_problem("2018 年上半年平均送达天数最长的是罗赖马州，30.8 天。", row, "zh") is None
+    assert approaches.sentence_problem("平均送达天数最长是 30.8 天，同期全国 13.3 天。", row, "zh").startswith("漏了答案本身")
 
 
 def test_a_bad_model_sentence_is_replaced(monkeypatch, con):

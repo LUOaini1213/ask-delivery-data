@@ -161,13 +161,15 @@ def table_schema(ask):
 
 
 SENTENCE_SYSTEM = {
-    "zh": """你替数据同事写一句话的解读。下面的事实都是程序算好的。
-- 只写一句中文，不超过 70 个字，先说结果，再说最值得注意的一点。
+    "zh": """你替数据同事写一句话的解读。下面的事实都是程序算好的，第一条就是答案。
+- 只写一句中文，不超过 70 个字。先说答案，指标的名字照抄，问的是哪个州、大区或商品就把名字写出来；再说最值得注意的一点。
 - 只能用事实里出现过的数字，照抄，不要自己加减乘除，不要换单位。
+- 「同期全国」的数只能说成全国的。
 - 不要猜原因，不要提建议。""",
-    "en": """Write one plain sentence that explains the result to a colleague. The facts below were computed by a program.
-- One sentence, at most 40 words: the result first, then the most notable point.
+    "en": """Write one plain sentence that explains the result to a colleague. The facts below were computed by a program; the first one is the answer.
+- One sentence, at most 40 words. Start with the answer: copy the metric name and name the state, region or product group; then the most notable point.
 - Use only numbers that appear in the facts, copied exactly. Do no arithmetic and change no units.
+- The figure for "all of Brazil" describes the whole country only.
 - Do not guess causes and do not give advice.""",
 }
 SENTENCE_SCHEMA = {"type": "object", "properties": {"sentence": {"type": "string"}}, "required": ["sentence"]}
