@@ -56,6 +56,7 @@ pre { background: var(--sunken); border-radius: 8px; padding: 12px; overflow-x: 
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { font-weight: 600; color: var(--text-2); }
+#scores th:first-child, #scores td:first-child { min-width: 9.5em; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chart { position: relative; margin: 6px 0 10px; }
 .chart svg { display: block; width: 100%; overflow: visible; }
