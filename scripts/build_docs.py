@@ -18,7 +18,7 @@ TARGETS = {"README.md": "README.md", "产品文档.md": "docs/产品文档.md", 
            "成绩与教训.md": "docs/成绩与教训.md", "指标口径.md": "docs/指标口径.md"}
 TABLES = {"orders": "订单表", "order_items": "商品明细表", "order_reviews": "评价表"}
 MAIN = ["query", "define", "clarify", "show", "access", "tune", "price"]
-NAMES = {"ours": "本方案", "pick": "大模型选指标，程序拼 SQL", "sql": "大模型直接写 SQL", "words": "关键词规则"}
+NAMES = {"ours": "本方案", "pick": "大模型选指标，程序拼 SQL", "sql": "大模型直接写 SQL", "sql_ask": "大模型直接写 SQL，也可以追问", "words": "关键词规则"}
 
 
 def load(name):
@@ -55,6 +55,7 @@ def data_facts(f):
     f.add("metric_names", "、".join(m["zh"] for m in config.load()["metrics"]), "config/metrics.json")
     f.add("metric_checks", f"{c['checks']:,}", "results/metric_check.json: checks")
     f.add("metric_wrong", c["wrong"], "results/metric_check.json: wrong")
+    f.add("metric_empty", c["both_empty"], "results/metric_check.json: both_empty")
     t = c["totals"]
     rows = [f"| **{m['zh']}** | {m['en']} | {m['def_zh']}算法：{m['formula_zh']}。 | {'、'.join(TABLES[s] for s in m['source'])} | {m['owner']} | {answer.show(t[m['id']], m, 'zh')} |"
             for m in config.load()["metrics"]]
@@ -128,7 +129,7 @@ EXAMPLES = [
 
 
 # 标准答案可以商量的几道：换一种说得通的读法，这种做法就不算错
-ARGUABLE = {"pick": ["T14"], "sql": ["T16", "T46"]}
+ARGUABLE = {"pick": ["T14", "T27", "T32"], "sql": ["T16", "T46", "T27", "T32", "T56"]}
 
 
 def example_table():
@@ -176,15 +177,51 @@ def second_facts(f):
     q = load("sentences_2")
     for key in ("total", "blocked", "blocked_but_fine", "passed", "passed_wrong"):
         f.add(f"s2_sentence_{key}", q[key], f"results/sentences_2.json: {key}")
+    f.add("sentence_all", q["total"] + load("sentences")["total"], "results/sentences.json 和 sentences_2.json: total")
     f.add("after_ours_right", after["test"]["ours"]["right"], "results/after_fixes.json: test.ours.right")
     f.add("after2_ours_right", after["test2"]["ours"]["right"], "results/after_fixes.json: test2.ours.right")
     f.add("after_ours_silent", after["test"]["ours"]["silent"], "results/after_fixes.json: test.ours.silent")
     f.add("after_all_silent", after["test"]["ours"]["silent"] + after["test2"]["ours"]["silent"], "results/after_fixes.json: test 和 test2 的 ours.silent")
 
 
-def score_table(r):
+def review_facts(f):
+    """复核时补的两样：允许追问的直接写 SQL；40 句不照题卡写的问题。"""
+    extra, free = load("sql_ask"), load("free_questions")
+    for part, tag in (("test", "sa"), ("test2", "sa2")):
+        s, src = extra[part], f"results/sql_ask.json: {part}."
+        f.add(f"{tag}_right", s["right"], src + "right")
+        f.add(f"{tag}_silent", s["silent"], src + "silent")
+        f.add(f"{tag}_asked_right", s["vague"]["asked_right"], src + "vague.asked_right")
+        f.add(f"{tag}_vague_silent", s["vague"]["silent"], src + "vague.silent")
+        f.add(f"{tag}_clear_right", s["clear"]["right"], src + "clear.right")
+        f.add(f"{tag}_clear_silent", s["clear"]["silent"], src + "clear.silent")
+        f.add(f"{tag}_overask", s["clear"]["asked"], src + "clear.asked")
+    first, second = load("first_run")["approaches"], load("second_exam")["approaches"]
+    rows = ["| 做法 | 第一次 60 道：答对 | 看着正常的错 | 第二次 40 道：答对 | 看着正常的错 |", "|---|---:|---:|---:|---:|"]
+    for name, a, b in ((NAMES["ours"], first["ours"], second["ours"]), (NAMES["sql_ask"], extra["test"], extra["test2"]), (NAMES["sql"], first["sql"], second["sql"])):
+        rows.append(f"| {name} | {a['right']} | {a['silent']} | {b['right']} | {b['silent']} |")
+    f.add("sql_ask_table", "\n".join(rows), "results/first_run.json、second_exam.json 和 sql_ask.json")
+    src = "results/free_questions.json: approaches."
+    f.add("free_total", free["questions"], "results/free_questions.json: questions")
+    for a, s in free["approaches"].items():
+        f.add(f"free_{a}_right", s["right"], f"{src}{a}.right")
+        f.add(f"free_{a}_right_pct", pct(s["right"], free["questions"]), f"{src}{a}.right")
+        f.add(f"free_{a}_asked_right", s["vague"]["asked_right"], f"{src}{a}.vague.asked_right")
+        f.add(f"free_{a}_refused", s["closed"]["refused"], f"{src}{a}.closed.refused")
+        f.add(f"free_{a}_silent", s["silent"], f"{src}{a}.silent")
+        f.add(f"free_{a}_silent_pct", pct(s["silent"], free["questions"]), f"{src}{a}.silent")
+    for key in ("clear", "vague", "closed"):
+        f.add(f"free_{key}_total", free["approaches"]["ours"][key]["total"], f"{src}ours.{key}.total")
+    f.add("free_table", score_table(free, ("ours", "sql_ask", "words")), "results/free_questions.json: approaches")
+    tried = json.loads((ROOT / "eval" / "tryout.json").read_text(encoding="utf-8"))["rows"]
+    f.add("tryout_total", len(tried), "eval/tryout.json: rows")
+    f.add("tryout_wrong", sum("problem" in r for r in tried), "eval/tryout.json: problem")
+    f.add("free_wrong_table", wrong_table("free", {i: r for i, r in free["each"]["ours"].items() if r["silent"]}), "results/free_questions.json: each.ours，原因见 eval/free_notes.json")
+
+
+def score_table(r, order=("ours", "pick", "sql", "words")):
     table = ["| 做法 | 答对 | 答错但看着正常 | 没说清时处理对 | 说清了还多问 | 不该答时没答 | 每题耗时 |", "|---|---:|---:|---:|---:|---:|---:|"]
-    for a in ("ours", "pick", "sql", "words"):
+    for a in order:
         s = r["approaches"][a]
         bold = "**" if a == "ours" else ""
         seconds = f"{s['median_seconds']:.0f} 秒" if s["median_seconds"] >= 1 else "不到 0.1 秒"
@@ -230,7 +267,7 @@ def code_facts(f):
 
 def main():
     f = Facts()
-    for step in (data_facts, run_facts, second_facts, source_facts, code_facts):
+    for step in (data_facts, run_facts, second_facts, review_facts, source_facts, code_facts):
         step(f)
     check, different = "--check" in sys.argv, []
     outputs = {ROOT / target: f.fill((ROOT / "docs" / "templates" / name).read_text(encoding="utf-8")) for name, target in TARGETS.items()}

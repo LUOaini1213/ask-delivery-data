@@ -24,7 +24,7 @@ def orders():
 
 
 def test_every_metric_matches_independent_code(con, orders):
-    checks, wrong, _ = check_metrics.compare(con, orders, config.load()["metrics"])
+    checks, wrong, _, _ = check_metrics.compare(con, orders, config.load()["metrics"])
     assert checks > 3000
     assert wrong == []
 

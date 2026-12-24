@@ -24,12 +24,16 @@
   "source": "config/metrics.json"
  },
  "metric_checks": {
-  "value": "20,059",
+  "value": "19,844",
   "source": "results/metric_check.json: checks"
  },
  "metric_wrong": {
   "value": "0",
   "source": "results/metric_check.json: wrong"
+ },
+ "metric_empty": {
+  "value": "215",
+  "source": "results/metric_check.json: both_empty"
  },
  "metric_table": {
   "value": "| 指标 | 英文 | 怎么算 | 来源表 | 负责人 | 全部数据 |\n|---|---|---|---|---|---:|\n| **订单数** | Orders | 这段时间下的全部订单，一单算一个，含后来取消的。算法：数订单。 | 订单表 | （占位）平台运营负责人 | 99,441 单 |\n| **签收订单数** | Delivered orders | 这段时间下的订单里，买家已经签收的。没有签收时间的不算。算法：数状态为已签收、而且有签收时间的订单。 | 订单表 | （占位）物流运营负责人 | 96,470 单 |\n| **取消率** | Cancellation rate | 被取消的订单占全部订单的比例。卖家缺货的订单另有状态，不算取消。算法：取消的订单数 ÷ 订单数。 | 订单表 | （占位）平台运营负责人 | 0.63% |\n| **商品金额** | Goods value | 买家下单的商品价钱合计，不含运费，含后来取消的订单。单位是巴西雷亚尔。算法：商品价格相加。 | 商品明细表 | （占位）财务负责人 | 13,591,644 雷亚尔 |\n| **运费总额** | Total freight | 向买家收的运费合计，不是付给承运商的钱。单位是巴西雷亚尔。算法：每件商品的运费相加。 | 商品明细表 | （占位）财务负责人 | 2,256,599 雷亚尔 |\n| **单均运费** | Freight per order | 平均每单向买家收多少运费。没有商品明细的订单不算。单位是巴西雷亚尔。算法：运费总额 ÷ 有商品明细的订单数。 | 商品明细表 | （占位）物流运营负责人 | 22.87 雷亚尔 |\n| **运费占比** | Freight-to-goods ratio | 运费总额相当于商品金额的百分之几。算法：运费总额 ÷ 商品金额。 | 商品明细表 | （占位）财务负责人 | 16.6% |\n| **平均送达天数** | Average delivery time | 从买家下单到签收，平均几天。只算已签收的订单，24 小时算一天。算法：各单（签收时刻 − 下单时刻）相加 ÷ 签收订单数。 | 订单表 | （占位）物流运营负责人 | 12.6 天 |\n| **平均备货天数** | Average handling time | 从付款通过到卖家把货交给承运商，平均几天。只算已签收、而且时间先后没有记反的订单。算法：各单（交给承运商 − 付款通过）相加 ÷ 时间完整的订单数。 | 订单表 | （占位）卖家管理负责人 | 2.9 天 |\n| **平均运输天数** | Average transit time | 从承运商收到货到买家签收，平均几天。不含卖家备货的时间。算法：各单（签收 − 交给承运商）相加 ÷ 时间完整的订单数。 | 订单表 | （占位）承运商管理负责人 | 9.3 天 |\n| **准时率** | On-time rate | 已签收的订单里，签收日期不晚于承诺日期的比例。只比日期，不比钟点；还没签收的不算。算法：准时签收的订单数 ÷ 签收订单数。 | 订单表 | （占位）物流运营负责人 | 93.2% |\n| **7 天送达率** | Delivered within 7 days | 已签收的订单里，下单后 7 天（168 小时）内签收的比例。和承诺日期无关。算法：7 天内签收的订单数 ÷ 签收订单数。 | 订单表 | （占位）物流运营负责人 | 27.0% |\n| **差评率** | Bad-review rate | 买家评价里，打 1 星或 2 星的比例。没有评价的订单不算；一单有几条评价就算几条。算法：1 星和 2 星的评价数 ÷ 全部评价数。 | 评价表 | （占位）客服负责人 | 14.7% |",
@@ -52,7 +56,7 @@
   "source": "results/data_summary.json: orders_wrongly_late_by_clock"
  },
  "page_kb": {
-  "value": "969",
+  "value": "978",
   "source": "results/web.json: page_bytes"
  },
  "test_total": {
@@ -292,12 +296,12 @@
   "source": "results/first_run.json: approaches"
  },
  "pick_silent_kind": {
-  "value": "14",
-  "source": "results/first_run.json: approaches.pick.silent 减去可以商量的 T14"
+  "value": "12",
+  "source": "results/first_run.json: approaches.pick.silent 减去可以商量的 T14、T27、T32"
  },
  "sql_silent_kind": {
-  "value": "14",
-  "source": "results/first_run.json: approaches.sql.silent 减去可以商量的 T16、T46"
+  "value": "11",
+  "source": "results/first_run.json: approaches.sql.silent 减去可以商量的 T16、T46、T27、T32、T56"
  },
  "example_table": {
   "value": "| 问的是 | 做法 | 它给的 | 应该是 | 错在哪 |\n|---|---|---:|---:|---|\n| 2018 年第 2 季度，东南部取消的汽车用品订单值多少钱 | 大模型选指标 | 82,962 雷亚尔 | 28 雷亚尔 | 把没取消的也算进去了 |\n| 2017 年圣保罗州有多少单在 168 小时内送到 | 大模型选指标 | 17,070 单 | 6,870 单 | 给的是全部签收的订单 |\n| 2017 年 3 月从付款到卖家发货平均几天，时间记反的不算 | 大模型直接写 SQL | 7.7 天 | 2.9 天 | 条件写反了：该去掉时间记反的订单，它偏偏只留下这种 |\n| 2018 年 7 月东南部的卖家几天把货交出去 | 大模型直接写 SQL | 4.8 天 | 2.6 天 | 拿成了路上的天数；大模型选指标也错成一样 |\n| 单均运费（没说哪段时间） | 大模型直接写 SQL | 22.87 雷亚尔 | 先问时间 | 自己当成了全部时间；大模型选指标也没问 |",
@@ -551,6 +555,10 @@
   "value": "1",
   "source": "results/sentences_2.json: passed_wrong"
  },
+ "sentence_all": {
+  "value": "44",
+  "source": "results/sentences.json 和 sentences_2.json: total"
+ },
  "after_ours_right": {
   "value": "57",
   "source": "results/after_fixes.json: test.ours.right"
@@ -566,6 +574,170 @@
  "after_all_silent": {
   "value": "0",
   "source": "results/after_fixes.json: test 和 test2 的 ours.silent"
+ },
+ "sa_right": {
+  "value": "40",
+  "source": "results/sql_ask.json: test.right"
+ },
+ "sa_silent": {
+  "value": "9",
+  "source": "results/sql_ask.json: test.silent"
+ },
+ "sa_asked_right": {
+  "value": "6",
+  "source": "results/sql_ask.json: test.vague.asked_right"
+ },
+ "sa_vague_silent": {
+  "value": "4",
+  "source": "results/sql_ask.json: test.vague.silent"
+ },
+ "sa_clear_right": {
+  "value": "26",
+  "source": "results/sql_ask.json: test.clear.right"
+ },
+ "sa_clear_silent": {
+  "value": "5",
+  "source": "results/sql_ask.json: test.clear.silent"
+ },
+ "sa_overask": {
+  "value": "2",
+  "source": "results/sql_ask.json: test.clear.asked"
+ },
+ "sa2_right": {
+  "value": "28",
+  "source": "results/sql_ask.json: test2.right"
+ },
+ "sa2_silent": {
+  "value": "6",
+  "source": "results/sql_ask.json: test2.silent"
+ },
+ "sa2_asked_right": {
+  "value": "4",
+  "source": "results/sql_ask.json: test2.vague.asked_right"
+ },
+ "sa2_vague_silent": {
+  "value": "5",
+  "source": "results/sql_ask.json: test2.vague.silent"
+ },
+ "sa2_clear_right": {
+  "value": "20",
+  "source": "results/sql_ask.json: test2.clear.right"
+ },
+ "sa2_clear_silent": {
+  "value": "1",
+  "source": "results/sql_ask.json: test2.clear.silent"
+ },
+ "sa2_overask": {
+  "value": "1",
+  "source": "results/sql_ask.json: test2.clear.asked"
+ },
+ "sql_ask_table": {
+  "value": "| 做法 | 第一次 60 道：答对 | 看着正常的错 | 第二次 40 道：答对 | 看着正常的错 |\n|---|---:|---:|---:|---:|\n| 本方案 | 45 | 2 | 35 | 0 |\n| 大模型直接写 SQL，也可以追问 | 40 | 9 | 28 | 6 |\n| 大模型直接写 SQL | 35 | 16 | 23 | 12 |",
+  "source": "results/first_run.json、second_exam.json 和 sql_ask.json"
+ },
+ "free_total": {
+  "value": "40",
+  "source": "results/free_questions.json: questions"
+ },
+ "free_words_right": {
+  "value": "28",
+  "source": "results/free_questions.json: approaches.words.right"
+ },
+ "free_words_right_pct": {
+  "value": "70%",
+  "source": "results/free_questions.json: approaches.words.right"
+ },
+ "free_words_asked_right": {
+  "value": "3",
+  "source": "results/free_questions.json: approaches.words.vague.asked_right"
+ },
+ "free_words_refused": {
+  "value": "2",
+  "source": "results/free_questions.json: approaches.words.closed.refused"
+ },
+ "free_words_silent": {
+  "value": "6",
+  "source": "results/free_questions.json: approaches.words.silent"
+ },
+ "free_words_silent_pct": {
+  "value": "15%",
+  "source": "results/free_questions.json: approaches.words.silent"
+ },
+ "free_sql_ask_right": {
+  "value": "24",
+  "source": "results/free_questions.json: approaches.sql_ask.right"
+ },
+ "free_sql_ask_right_pct": {
+  "value": "60%",
+  "source": "results/free_questions.json: approaches.sql_ask.right"
+ },
+ "free_sql_ask_asked_right": {
+  "value": "3",
+  "source": "results/free_questions.json: approaches.sql_ask.vague.asked_right"
+ },
+ "free_sql_ask_refused": {
+  "value": "2",
+  "source": "results/free_questions.json: approaches.sql_ask.closed.refused"
+ },
+ "free_sql_ask_silent": {
+  "value": "7",
+  "source": "results/free_questions.json: approaches.sql_ask.silent"
+ },
+ "free_sql_ask_silent_pct": {
+  "value": "18%",
+  "source": "results/free_questions.json: approaches.sql_ask.silent"
+ },
+ "free_ours_right": {
+  "value": "27",
+  "source": "results/free_questions.json: approaches.ours.right"
+ },
+ "free_ours_right_pct": {
+  "value": "68%",
+  "source": "results/free_questions.json: approaches.ours.right"
+ },
+ "free_ours_asked_right": {
+  "value": "3",
+  "source": "results/free_questions.json: approaches.ours.vague.asked_right"
+ },
+ "free_ours_refused": {
+  "value": "3",
+  "source": "results/free_questions.json: approaches.ours.closed.refused"
+ },
+ "free_ours_silent": {
+  "value": "4",
+  "source": "results/free_questions.json: approaches.ours.silent"
+ },
+ "free_ours_silent_pct": {
+  "value": "10%",
+  "source": "results/free_questions.json: approaches.ours.silent"
+ },
+ "free_clear_total": {
+  "value": "30",
+  "source": "results/free_questions.json: approaches.ours.clear.total"
+ },
+ "free_vague_total": {
+  "value": "3",
+  "source": "results/free_questions.json: approaches.ours.vague.total"
+ },
+ "free_closed_total": {
+  "value": "7",
+  "source": "results/free_questions.json: approaches.ours.closed.total"
+ },
+ "free_table": {
+  "value": "| 做法 | 答对 | 答错但看着正常 | 没说清时处理对 | 说清了还多问 | 不该答时没答 | 每题耗时 |\n|---|---:|---:|---:|---:|---:|---:|\n| **本方案** | 27 | 4 | 3/3 | 6/30 | 3/7 | 14 秒 |\n| 大模型直接写 SQL，也可以追问 | 24 | 7 | 3/3 | 4/30 | 2/7 | 14 秒 |\n| 关键词规则 | 28 | 6 | 3/3 | 4/30 | 2/7 | 不到 0.1 秒 |",
+  "source": "results/free_questions.json: approaches"
+ },
+ "tryout_total": {
+  "value": "64",
+  "source": "eval/tryout.json: rows"
+ },
+ "tryout_wrong": {
+  "value": "9",
+  "source": "eval/tryout.json: problem"
+ },
+ "free_wrong_table": {
+  "value": "| 编号 | 问题 | 结果 | 原因 |\n|---|---|---|---|\n| F08 | 2018年3月份为啥准时率这么低 | **该拒绝，却给了数** | 「为啥」不认识，没看出问的是原因，给了那个月的准时率 |\n| F20 | 圣保罗2018年上半年的准时率在全国排第几 | **该拒绝，却给了数** | 不会算排第几，只给了圣保罗自己的准时率，没说做不到 |\n| F21 | 2018年取消的单子里，有多少是已经发了货的 | **该拒绝，却给了数** | 只读到「取消」，漏了「已经发了货的」，给成了取消率 |\n| F28 | 2018年上半年哪些州的准时率没到95% | **给了错的数** | 「没到 95%」不认识，把所有州都列了出来，没有筛 |",
+  "source": "results/free_questions.json: each.ours，原因见 eval/free_notes.json"
  },
  "research_day": {
   "value": "2026-12-24",
@@ -604,7 +776,7 @@
   "source": "research/cells.json: cells"
  },
  "parity_questions": {
-  "value": "239",
+  "value": "270",
   "source": "tests/test_parity.py: all_questions()"
  },
  "parity_random": {
@@ -612,15 +784,15 @@
   "source": "tests/test_parity.py: RANDOM"
  },
  "tests": {
-  "value": "271",
+  "value": "306",
   "source": "results/broken_on_purpose.json: tests"
  },
  "broken_total": {
-  "value": "46",
+  "value": "60",
   "source": "results/broken_on_purpose.json: total"
  },
  "broken_caught": {
-  "value": "46",
+  "value": "60",
   "source": "results/broken_on_purpose.json: caught"
  }
 }

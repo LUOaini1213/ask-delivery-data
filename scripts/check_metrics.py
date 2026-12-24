@@ -22,7 +22,7 @@ TOLERANCE = {"delivery_days": 0.0101, "handling_days": 0.0101, "transit_days": 0
 
 
 def compare(con, orders, metrics):
-    checks, wrong = 0, []
+    checks, empty, wrong = 0, 0, []  # empty：两边都说算不出来（没有分母），不当成核对过的数
     worst = {m["id"]: 0.0 for m in metrics}
     for split in SPLITS:
         keys = [SQL_DIM[d] for d in split]
@@ -45,26 +45,28 @@ def compare(con, orders, metrics):
         for key, part in groups.items():
             for m, ours_value in zip(metrics, ours[key]):
                 theirs = independent.value(part, m["id"])
+                if theirs is None and ours_value is None:
+                    empty += 1
+                    continue
                 checks += 1
                 if theirs is None or ours_value is None:
-                    if theirs is not None or ours_value is not None:
-                        wrong.append({"split": split, "key": key, "metric": m["id"], "ours": ours_value, "theirs": theirs})
+                    wrong.append({"split": split, "key": key, "metric": m["id"], "ours": ours_value, "theirs": theirs})
                     continue
                 gap = abs(float(ours_value) - theirs)
                 worst[m["id"]] = max(worst[m["id"]], gap)
                 if gap > TOLERANCE.get(m["id"], 1e-9):
                     wrong.append({"split": split, "key": key, "metric": m["id"],
                                   "ours": float(ours_value), "theirs": theirs})
-    return checks, wrong, worst
+    return checks, wrong, worst, empty
 
 
 def main():
     metrics = json.loads((CONFIG / "metrics.json").read_text(encoding="utf-8"))
     con = mart.open_daily()
     orders = independent.load()
-    checks, wrong, worst = compare(con, orders, metrics)
+    checks, wrong, worst, empty = compare(con, orders, metrics)
     totals = {m["id"]: independent.value(orders, m["id"]) for m in metrics}
-    out = {"splits": ["+".join(s) or "全部" for s in SPLITS], "checks": checks, "wrong": len(wrong),
+    out = {"splits": ["+".join(s) or "全部" for s in SPLITS], "checks": checks, "both_empty": empty, "wrong": len(wrong),
            "first_wrong": wrong[:5], "largest_gap": worst, "totals": totals}
     (RESULTS / "metric_check.json").write_text(
         json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

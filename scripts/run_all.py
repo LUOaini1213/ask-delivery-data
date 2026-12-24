@@ -17,11 +17,13 @@ def steps():
     yield "下载原始数据并核对哈希", ["fetch_data.py"]
     yield "建数仓，导出日汇总", ["build_mart.py"]
     yield "用独立代码核对每个指标", ["check_metrics.py"]
-    for name in ("dev", "dev2", "test", "test2"):
+    for name in ("dev", "dev2", "test", "test2", "free"):
         yield f"用独立代码算标准答案：{name}", ["make_gold.py", name]
     for name in ("test", "test2"):
         yield f"打分：{name}", ["score_run.py", name]
         yield f"统计解读的核对结果：{name}", ["score_sentences.py", name]
+    yield "打分：复核时随口问的 40 句", ["score_run.py", "free"]
+    yield "打分：直接写 SQL、但允许追问", ["score_run.py", "sql_ask"]
     yield "看过考题以后改了系统，同一套题重算一遍（不算成绩）", ["replay.py"]
     if "--live-sources" in sys.argv:
         yield "重新打开每个网址核对", ["check_sources.py", "--live"]

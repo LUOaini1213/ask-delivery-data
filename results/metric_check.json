@@ -14,7 +14,8 @@
   "month+category",
   "state+category"
  ],
- "checks": 20059,
+ "checks": 19844,
+ "both_empty": 215,
  "wrong": 0,
  "first_wrong": [],
  "largest_gap": {

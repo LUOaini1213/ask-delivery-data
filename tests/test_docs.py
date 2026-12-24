@@ -16,7 +16,7 @@ def test_documents_match_the_results():
     assert done.returncode == 0, done.stderr
 
 
-@pytest.mark.parametrize("command", [["score_run.py", "test"], ["score_run.py", "test2"], ["replay.py"]])
+@pytest.mark.parametrize("command", [["score_run.py", "test"], ["score_run.py", "test2"], ["score_run.py", "free"], ["score_run.py", "sql_ask"], ["replay.py"]])
 def test_scores_can_be_recomputed_from_the_saved_answers(command):
     done = subprocess.run([sys.executable, "scripts/" + command[0], *command[1:], "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     assert done.returncode == 0, done.stderr
@@ -95,10 +95,13 @@ def test_page_is_built_from_the_current_sources():
     assert "http://" not in re.sub(r"http://www\.w3\.org/\S+", "", page) and "https://" not in page
 
 
-@pytest.mark.parametrize("name, size", [("test", 60), ("test2", 40)])
-def test_every_test_question_was_answered_exactly_once(name, size):
+FOUR = ("words", "sql", "pick", "ours")
+
+
+@pytest.mark.parametrize("name, size, approaches", [("test", 60, (*FOUR, "sql_ask")), ("test2", 40, (*FOUR, "sql_ask")), ("free", 40, ("words", "sql_ask", "ours"))])
+def test_every_test_question_was_answered_exactly_once(name, size, approaches):
     asked = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "eval" / f"{name}_questions.jsonl").read_text(encoding="utf-8").splitlines())}
     assert len(asked) == size and all(q.strip() for q in asked.values())
-    for approach in ("words", "sql", "pick", "ours"):
+    for approach in approaches:
         rows = [json.loads(line) for line in (ROOT / "eval" / "runs" / name / f"{approach}.jsonl").read_text(encoding="utf-8").splitlines()]
         assert len(rows) == size and {r["id"]: r["question"] for r in rows} == asked, approach

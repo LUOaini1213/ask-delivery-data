@@ -382,6 +382,7 @@
     box.append(table(recorded.scores));
     for (const line of s.scoresNotes) box.append(el('p', { class: 'quiet', style: 'margin:10px 0 0', text: line }));
     if (recorded.second) box.append(el('h3', { text: s.secondTitle }), el('p', { class: 'quiet', text: s.secondLead }), table(recorded.second));
+    if (recorded.free) box.append(el('h3', { text: s.freeTitle }), el('p', { class: 'quiet', text: s.freeLead }), table(recorded.free));
   }
 
   let approach = 'ours';

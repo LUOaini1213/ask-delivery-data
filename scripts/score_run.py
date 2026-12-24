@@ -18,7 +18,7 @@ from askdata import answer, config, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 ORDER = ["words", "sql", "pick", "ours"]
-MORE = {"free": ["words", "sql", "sql_ask", "ours"]}  # 每套题考了哪几种做法，没写的就是上面四种
+MORE = {"free": ["words", "sql_ask", "ours"]}  # 每套题考了哪几种做法，没写的就是上面四种
 TARGET = {"test": "first_run", "test2": "second_exam", "again": "again", "dev": "practice_1", "dev2": "practice_2", "free": "free_questions"}
 
 
@@ -45,13 +45,16 @@ def grade(name, order=None):
             raise SystemExit(f"{approach} 没答完：{len(rows)}/{len(gold)}")
         details[approach] = {r["id"]: one(gold[r["id"]], cards[r["id"]], r, con) for r in rows}
         summary[approach] = total(details[approach], gold, cards)
+        if approach == "sql_ask":  # 它追问时没有留下读到一半的结构，「答一句以后对不对」没法算
+            for part in ("clear", "vague"):
+                del summary[approach][part]["right_after_one_reply"]
     return details, summary
 
 
 def one(gold, card, row, con):
     verdict, right, silent = score.judge(gold, row)
     out = {"verdict": verdict, "right": right, "silent": silent, "ms": row["ms"], "after_reply": None}
-    if row["kind"] == "ask" and gold["want"]["kind"] in ("answer", "ask"):
+    if row["kind"] == "ask" and row.get("partial") and gold["want"]["kind"] in ("answer", "ask"):
         # 假设提问的人把缺的那几样照实补上，再查一次。他要的数不在 13 个指标里，补了也答不出来
         filled = score.fill_in(gold, row)
         can = filled["metrics"] and filled["periods"] and set(filled["metrics"]) <= {m["id"] for m in config.load()["metrics"]}

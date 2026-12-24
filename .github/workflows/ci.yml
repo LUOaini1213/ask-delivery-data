@@ -18,6 +18,8 @@ jobs:
       - run: python -m pytest -q
       - run: python scripts/score_run.py test --check
       - run: python scripts/score_run.py test2 --check
+      - run: python scripts/score_run.py free --check
+      - run: python scripts/score_run.py sql_ask --check
       - run: python scripts/replay.py --check
       - run: python scripts/check_sources.py
       - run: python scripts/build_docs.py --check

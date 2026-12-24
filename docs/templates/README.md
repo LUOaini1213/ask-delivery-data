@@ -1,8 +1,8 @@
 # 用一句话查物流数据
 
 不会写 SQL（查数据库用的语句）的人，用一句中文或英文，就能查巴西一个电商平台 {{orders}} 个真实订单的物流数字；每个答案都写明这个数怎么算、是哪段时间，并附上 SQL。
-{{test_total}} 道没见过的题，只看第一次成绩：答对 {{ours_right}} 道，**答错但看着正常的 {{ours_silent}} 道**；让同一个大模型直接写 SQL，是 {{sql_right}} 道和 {{sql_silent}} 道。
-最大的局限：题目由另一个小模型照题卡写，比真人的问法规整；数据是 2016 到 2018 年的公开样本，不是任何公司的内部数据。
+{{test_total}} 道没见过的题，只看第一次成绩：答对 {{ours_right}} 道，**答错但看着正常的 {{ours_silent}} 道**；让同一个本机小模型直接写 SQL，是 {{sql_right}} 道和 {{sql_silent}} 道，后来允许它追问再答一遍，是 {{sa_right}} 道和 {{sa_silent}} 道。
+最大的局限：这些题是另一个小模型照题卡写的，问法规整；换成 {{free_total}} 句大白话，看着正常的错有 {{free_ours_silent}} 道，没有达到自己定的线（5%）。数据是 2016 到 2018 年的公开样本，不是任何公司的内部数据。
 
 **打开网页就能试**：下载后双击 `web/index.html`，不用联网，手机也能看。
 
@@ -18,10 +18,12 @@
 
 {{score_table}}
 
-- 「看着正常的错」：给了数，但不是问的人要的，而且没有任何提示。没说清却不问、库里没有却硬答，都算。「没说清时处理对」：问到了缺的那一样；个别题说「没有」也算对。
+- 「看着正常的错」：给了数，但不是问的人要的，既没有反问，也没有说做不到。没说清却不问、库里没有却硬答，都算。有的答案下面会写明哪几个字没读懂，评分时不看这个提醒，照样算错。「没说清时处理对」：问到了缺的那一样；个别题说「没有」也算对。
 - 「大模型选指标」和「直接写 SQL」按设计不会追问，没说清的 {{vague_total}} 道一定拿不到分。**只看说得清楚的 {{clear_total}} 道**，看着正常的错是：本方案 {{ours_clear_silent}} 道，大模型选指标 {{pick_clear_silent}} 道，直接写 SQL {{sql_clear_silent}} 道。
+- **给「直接写 SQL」也补上追问，差距小了一半左右。** 复核时补考：同样的题，允许它追问，说明里写清什么算没说清。第一次的 {{test_total}} 道答对 {{sa_right}} 道，看着正常的错 {{sa_silent}} 道；第二次的 {{s2_total}} 道是 {{sa2_right}} 道和 {{sa2_silent}} 道。这是看过成绩以后补的，不算第一次成绩。
 - **代价是多问。** 同样这 {{clear_total}} 道，本方案直接答对 {{ours_clear_right}} 道，大模型选指标是 {{pick_clear_right}} 道，因为词典不认识的说法，本方案宁可停下来问。提问的人答一句以后，{{open_total}} 道该给数的题能对 {{ours_after}} 道。
 - **照这次的教训改完，又用 {{s2_total}} 道新题考了一次**：本方案答对 {{s2_ours_right}} 道，看着正常的错 {{s2_ours_silent}} 道；大模型选指标是 {{s2_pick_right}} 道和 {{s2_pick_silent}} 道，直接写 SQL 是 {{s2_sql_right}} 道和 {{s2_sql_silent}} 道。
+- **换成大白话，成绩会掉。** 复核的另一个 AI 助手不看题卡，写了 {{free_total}} 句平常说话的问题，标准答案先定好再答，同样只答一次：本方案答对 {{free_ours_right}} 道，看着正常的错 {{free_ours_silent}} 道；直接写 SQL、允许追问的是 {{free_sql_ask_right}} 道和 {{free_sql_ask_silent}} 道；只靠词典的是 {{free_words_right}} 道和 {{free_words_silent}} 道。题少，三种做法差得不多，分不出谁更好。
 - **词典已经很强，大模型加的不多。** 只靠词典，第一次答对 {{words_right}} 道、看着正常的错 {{words_silent}} 道，第二次是 {{s2_words_right}} 道和 {{s2_words_silent}} 道。加上大模型以后只好一点点，题少，差两道说明不了太多。
 - 前三种做法用同一个本机小模型 qwen3.5:4b，看到同样的指标定义和五个例子，都被告知哪些不能查；本方案另有两个「该追问」的例子。换更大的模型，直接写 SQL 很可能更准，差距会变小，这里没有测。跑的时候笔记本还在忙别的，耗时只能当个大概。
 - 评分办法在出题以前就写好提交了，看到成绩以后没有改，见 [评分办法](docs/评分办法.md)。每道错题和原因，见 [成绩与教训](docs/成绩与教训.md)。
@@ -33,7 +35,7 @@
 | 步骤 | 做法 | 代码 |
 |---|---|---|
 | 1. 建小数仓 | 原始文件变成一单一行的明细，再加总成「哪天下单 × 收货州 × 商品大类」。{{metric_count}} 个指标的口径写死在一处 | `sql/`、`config/metrics.json` |
-| 2. 核对指标 | 另写一段代码，用 pandas 直接从原始文件重算，{{metric_checks}} 个数逐个比，对不上 {{metric_wrong}} 个 | `scripts/independent.py`、`scripts/check_metrics.py` |
+| 2. 核对指标 | 另写一段代码，用 pandas 直接从原始文件重算，{{metric_checks}} 个数逐个比，对不上 {{metric_wrong}} 个（另有 {{metric_empty}} 格没有分母，两边都说算不出来） | `scripts/independent.py`、`scripts/check_metrics.py` |
 | 3. 读问题 | 词典读字面，大模型读意思，各读一遍。指标对不上就问；词典没认出来的，大模型要能指出是原话里哪几个字。时间和地名只由程序读 | `src/askdata/rules.py`、`src/askdata/approaches.py` |
 | 4. 没说清就问 | 缺时间、缺年份、指标说得笼统、地方含糊，或者两边读法不一致，都先追问，给选项 | 同上 |
 | 5. 程序拼 SQL | 指标、分组、州名只能从名单里选；大模型写的字不进 SQL | `src/askdata/sqlgen.py` |
@@ -56,15 +58,15 @@
 |---|---|
 | 真实公开数据 | 订单、运费、各个时间点、评价。来自 Olist，原始文件不进仓 |
 | 自己定的 | 指标口径；73 个葡萄牙语类别归成 14 个大类；州和大区的中文名 |
-| 模型写的 | 考题（gemma3:4b）和练习题（qwen2.5:3b、phi4-mini:3.8b）；标准答案该怎么答，由 AI 助手逐题读原文后定，数字由程序算 |
+| 模型写的 | 考题（gemma3:4b）和练习题（qwen2.5:3b、phi4-mini:3.8b）；{{free_total}} 句大白话（复核的 AI 助手）；标准答案该怎么答，由 AI 助手逐题读原文后定，数字由程序算 |
 | 虚构 | `tests/fixture/` 里的 411 个小订单，只给测试用 |
 | 设想的 | 产品文档里的用户、上线人数和门槛；指标的负责人都是占位 |
 
 ## 局限
 
 - 两次考试一共 {{all_questions}} 道题，差一两道说明不了什么。题目由小模型照题卡写，题卡上有指标的定义，所以问法离定义比较近，对四种做法都有利；真人会有错别字、半句话和黑话。
-- 标准答案该怎么定、解读有没有说错，都是做系统的 AI 助手读过以后判断的，没有请另外的人复核。虽然定答案的时候不看任何回答，仍可能有偏向。和题卡不一样的、判成说错的，理由都写在 `eval/` 里，可以逐条查。
-- 第二次考试以后又补了几处词典，没有再用新题考，见 [成绩与教训](docs/成绩与教训.md)。
+- 标准答案该怎么定、解读有没有说错，都是做系统的 AI 助手读过以后判断的。另一个 AI 助手从原始文件重算了全部标准答案里的数，也另写程序重新打了分，都对得上；但没有人复核过，仍可能有偏向。和题卡不一样的、判成说错的，理由都写在 `eval/` 里，可以逐条查。
+- 平常说话的问法是最弱的一块：{{free_total}} 句里有 {{free_ours_silent}} 句给了错数却看着正常，网页上的词典版是 {{free_words_silent}} 句。每一句错在哪，见 [成绩与教训](docs/成绩与教训.md)。
 - 词典是一条一条写出来的，换一个行业要重写。网页里能随便问的是词典版，不是大模型版。
 - 没有按人限定能看哪些州，没有多币种和多时区，不记得上一句问了什么。
 - 数据只完整到 2018 年 8 月，只是平台订单的一部分。
@@ -90,4 +92,4 @@ python -m venv .venv
 
 ## English summary
 
-Ask delivery data in one sentence, in Chinese or English. The data is a public sample of {{orders}} real orders from a Brazilian marketplace (Olist, 2016 to 2018). A dictionary reads the words and a local language model reads the meaning; if they agree and nothing is missing, a program writes the SQL from an allow-list. If something is unclear, it asks; if the data is not there, it says so. Every answer comes with its definition, dates and SQL, and the numbers in the one-sentence explanation are checked by code. On {{test_total}} questions written by another model that never saw the code, scored once under rules fixed in advance: {{ours_right}} right and {{ours_silent}} wrong but normal-looking, against {{sql_right}} and {{sql_silent}} when the same small model writes SQL directly, and {{words_right}} and {{words_silent}} for keyword rules alone. The price is more questions back to the user. After fixing what the test showed, a second set of {{s2_total}} new questions gave {{s2_ours_right}} right and {{s2_ours_silent}} silent errors. The page in `web/index.html` works offline and runs the keyword version; the model's answers are recorded. Limits: small test set, questions tidier than real ones, old public data. Built with AI assistance.
+Ask delivery data in one sentence, in Chinese or English. The data is a public sample of {{orders}} real orders from a Brazilian marketplace (Olist, 2016 to 2018). A dictionary reads the words and a local language model reads the meaning; if they agree and nothing is missing, a program writes the SQL from an allow-list. If something is unclear, it asks; if the data is not there, it says so. Every answer comes with its definition, dates and SQL, and the numbers in the one-sentence explanation are checked by code. On {{test_total}} questions written by another model that never saw the code, scored once under rules fixed in advance: {{ours_right}} right and {{ours_silent}} wrong but normal-looking, against {{sql_right}} and {{sql_silent}} when the same small model writes SQL directly ({{sa_right}} and {{sa_silent}} once it was allowed to ask back, a later addition), and {{words_right}} and {{words_silent}} for keyword rules alone. The price is more questions back to the user. After fixing what the test showed, a second set of {{s2_total}} new questions gave {{s2_ours_right}} right and {{s2_ours_silent}} silent errors. The page in `web/index.html` works offline and runs the keyword version; the model's answers are recorded. On {{free_total}} casually worded questions written later by a reviewer (another AI assistant) it did worse: {{free_ours_right}} right and {{free_ours_silent}} silent errors, above its own 5% limit. Limits: small test sets, expected answers never checked by a person, old public data. Built with AI assistance.

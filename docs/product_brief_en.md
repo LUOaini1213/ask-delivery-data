@@ -13,15 +13,15 @@
 | Later | Limits by person and state; remembering choices; weekly list of unknown words; currencies and time zones | Not done |
 | Will not do | Forecasts, reasons, single buyers or sellers, edits | – |
 
-| Acceptance | Target | First test, 60 unseen questions | After fixes, 40 new ones |
-|---|---|---|---|
-| Wrong but looks normal | at most 5% | 2 (3.3%) | 0 (0%) |
-| Right | at least 75% | 45 (75%) | 35 (88%) |
-| Unclear questions asked back correctly | at least 8 in 10 | 13 of 13 | 10 of 10 |
-| Questions it must decline | all | 10 of 12 | 5 of 5 |
-| Model-written sentences shown without a false claim | all | 21 shown, 4 wrong | 14 shown, 1 wrong |
+| Acceptance | Target | First test, 60 unseen questions | After fixes, 40 new ones | 40 casually worded |
+|---|---|---|---|---|
+| Wrong but looks normal | at most 5% | 2 (3.3%) | 0 (0%) | 4 (10%) |
+| Right | at least 75% | 45 (75%) | 35 (88%) | 27 (68%) |
+| Unclear questions asked back correctly | at least 8 in 10 | 13 of 13 | 10 of 10 | 3 of 3 |
+| Questions it must decline | all | 10 of 12 | 5 of 5 | 3 of 7 |
+| Model-written sentences shown without a false claim | all | 21 shown, 4 wrong | 14 shown, 1 wrong | not tested |
 
-The last target is still missed, so the rollout starts with sentences written by the program; the model's own sentences stay in the background.
+Two things still fall short. With casual wording the system misses three targets (silent errors, share right, questions it must decline), so the first step is a shadow run by the data team only. Sentences written by the model are not reliable enough, so people see the ones written by the program.
 
 **Rollout.** (1) Shadow run by the data team, 200 questions checked by hand. (2) Ten users in one region for two weeks. (3) One department. (4) Everyone. A step back is triggered by one wrong figure that would have changed a decision, or by a lower test score after a model or dictionary change.
 

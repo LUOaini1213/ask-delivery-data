@@ -1,5 +1,6 @@
 """拼 SQL：名单以外的东西进不来，算出来的数和独立代码一样。"""
 import pytest
+import run_eval
 from conftest import ROOT
 
 from askdata import answer, approaches, mart, sqlgen
@@ -62,3 +63,13 @@ def test_the_open_database_cannot_be_written_or_escaped(tmp_path):
 
 def test_small_slips_in_model_sql_are_tidied():
     assert approaches.tidy("SELECT 1 FROM fact_orders WHERE order_date <= '2018-02-29'}") == "SELECT 1 FROM fact_orders WHERE order_date <= '2018-02-28'"
+
+
+def test_dumped_order_rows_are_hidden_before_they_are_saved():
+    """直接写 SQL 有时会把整行订单倒出来。存盘以前，编号和文字都要隐去，只留第一行。"""
+    order, buyer = "0" * 31 + "a", "b" * 32
+    out = run_eval.hide_records({"kind": "answer", "rows": [[order, buyer, "campinas", 42.5], [buyer, order, "santos", 1.0]]})
+    assert out["rows"] == [["（已隐去）", "（已隐去）", "（已隐去）", 42.5]]
+    assert out["single_records"] and out["row_count"] == 2
+    plain = {"kind": "answer", "rows": [["SP", 0.95]]}
+    assert run_eval.hide_records(plain) == plain

@@ -12,7 +12,7 @@ One-page summary of [竞品调研](竞品调研.md). Based on official documenta
 | Testing | Usage log with likes and dislikes; test set not found | Log of ambiguous and unmatched words; test set not found | Likes and dislikes; test set not found | Official advice: prepare questions with expected results and compare |
 | Price | From CNY 1,000 a year for the platform, plus CNY 200 per account for Q&A | No public price | Needs the Tableau+ edition | Needs paid Fabric capacity (F2 or higher) or Premium; its successor does not |
 
-**Names change fast.** What was announced as Tableau GPT in 2023 is now documented as Tableau Agent. The standalone Power BI Copilot retires on 15 January 2027 and is replaced by Microsoft Copilot in Power BI and Fabric, now in preview.
+**Names change fast.** Tableau GPT was announced in 2023; the current feature is documented as Tableau Agent, and no official page was found that says which product Tableau GPT became. The standalone Power BI Copilot retires on 15 January 2027 and is replaced by Microsoft Copilot in Power BI and Fabric, now in preview.
 
 **For teams abroad.** Only Tableau documents questions in several languages, and it warns that Chinese may be unstable; Microsoft states that languages other than English are not officially supported. No product documents how to name a currency in a question. Power BI computes relative dates in UTC. Tableau Cloud sends requests to the United States when the local region lacks the model or capacity; Power BI Copilot is off by default outside the US and EU. Quick BI offers this feature on its international site in Hong Kong, Kuala Lumpur and Singapore only. This is what the vendors say, not legal advice.
 

@@ -1,8 +1,8 @@
 {
- "tests": 271,
+ "tests": 306,
  "unchanged_copy_passes": true,
- "total": 46,
- "caught": 46,
+ "total": 60,
+ "caught": 60,
  "rows": [
   {
    "file": "sql/03_fact_orders.sql",
@@ -134,7 +134,7 @@
    "file": "src/askdata/rules.py",
    "what": "「除了圣保罗」当成只看圣保罗",
    "caught": true,
-   "by": "tests/test_rules.py::test_things_the_database_does_not_have"
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
   },
   {
    "file": "src/askdata/approaches.py",
@@ -267,6 +267,90 @@
    "what": "「备货」的词条被清空",
    "caught": true,
    "by": "tests/test_rules.py::test_every_metric_is_found_by_its_own_name"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "「除了圣保罗 2018 年」又当成只看圣保罗",
+   "caught": true,
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "「里约以外」当成只看里约",
+   "caught": true,
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "「订单最多的州的准时率」只答一半",
+   "caught": true,
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "「圣保罗和南部」说成没有订单",
+   "caught": true,
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
+  },
+  {
+   "file": "src/askdata/rules.py",
+   "what": "「加起来」还是拆开给",
+   "caught": true,
+   "by": "tests/test_rules.py::test_places_added_together_give_one_total"
+  },
+  {
+   "file": "config/words.json",
+   "what": "「还没送到的订单」给成全部订单",
+   "caught": true,
+   "by": "tests/test_rules.py::test_what_it_cannot_do_is_said_and_not_swallowed"
+  },
+  {
+   "file": "web/src/engine.js",
+   "what": "网页上「除了圣保罗 2018 年」又当成只看圣保罗",
+   "caught": true,
+   "by": "tests/test_parity.py::test_same_reading_and_same_answer"
+  },
+  {
+   "file": "scripts/run_eval.py",
+   "what": "倒出来的整行订单原样存盘",
+   "caught": true,
+   "by": "tests/test_sql.py::test_dumped_order_rows_are_hidden_before_they_are_saved"
+  },
+  {
+   "file": "src/askdata/sqlgen.py",
+   "what": "后台丢掉商品类别筛选",
+   "caught": true,
+   "by": "tests/test_sql.py::test_every_filter_reaches_the_query"
+  },
+  {
+   "file": "sql/03_fact_orders.sql",
+   "what": "把收货州换成卖家所在州",
+   "caught": true,
+   "by": "tests/test_mart.py::test_every_metric_matches_independent_code"
+  },
+  {
+   "file": "src/askdata/answer.py",
+   "what": "和上一段比时多算一个月",
+   "caught": true,
+   "by": "tests/test_answer.py::test_says_so_when_the_earlier_period_is_incomplete"
+  },
+  {
+   "file": "src/askdata/answer.py",
+   "what": "2018 年 9 月以后数据不全也不提醒",
+   "caught": true,
+   "by": "tests/test_answer.py::test_small_samples_and_incomplete_years_are_flagged"
+  },
+  {
+   "file": "src/askdata/answer.py",
+   "what": "占全国的份额算反",
+   "caught": true,
+   "by": "tests/test_parity.py::test_same_reading_and_same_answer"
+  },
+  {
+   "file": "src/askdata/timewords.py",
+   "what": "「2017 年 3 月到 2018 年 3 月」只算头一个月",
+   "caught": true,
+   "by": "tests/test_time.py::test_clear_periods"
   },
   {
    "file": "README.md",

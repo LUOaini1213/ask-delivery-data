@@ -5,9 +5,10 @@ import _path  # noqa: F401
 from askdata import answer, rules, score
 from askdata.paths import EVAL, RESULTS
 
-NAMES = {"zh": {"words": "关键词规则（底线）", "sql": "大模型直接写 SQL", "pick": "大模型选指标，程序拼 SQL", "ours": "本方案：两边核对，不清楚就问"},
+NAMES = {"zh": {"words": "关键词规则（底线）", "sql": "大模型直接写 SQL", "pick": "大模型选指标，程序拼 SQL", "ours": "本方案：两边核对，不清楚就问",
+                "sql_ask": "大模型直接写 SQL，也可以追问"},
          "en": {"words": "Keyword rules (baseline)", "sql": "Model writes SQL directly", "pick": "Model picks metrics, program writes SQL",
-                "ours": "This project: cross-check, ask when unclear"}}
+                "ours": "This project: cross-check, ask when unclear", "sql_ask": "Model writes SQL directly and may ask"}}
 VERDICTS = {"答对": "right", "给了错的数": "wrong number", "拆得太细": "split too finely, no total", "多问了一句": "asked needlessly", "说没有，其实有": "said no, but it has it", "说没有，也对": "said it is not a metric here, fair",
             "没跑出结果": "no result", "问对了": "asked the right thing", "问偏了": "asked the wrong thing", "没问，碰巧猜中": "guessed right, did not ask",
             "没问就给了数": "gave a number without asking", "没问，直接说没有": "said no instead of asking", "该拒绝，拒绝了": "declined, as it should",
@@ -38,12 +39,12 @@ def recorded():
         return {"text": text}
     run = json.loads(path.read_text(encoding="utf-8"))
     score_text(text, run)
-    return {"text": text, "scores": score_rows(run), "second": second_exam(text), "questions": question_rows(run)}
+    return {"text": text, "scores": score_rows(run), "second": second_exam(text), "free": free_questions(text), "questions": question_rows(run)}
 
 
-def score_rows(run):
+def score_rows(run, order=("ours", "pick", "sql", "words")):
     out = []
-    for a in ("ours", "pick", "sql", "words"):
+    for a in order:
         s = run["approaches"][a]
         seconds = s["median_seconds"]
         zh_time = f"{seconds:.0f} 秒" if seconds >= 1 else "不到 0.1 秒"
@@ -66,13 +67,27 @@ def second_exam(text):
     return score_rows(run)
 
 
+def free_questions(text):
+    """复核时随口问的 40 句，和允许追问的直接写 SQL；没有就不放。"""
+    if not (RESULTS / "free_questions.json").exists():
+        return None
+    run, extra = (json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8")) for name in ("free_questions", "sql_ask"))
+    n, a, b = run["questions"], extra["test"], extra["test2"]
+    text["zh"]["scoresNotes"].append(f"后来允许「直接写 SQL」也追问，把同样的题再答一遍：第一次的 {a['questions']} 道答对 {a['right']} 道，看着正常的错 {a['silent']} 道；下面第二次的 {b['questions']} 道是 {b['right']} 道和 {b['silent']} 道。这是看过成绩以后补的。")
+    text["en"]["scoresNotes"].append(f"Later the direct-SQL model was also allowed to ask back and answered the same questions again: {a['right']} right and {a['silent']} silent errors on the first {a['questions']}, {b['right']} and {b['silent']} on the second {b['questions']} below. This was added after the scores were known.")
+    ours = run["approaches"]["ours"]
+    text["zh"].update({"freeTitle": f"换成 {n} 句大白话", "freeLead": f"复核时由另一个 AI 助手像平时聊天那样写题，不看题卡，标准答案先定好再答。说法一随便，错就多了：本方案有 {ours['silent']} 句给了错数却看着正常。题少，三种做法差得不多，分不出谁更好。看答案时，请先看「指标、时间、地方」那一行对不对。"})
+    text["en"].update({"freeTitle": f"{n} casually worded questions", "freeLead": f"Written in a review by another AI assistant the way people chat, without question cards; expected answers were set first. Casual wording brings more errors: this project gave {ours['silent']} wrong numbers that look normal. With so few questions the three approaches cannot be told apart. Check the line with metric, period and place before using an answer."})
+    return score_rows(run, ("ours", "sql_ask", "words"))
+
+
 def score_text(text, run):
     n = run["questions"]
     clear = {a: s["clear"] for a, s in run["approaches"].items()}
     ours, sql = run["approaches"]["ours"], run["approaches"]["sql"]
     text["zh"].update({
         "scoresTitle": f"{n} 道考题的第一次成绩",
-        "scoresLead": f"最怕的不是答不出来，是给了错的数却看着正常。{n} 道题里，大模型直接写 SQL 有 {sql['silent']} 道这样的错，本方案有 {ours['silent']} 道。",
+        "scoresLead": f"最怕的不是答不出来，是给了错的数却看着正常。{n} 道题里，大模型直接写 SQL 有 {sql['silent']} 道这样的错（其中 {sql['vague']['silent']} 道是问题没说清，它按设计不能追问），本方案有 {ours['silent']} 道。",
         "right": "答对（含该问就问、该拒就拒）", "visible": "没答对，但看得出来", "silent": "答错但看着正常",
         "columns": ["做法", "答对", "答错但看着正常", "没说清时处理对", "说清了还多问", "该拒绝时拒绝", "每题耗时中位数"],
         "scoresNotes": [f"代价是多问：说得清楚的 {clear['ours']['total']} 道里，本方案直接答对 {clear['ours']['right']} 道，大模型选指标是 {clear['pick']['right']} 道。词典不认识的说法，本方案宁可停下来问。",
@@ -86,7 +101,7 @@ def score_text(text, run):
         "filters": {"all": "全部", "right": "答对", "silent": "答错但看着正常", "other": "没答对，但看得出来"}, "verdicts": {}})
     text["en"].update({
         "scoresTitle": f"First-run scores on {n} test questions",
-        "scoresLead": f"The worst case is not “no answer” but a wrong number that looks normal. Out of {n} questions, letting the model write SQL gave {sql['silent']} of those; this project gave {ours['silent']}.",
+        "scoresLead": f"The worst case is not “no answer” but a wrong number that looks normal. Out of {n} questions, letting the model write SQL gave {sql['silent']} of those ({sql['vague']['silent']} on unclear questions, where it cannot ask by design); this project gave {ours['silent']}.",
         "right": "Right (including asking or declining when it should)", "visible": "Not right, but visibly so", "silent": "Wrong but looks normal",
         "columns": ["Approach", "Right", "Wrong but looks normal", "Handled right when unclear", "Asked needlessly", "Declined when it should", "Median time"],
         "scoresNotes": [f"The price is more questions back: of {clear['ours']['total']} clear questions this project answers {clear['ours']['right']} at once, against {clear['pick']['right']} when the model picks metrics. It stops and asks when it meets wording it does not know.",

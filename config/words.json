@@ -130,16 +130,16 @@
   "home": ["家居日用", "家居用品", "家居", "日用品", "家居装饰", "床上用品", "home and living", "homeware", "housewares", "home goods", "home decor", "household"],
   "digital": ["电脑数码", "数码产品", "数码", "电子产品", "电脑", "手机", "3c", "computers and electronics", "electronics", "computers", "phones", "gadgets"],
   "beauty": ["美妆个护", "美妆", "化妆品", "护肤品", "香水", "个护", "health and beauty", "beauty products", "beauty", "cosmetics", "perfume"],
-  "gifts": ["手表礼品", "手表", "礼品", "礼物", "watches and gifts", "watches", "gifts"],
+  "gifts": ["礼品类", "手表礼品", "手表", "礼品", "礼物", "watches and gifts", "watches", "gifts"],
   "sports": ["运动户外", "运动用品", "运动", "户外", "体育用品", "sports and outdoors", "sports", "sporting goods", "outdoor gear"],
   "kids": ["母婴玩具", "母婴", "玩具", "婴儿用品", "童", "baby and toys", "toys", "baby products", "baby"],
   "tools": ["工具园艺", "工具", "园艺", "五金", "建材", "tools and garden", "tools", "garden", "gardening", "hardware"],
-  "auto": ["汽车用品", "汽车配件", "车用品", "汽配", "car accessories", "auto parts", "car parts", "automotive"],
+  "auto": ["汽车用品类", "汽车用品", "汽车配件", "车用品", "汽配", "car accessories", "auto parts", "car parts", "automotive"],
   "fashion": ["服饰箱包", "服饰", "服装", "衣服", "鞋", "箱包", "fashion and bags", "fashion", "clothing", "clothes", "shoes", "bags", "luggage"],
   "books": ["图书文具", "图书", "书籍", "文具", "books and stationery", "books", "stationery"],
   "furniture": ["家具", "furniture"],
   "appliances": ["家用电器", "家电", "小家电", "home appliances", "appliances"],
-  "food": ["食品饮料", "食品", "饮料", "食物", "food and drinks", "food", "drinks", "groceries"],
+  "food": ["食品类", "食品饮料", "食品", "饮料", "食物", "food and drinks", "food", "drinks", "groceries"],
   "other": ["其他商品", "其他类", "other products", "other category"]
  },
  "no_data": [
@@ -149,7 +149,7 @@
    "en": "filtering by value (above or below some figure)",
    "near": null,
    "words": [],
-   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|满)\\d+(?:\\.\\d+)?[^,。?!;:\\d天日小]{0,6}的(?:订单|单子|单|包裹|评价)", "(?<![a-z])(?:orders|parcels|deliveries|shipments)[^.,?!;]{0,40}(?<![a-z])(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+(?:\\.\\d+)?(?! ?(?:days?|hours?|\\d))"],
+   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|没到|没有到|未到|够不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|满)\\d+(?:\\.\\d+)?[^,。?!;:\\d天日小]{0,6}的(?:订单|单子|单|包裹|评价)", "(?<![a-z])(?:orders|parcels|deliveries|shipments)[^.,?!;]{0,40}(?<![a-z])(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+(?:\\.\\d+)?(?! ?(?:days?|hours?|\\d))"],
    "unsupported": true,
    "instead_zh": "可以改问排名，比如「2018 年上半年准时率最低的五个州」",
    "instead_en": "Ask for a ranking instead, such as “the five states with the lowest on-time rate in 2018”"
@@ -258,7 +258,7 @@
    "zh": "原因",
    "en": "reasons",
    "near": null,
-   "words": ["为什么", "为何", "什么原因", "原因", "怎么回事", "why", "reason", "reasons", "what caused", "root cause", "影响", "导致", "impact", "impacted", "impacts", "affect", "affected", "affects", "effect of"]
+   "words": ["为什么", "为何", "为啥", "咋回事", "怎么这么", "how come", "什么原因", "原因", "怎么回事", "why", "reason", "reasons", "what caused", "root cause", "影响", "导致", "impact", "impacted", "impacts", "affect", "affected", "affects", "effect of"]
   },
   {
    "id": "distance",
@@ -353,6 +353,17 @@
    "unsupported": true,
    "instead_zh": "可以改问准时率或平均送达天数",
    "instead_en": "Ask for the on-time rate or the average delivery time instead"
+  },
+  {
+   "id": "rank_position",
+   "zh": "算出某个州排第几",
+   "en": "working out where one state ranks",
+   "near": null,
+   "words": [],
+   "patterns": ["(?:排|排名|排在|位列|名列)(?:全国|所有州里?)?(?:的)?第几|第几名", "(?<![a-z])(?:where (?:does|did|do|is) [^.,?!;]{1,40} rank|what (?:rank|place) (?:is|was|does|did)|rank(?:s|ed)? where)(?![a-z])"],
+   "unsupported": true,
+   "instead_zh": "可以改问前几名，比如「2018 年上半年准时率最高的五个州」",
+   "instead_en": "Ask for the top of the list instead, such as “the five states with the highest on-time rate in 2018”"
   },
   {
    "id": "two_steps",

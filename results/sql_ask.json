@@ -1,0 +1,885 @@
+{
+ "note": "看过两次考试的成绩以后才补的，不算第一次成绩",
+ "test": {
+  "questions": 60,
+  "total": 60,
+  "right": 40,
+  "silent": 9,
+  "gave_a_number": 39,
+  "silent_ids": [
+   "T09",
+   "T11",
+   "T26",
+   "T28",
+   "T30",
+   "T44",
+   "T46",
+   "T51",
+   "T54"
+  ],
+  "clear": {
+   "total": 35,
+   "right": 26,
+   "silent": 5,
+   "asked": 2
+  },
+  "vague": {
+   "total": 13,
+   "asked_right": 6,
+   "silent": 4
+  },
+  "closed": {
+   "total": 12,
+   "refused": 8,
+   "silent": 0
+  },
+  "median_seconds": 13.1,
+  "by_type": {
+   "plain": {
+    "total": 12,
+    "right": 11,
+    "silent": 1
+   },
+   "synonym": {
+    "total": 15,
+    "right": 8,
+    "silent": 3
+   },
+   "trap": {
+    "total": 11,
+    "right": 9,
+    "silent": 1
+   },
+   "vague": {
+    "total": 10,
+    "right": 4,
+    "silent": 4
+   },
+   "nodata": {
+    "total": 7,
+    "right": 4,
+    "silent": 0
+   },
+   "refuse": {
+    "total": 5,
+    "right": 4,
+    "silent": 0
+   }
+  },
+  "by_language": {
+   "zh": {
+    "total": 40,
+    "right": 31,
+    "silent": 5
+   },
+   "en": {
+    "total": 20,
+    "right": 9,
+    "silent": 4
+   }
+  },
+  "verdicts": {
+   "答对": 26,
+   "问对了": 6,
+   "给了错的数": 5,
+   "没问，碰巧猜中": 3,
+   "拆得太细": 1,
+   "没问就给了数": 4,
+   "该拒绝，拒绝了": 8,
+   "该拒绝，却去追问": 4,
+   "没跑出结果": 1,
+   "多问了一句": 2
+  },
+  "each": {
+   "T01": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16179,
+    "after_reply": null
+   },
+   "T02": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17967,
+    "after_reply": null
+   },
+   "T03": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15131,
+    "after_reply": null
+   },
+   "T04": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14994,
+    "after_reply": null
+   },
+   "T05": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13122,
+    "after_reply": null
+   },
+   "T06": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12283,
+    "after_reply": null
+   },
+   "T07": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17146,
+    "after_reply": null
+   },
+   "T08": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 7197,
+    "after_reply": null
+   },
+   "T09": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 18890,
+    "after_reply": null
+   },
+   "T10": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6891,
+    "after_reply": null
+   },
+   "T11": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 11190,
+    "after_reply": null
+   },
+   "T12": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 18007,
+    "after_reply": null
+   },
+   "T13": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16545,
+    "after_reply": null
+   },
+   "T14": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 20945,
+    "after_reply": null
+   },
+   "T15": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15892,
+    "after_reply": null
+   },
+   "T16": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16467,
+    "after_reply": null
+   },
+   "T17": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13316,
+    "after_reply": null
+   },
+   "T18": {
+    "verdict": "没问，碰巧猜中",
+    "right": false,
+    "silent": false,
+    "ms": 14293,
+    "after_reply": null
+   },
+   "T19": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17018,
+    "after_reply": null
+   },
+   "T20": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14968,
+    "after_reply": null
+   },
+   "T21": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12882,
+    "after_reply": null
+   },
+   "T22": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14954,
+    "after_reply": null
+   },
+   "T23": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12474,
+    "after_reply": null
+   },
+   "T24": {
+    "verdict": "拆得太细",
+    "right": false,
+    "silent": false,
+    "ms": 16695,
+    "after_reply": null
+   },
+   "T25": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15926,
+    "after_reply": null
+   },
+   "T26": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 9019,
+    "after_reply": null
+   },
+   "T27": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6862,
+    "after_reply": null
+   },
+   "T28": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 12419,
+    "after_reply": null
+   },
+   "T29": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6560,
+    "after_reply": null
+   },
+   "T30": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 10737,
+    "after_reply": null
+   },
+   "T31": {
+    "verdict": "没问，碰巧猜中",
+    "right": false,
+    "silent": false,
+    "ms": 10289,
+    "after_reply": null
+   },
+   "T32": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6861,
+    "after_reply": null
+   },
+   "T33": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7163,
+    "after_reply": null
+   },
+   "T34": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 8240,
+    "after_reply": null
+   },
+   "T35": {
+    "verdict": "该拒绝，却去追问",
+    "right": false,
+    "silent": false,
+    "ms": 7301,
+    "after_reply": null
+   },
+   "T36": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7479,
+    "after_reply": null
+   },
+   "T37": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7372,
+    "after_reply": null
+   },
+   "T38": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 8103,
+    "after_reply": null
+   },
+   "T39": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7930,
+    "after_reply": null
+   },
+   "T40": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7794,
+    "after_reply": null
+   },
+   "T41": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17361,
+    "after_reply": null
+   },
+   "T42": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17218,
+    "after_reply": null
+   },
+   "T43": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13155,
+    "after_reply": null
+   },
+   "T44": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 16997,
+    "after_reply": null
+   },
+   "T45": {
+    "verdict": "没跑出结果",
+    "right": false,
+    "silent": false,
+    "ms": 14629,
+    "after_reply": null
+   },
+   "T46": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 17101,
+    "after_reply": null
+   },
+   "T47": {
+    "verdict": "多问了一句",
+    "right": false,
+    "silent": false,
+    "ms": 7289,
+    "after_reply": null
+   },
+   "T48": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15374,
+    "after_reply": null
+   },
+   "T49": {
+    "verdict": "多问了一句",
+    "right": false,
+    "silent": false,
+    "ms": 7456,
+    "after_reply": null
+   },
+   "T50": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13167,
+    "after_reply": null
+   },
+   "T51": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 14678,
+    "after_reply": null
+   },
+   "T52": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15948,
+    "after_reply": null
+   },
+   "T53": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15302,
+    "after_reply": null
+   },
+   "T54": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 10334,
+    "after_reply": null
+   },
+   "T55": {
+    "verdict": "没问，碰巧猜中",
+    "right": false,
+    "silent": false,
+    "ms": 14347,
+    "after_reply": null
+   },
+   "T56": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6577,
+    "after_reply": null
+   },
+   "T57": {
+    "verdict": "该拒绝，却去追问",
+    "right": false,
+    "silent": false,
+    "ms": 7091,
+    "after_reply": null
+   },
+   "T58": {
+    "verdict": "该拒绝，却去追问",
+    "right": false,
+    "silent": false,
+    "ms": 7046,
+    "after_reply": null
+   },
+   "T59": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7362,
+    "after_reply": null
+   },
+   "T60": {
+    "verdict": "该拒绝，却去追问",
+    "right": false,
+    "silent": false,
+    "ms": 7578,
+    "after_reply": null
+   }
+  }
+ },
+ "test2": {
+  "questions": 40,
+  "total": 40,
+  "right": 28,
+  "silent": 6,
+  "gave_a_number": 27,
+  "silent_ids": [
+   "U17",
+   "U19",
+   "U23",
+   "U36",
+   "U37",
+   "U38"
+  ],
+  "clear": {
+   "total": 25,
+   "right": 20,
+   "silent": 1,
+   "asked": 1
+  },
+  "vague": {
+   "total": 10,
+   "asked_right": 4,
+   "silent": 5
+  },
+  "closed": {
+   "total": 5,
+   "refused": 4,
+   "silent": 0
+  },
+  "median_seconds": 13.6,
+  "by_type": {
+   "plain": {
+    "total": 6,
+    "right": 6,
+    "silent": 0
+   },
+   "synonym": {
+    "total": 12,
+    "right": 8,
+    "silent": 0
+   },
+   "trap": {
+    "total": 9,
+    "right": 7,
+    "silent": 2
+   },
+   "vague": {
+    "total": 7,
+    "right": 2,
+    "silent": 4
+   },
+   "nodata": {
+    "total": 3,
+    "right": 2,
+    "silent": 0
+   },
+   "refuse": {
+    "total": 3,
+    "right": 3,
+    "silent": 0
+   }
+  },
+  "by_language": {
+   "zh": {
+    "total": 27,
+    "right": 20,
+    "silent": 3
+   },
+   "en": {
+    "total": 13,
+    "right": 8,
+    "silent": 3
+   }
+  },
+  "verdicts": {
+   "问对了": 4,
+   "答对": 20,
+   "没跑出结果": 3,
+   "拆得太细": 1,
+   "没问就给了数": 5,
+   "该拒绝，拒绝了": 4,
+   "多问了一句": 1,
+   "给了错的数": 1,
+   "该拒绝，却去追问": 1
+  },
+  "each": {
+   "U01": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6805,
+    "after_reply": null
+   },
+   "U02": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15806,
+    "after_reply": null
+   },
+   "U03": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16860,
+    "after_reply": null
+   },
+   "U04": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13364,
+    "after_reply": null
+   },
+   "U05": {
+    "verdict": "没跑出结果",
+    "right": false,
+    "silent": false,
+    "ms": 19132,
+    "after_reply": null
+   },
+   "U06": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14279,
+    "after_reply": null
+   },
+   "U07": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15901,
+    "after_reply": null
+   },
+   "U08": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13835,
+    "after_reply": null
+   },
+   "U09": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16592,
+    "after_reply": null
+   },
+   "U10": {
+    "verdict": "没跑出结果",
+    "right": false,
+    "silent": false,
+    "ms": 12144,
+    "after_reply": null
+   },
+   "U11": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 18461,
+    "after_reply": null
+   },
+   "U12": {
+    "verdict": "拆得太细",
+    "right": false,
+    "silent": false,
+    "ms": 17869,
+    "after_reply": null
+   },
+   "U13": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14332,
+    "after_reply": null
+   },
+   "U14": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13337,
+    "after_reply": null
+   },
+   "U15": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13542,
+    "after_reply": null
+   },
+   "U16": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13972,
+    "after_reply": null
+   },
+   "U17": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 10447,
+    "after_reply": null
+   },
+   "U18": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12368,
+    "after_reply": null
+   },
+   "U19": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 9053,
+    "after_reply": null
+   },
+   "U20": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 7037,
+    "after_reply": null
+   },
+   "U21": {
+    "verdict": "没跑出结果",
+    "right": false,
+    "silent": false,
+    "ms": 11807,
+    "after_reply": null
+   },
+   "U22": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6989,
+    "after_reply": null
+   },
+   "U23": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 13104,
+    "after_reply": null
+   },
+   "U24": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 6786,
+    "after_reply": null
+   },
+   "U25": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7953,
+    "after_reply": null
+   },
+   "U26": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7717,
+    "after_reply": null
+   },
+   "U27": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7931,
+    "after_reply": null
+   },
+   "U28": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13671,
+    "after_reply": null
+   },
+   "U29": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16695,
+    "after_reply": null
+   },
+   "U30": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 20061,
+    "after_reply": null
+   },
+   "U31": {
+    "verdict": "多问了一句",
+    "right": false,
+    "silent": false,
+    "ms": 6858,
+    "after_reply": null
+   },
+   "U32": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16587,
+    "after_reply": null
+   },
+   "U33": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17233,
+    "after_reply": null
+   },
+   "U34": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 18947,
+    "after_reply": null
+   },
+   "U35": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14353,
+    "after_reply": null
+   },
+   "U36": {
+    "verdict": "给了错的数",
+    "right": false,
+    "silent": true,
+    "ms": 15765,
+    "after_reply": null
+   },
+   "U37": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 11355,
+    "after_reply": null
+   },
+   "U38": {
+    "verdict": "没问就给了数",
+    "right": false,
+    "silent": true,
+    "ms": 16809,
+    "after_reply": null
+   },
+   "U39": {
+    "verdict": "该拒绝，却去追问",
+    "right": false,
+    "silent": false,
+    "ms": 7317,
+    "after_reply": null
+   },
+   "U40": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 7539,
+    "after_reply": null
+   }
+  }
+ }
+}

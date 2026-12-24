@@ -179,6 +179,8 @@ def test_dictionary_is_consistent():
     ("2018 年哪个州迟到的订单最多", "late_count"), ("Which state had the most late orders in 2018?", "late_count"),
     ("2018 年上半年运费超过 50 雷亚尔的订单占比", "threshold"), ("Orders with freight above 50 in June 2018", "threshold"),
     ("2018 年上半年订单数最多的州的准时率", "two_steps"), ("On-time rate in 2018 of the state with the most orders", "two_steps"),
+    ("圣保罗 2018 年上半年的准时率在全国排第几", "rank_position"), ("Where does Bahia rank on on-time rate in 2018?", "rank_position"),
+    ("2018 年上半年哪些州的准时率没到 95%", "threshold"),
     ("圣保罗和南部 2018 年 5 月的准时率", "mixed_places"), ("圣保罗和东南部 2018 年 5 月的准时率比较", "mixed_places"),
 ])
 def test_what_it_cannot_do_is_said_and_not_swallowed(question, topic):
@@ -207,3 +209,15 @@ def test_places_added_together_give_one_total():
 def test_a_holiday_week_is_not_the_whole_month():
     got = rules.parse("2018 年 2 月情人节那周的订单数")
     assert got["kind"] == "ask" and "time" in got["missing"]
+
+
+@pytest.mark.parametrize("question", ["2018 年 3 月为啥准时率这么低", "How come on-time rate dropped in March 2018?"])
+def test_casual_ways_to_ask_why(question):
+    assert rules.parse(question) == {"kind": "no_data", "topic": "reason"}
+
+
+def test_a_category_name_ending_in_pin_lei_is_not_read_as_by_category():
+    """「食品类」里有「品类」两个字，以前被当成按商品大类拆开。"""
+    got = rules.parse("2018 年 4 月食品类卖了多少钱")
+    assert (got["categories"], got["by"]) == (["food"], [])
+    assert rules.parse("2018 年 4 月各品类的准时率")["by"] == ["category"]

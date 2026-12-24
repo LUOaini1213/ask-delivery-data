@@ -1,6 +1,6 @@
 """给每道题算标准答案。用 independent.py（pandas 读原始文件）算，不碰数仓和系统的代码。
 
-    python scripts/make_gold.py dev|dev2|test|test2
+    python scripts/make_gold.py dev|dev2|test|test2|free
 
 标准的「该怎么答」来自 eval/<名字>_labels.json：每道题都是读过问题原文以后定的，改了题卡的写明原因。
 """
@@ -53,6 +53,9 @@ def main(name):
             row["meant"] = target
         if item.get("also"):  # 原文还有别的读法也说得通，也算对
             row["also"] = [{"meant": other, "rows": expected(orders, other)} for other in item["also"]]
+        if item.get("difference"):  # 问「多了多少」，直接给两段时间的差也算对
+            before, after = (r["values"][0] for r in row["rows"])
+            row.setdefault("also", []).append({"meant": {**target, "periods": target["periods"][-1:]}, "rows": [{"key": [], "values": [after - before]}]})
         if item.get("may_decline"):
             row["may_decline"] = True
         gold.append(row)
