@@ -1,6 +1,6 @@
 # 用一句话查物流数据
 
-不会写 SQL 的人，用一句中文或英文，就能查巴西一个电商平台 {{orders}} 个真实订单的物流数字；每个答案都带口径、时间范围和 SQL。
+不会写 SQL（查数据库用的语句）的人，用一句中文或英文，就能查巴西一个电商平台 {{orders}} 个真实订单的物流数字；每个答案都写明这个数怎么算、是哪段时间，并附上 SQL。
 {{test_total}} 道没见过的题，只看第一次成绩：答对 {{ours_right}} 道，**答错但看着正常的 {{ours_silent}} 道**；让同一个大模型直接写 SQL，是 {{sql_right}} 道和 {{sql_silent}} 道。
 最大的局限：题目由另一个小模型照题卡写，比真人的问法规整；数据是 2016 到 2018 年的公开样本，不是任何公司的内部数据。
 
@@ -40,13 +40,14 @@
 | 6. 一句解读 | 大模型写，程序核对数字、方向、地名和指标，对不上就换成程序写的。第一次考试放行的 {{sentence_passed}} 句我逐句读过，{{sentence_passed_wrong}} 句说了事实里没有的话；补了两项核对以后，第二次放行 {{s2_sentence_passed}} 句，{{s2_sentence_passed_wrong}} 句说错 | `src/askdata/approaches.py` |
 | 7. 网页 | 同一份词典、同一套规矩，用 JavaScript 另写一遍，在浏览器里算 | `web/src/engine.js` |
 
-口径一变，数字就变。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。
+口径（一个数怎么算）一变，数字就变。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。
 
 ## 文档
 
 - [产品文档](docs/产品文档.md)（[English](docs/product_brief_en.md)）：给谁用、优先级、流程、验收标准、上线步骤、看哪些数。用户是设想的，没有做过访谈。
 - [竞品调研](docs/竞品调研.md)（[English](docs/competitor_summary_en.md)）：Quick BI 智能小Q、帆软 FineChatBI、Tableau、Power BI Copilot 各看七件事，另加一节给海外团队用要多想什么。只读官方文档，没有试用。
 - [使用手册](docs/使用手册.md)：怎么问，哪些不能问，答案不对找谁。
+- [指标口径](docs/指标口径.md)：{{metric_count}} 个指标各是怎么算的，来自哪张表，全部数据是多少。
 - [设计说明](docs/设计说明.md)、[评分办法](docs/评分办法.md)、[成绩与教训](docs/成绩与教训.md)。
 
 ## 哪些是真的，哪些不是

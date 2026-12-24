@@ -15,7 +15,8 @@ from askdata.paths import RESULTS, ROOT
 
 TARGETS = {"README.md": "README.md", "产品文档.md": "docs/产品文档.md", "product_brief_en.md": "docs/product_brief_en.md",
            "使用手册.md": "docs/使用手册.md", "竞品调研.md": "docs/竞品调研.md", "competitor_summary_en.md": "docs/competitor_summary_en.md",
-           "成绩与教训.md": "docs/成绩与教训.md"}
+           "成绩与教训.md": "docs/成绩与教训.md", "指标口径.md": "docs/指标口径.md"}
+TABLES = {"orders": "订单表", "order_items": "商品明细表", "order_reviews": "评价表"}
 MAIN = ["query", "define", "clarify", "show", "access", "tune", "price"]
 NAMES = {"ours": "本方案", "pick": "大模型选指标，程序拼 SQL", "sql": "大模型直接写 SQL", "words": "关键词规则"}
 
@@ -55,6 +56,9 @@ def data_facts(f):
     f.add("metric_checks", f"{c['checks']:,}", "results/metric_check.json: checks")
     f.add("metric_wrong", c["wrong"], "results/metric_check.json: wrong")
     t = c["totals"]
+    rows = [f"| **{m['zh']}** | {m['en']} | {m['def_zh']}算法：{m['formula_zh']}。 | {'、'.join(TABLES[s] for s in m['source'])} | {m['owner']} | {answer.show(t[m['id']], m, 'zh')} |"
+            for m in config.load()["metrics"]]
+    f.add("metric_table", "\n".join(["| 指标 | 英文 | 怎么算 | 来源表 | 负责人 | 全部数据 |", "|---|---|---|---|---|---:|", *rows]), "config/metrics.json 和 results/metric_check.json: totals")
     f.add("total_on_time", f"{t['on_time_rate'] * 100:.1f}%", "results/metric_check.json: totals.on_time_rate")
     f.add("total_days", f"{t['delivery_days']:.1f}", "results/metric_check.json: totals.delivery_days")
     f.add("clock_on_time", f"{d['on_time_if_compared_by_clock'] * 100:.1f}%", "results/data_summary.json: on_time_if_compared_by_clock")
