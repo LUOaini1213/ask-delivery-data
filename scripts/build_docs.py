@@ -95,16 +95,16 @@ def run_facts(f):
         f.add(f"{a}_silent_kind", r["approaches"][a]["silent"] - len(arguable), f"{src}{a}.silent 减去可以商量的 {'、'.join(arguable)}")
     f.add("example_table", example_table(), "eval/runs/test/ 和 eval/test_gold.json")
     f.add("ours_wrong_total", n - ours["right"], f"{src}ours.right")
-    f.add("ours_wrong_table", wrong_table(r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
+    f.add("ours_wrong_table", wrong_table("test", r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
     q = load("sentences")
     for key in ("total", "blocked", "blocked_but_fine", "passed", "passed_wrong"):
         f.add(f"sentence_{key}", q[key], f"results/sentences.json: {key}")
 
 
-def wrong_table(each):
+def wrong_table(name, each):
     """本方案没答对的每一道：问题、它怎么答的、为什么。"""
-    notes = json.loads((ROOT / "eval" / "test_notes.json").read_text(encoding="utf-8"))
-    asked = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "eval" / "test_questions.jsonl").read_text(encoding="utf-8").splitlines())}
+    notes = json.loads((ROOT / "eval" / f"{name}_notes.json").read_text(encoding="utf-8"))
+    asked = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "eval" / f"{name}_questions.jsonl").read_text(encoding="utf-8").splitlines())}
     lines = ["| 编号 | 问题 | 结果 | 原因 |", "|---|---|---|---|"]
     for i, row in each.items():
         if not row["right"]:
@@ -167,15 +167,19 @@ def second_facts(f):
         f.add(f"s2_{key}_total", ours[key]["total"], f"{src}ours.{key}.total")
     f.add("s2_open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
     f.add("s2_table", score_table(r), "results/second_exam.json: approaches")
+    f.add("s2_wrong_total", n - ours["right"], f"{src}ours.right")
+    f.add("s2_wrong_table", wrong_table("test2", r["each"]["ours"]), "results/second_exam.json: each.ours，原因见 eval/test2_notes.json")
     q = load("sentences_2")
     for key in ("total", "blocked", "blocked_but_fine", "passed", "passed_wrong"):
         f.add(f"s2_sentence_{key}", q[key], f"results/sentences_2.json: {key}")
-    f.add("after_ours_right", after["ours"]["right"], "results/after_fixes.json: ours.right")
-    f.add("after_ours_silent", after["ours"]["silent"], "results/after_fixes.json: ours.silent")
+    f.add("after_ours_right", after["test"]["ours"]["right"], "results/after_fixes.json: test.ours.right")
+    f.add("after2_ours_right", after["test2"]["ours"]["right"], "results/after_fixes.json: test2.ours.right")
+    f.add("after_ours_silent", after["test"]["ours"]["silent"], "results/after_fixes.json: test.ours.silent")
+    f.add("after_all_silent", after["test"]["ours"]["silent"] + after["test2"]["ours"]["silent"], "results/after_fixes.json: test 和 test2 的 ours.silent")
 
 
 def score_table(r):
-    table = ["| 做法 | 答对 | 答错但看着正常 | 没说清时问对 | 说清了还多问 | 不该答时没答 | 每题耗时 |", "|---|---:|---:|---:|---:|---:|---:|"]
+    table = ["| 做法 | 答对 | 答错但看着正常 | 没说清时处理对 | 说清了还多问 | 不该答时没答 | 每题耗时 |", "|---|---:|---:|---:|---:|---:|---:|"]
     for a in ("ours", "pick", "sql", "words"):
         s = r["approaches"][a]
         bold = "**" if a == "ours" else ""

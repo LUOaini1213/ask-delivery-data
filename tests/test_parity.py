@@ -10,7 +10,7 @@ from conftest import ROOT
 from askdata import answer, config, cube, mart, rules
 
 RANDOM = 300
-SETS = [ROOT / "eval" / f"{name}_questions.jsonl" for name in ("dev", "dev2", "test")]
+SETS = [ROOT / "eval" / f"{name}_questions.jsonl" for name in ("dev", "dev2", "test", "test2")]
 MORE = (ROOT / "tests" / "questions.txt").read_text(encoding="utf-8").splitlines()
 
 

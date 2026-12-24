@@ -74,7 +74,7 @@ def score_text(text, run):
         "scoresTitle": f"{n} 道考题的第一次成绩",
         "scoresLead": f"最怕的不是答不出来，是给了错的数却看着正常。{n} 道题里，大模型直接写 SQL 有 {sql['silent']} 道这样的错，本方案有 {ours['silent']} 道。",
         "right": "答对（含该问就问、该拒就拒）", "visible": "没答对，但看得出来", "silent": "答错但看着正常",
-        "columns": ["做法", "答对", "答错但看着正常", "没说清时问对", "说清了还多问", "该拒绝时拒绝", "每题耗时中位数"],
+        "columns": ["做法", "答对", "答错但看着正常", "没说清时处理对", "说清了还多问", "该拒绝时拒绝", "每题耗时中位数"],
         "scoresNotes": [f"代价是多问：说得清楚的 {clear['ours']['total']} 道里，本方案直接答对 {clear['ours']['right']} 道，大模型选指标是 {clear['pick']['right']} 道。词典不认识的说法，本方案宁可停下来问。",
                         f"中间两种做法按设计不会追问，没说清的题一定拿不到分。只看说得清楚的题，看着正常的错是：本方案 {clear['ours']['silent']} 道，大模型选指标 {clear['pick']['silent']} 道，直接写 SQL {clear['sql']['silent']} 道，关键词规则 {clear['words']['silent']} 道。"]
                        + ["题目由另一个模型（gemma3:4b）照题卡写，它没看过代码和词典；标准答案由另一段代码从原始文件算。评分办法在出题前写好，只报第一次成绩。",
@@ -88,7 +88,7 @@ def score_text(text, run):
         "scoresTitle": f"First-run scores on {n} test questions",
         "scoresLead": f"The worst case is not “no answer” but a wrong number that looks normal. Out of {n} questions, letting the model write SQL gave {sql['silent']} of those; this project gave {ours['silent']}.",
         "right": "Right (including asking or declining when it should)", "visible": "Not right, but visibly so", "silent": "Wrong but looks normal",
-        "columns": ["Approach", "Right", "Wrong but looks normal", "Asked right when unclear", "Asked needlessly", "Declined when it should", "Median time"],
+        "columns": ["Approach", "Right", "Wrong but looks normal", "Handled right when unclear", "Asked needlessly", "Declined when it should", "Median time"],
         "scoresNotes": [f"The price is more questions back: of {clear['ours']['total']} clear questions this project answers {clear['ours']['right']} at once, against {clear['pick']['right']} when the model picks metrics. It stops and asks when it meets wording it does not know.",
                         f"The two middle approaches cannot ask back by design, so unclear questions always count against them. On clear questions alone, silent errors are: this project {clear['ours']['silent']}, model picks metrics {clear['pick']['silent']}, model writes SQL {clear['sql']['silent']}, keyword rules {clear['words']['silent']}."]
                        + ["The questions were written by another model (gemma3:4b) from question cards; it never saw the code or the dictionary. Expected answers come from separate code that reads the raw files. The scoring rules were written first and only the first run is reported.",

@@ -13,22 +13,29 @@ from askdata import approaches, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 
-def main(check=False):
-    gold = {g["id"]: g for g in json.loads((EVAL / "test_gold.json").read_text(encoding="utf-8"))}
-    con, out = mart.open_daily(), {}
-    saved = [json.loads(line) for line in (EVAL / "runs" / "test" / "ours.jsonl").read_text(encoding="utf-8").splitlines()]
-    for name in ("words", "ours"):
+def again(name, con):
+    """一套题按现在的系统重算：关键词规则和本方案各对几道。"""
+    gold = {g["id"]: g for g in json.loads((EVAL / f"{name}_gold.json").read_text(encoding="utf-8"))}
+    saved = [json.loads(line) for line in (EVAL / "runs" / name / "ours.jsonl").read_text(encoding="utf-8").splitlines()]
+    out = {"questions": len(saved)}
+    for approach in ("words", "ours"):
         rows = {}
         for r in saved:
             q = r["question"]
             read = rules.parse(q)
-            if name == "ours":
+            if approach == "ours":
                 read = approaches.combine(q, json.loads(r["raw"]), read)
             rows[r["id"]] = score.judge(gold[r["id"]], approaches.finish(read, con, rules.language(q)))
-        out[name] = {"right": sum(v[1] for v in rows.values()), "silent": sum(v[2] for v in rows.values()),
-                     "asked_needlessly": sum(v[0] == "多问了一句" for v in rows.values()),
-                     "not_right": {i: v[0] for i, v in rows.items() if not v[1]}}
-    text = json.dumps({"note": "看过考题以后改过系统，不算成绩", "questions": len(saved), **out}, indent=1, ensure_ascii=False) + "\n"
+        out[approach] = {"right": sum(v[1] for v in rows.values()), "silent": sum(v[2] for v in rows.values()),
+                         "asked_needlessly": sum(v[0] == "多问了一句" for v in rows.values()),
+                         "not_right": {i: v[0] for i, v in rows.items() if not v[1]}}
+    return out
+
+
+def main(check=False):
+    con = mart.open_daily()
+    out = {"note": "看过考题以后改过系统，不算成绩", "test": again("test", con), "test2": again("test2", con)}
+    text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"
     target = RESULTS / "after_fixes.json"
     if check:
         if target.read_text(encoding="utf-8") != text:
