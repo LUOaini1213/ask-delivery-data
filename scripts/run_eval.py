@@ -2,6 +2,7 @@
 
     python scripts/run_eval.py dev words
     python scripts/run_eval.py test ours 480     最多跑 480 秒就停，下次接着跑
+    python scripts/run_eval.py again ours        把第一次考试的 60 道题重新答一遍，另存一份，不动第一次的记录
 """
 import json
 import re
@@ -27,7 +28,7 @@ def hide_records(out):
 
 
 def main(name, approach, seconds="100000"):
-    questions = [json.loads(line) for line in (EVAL / f"{name}_questions.jsonl").read_text(encoding="utf-8").splitlines()]
+    questions = [json.loads(line) for line in (EVAL / f"{'test' if name == 'again' else name}_questions.jsonl").read_text(encoding="utf-8").splitlines()]
     folder = EVAL / "runs" / name
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / f"{approach}.jsonl"

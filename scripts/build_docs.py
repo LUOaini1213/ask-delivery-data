@@ -129,6 +129,9 @@ def second_facts(f):
         f.add(f"s2_{key}_total", ours[key]["total"], f"{src}ours.{key}.total")
     f.add("s2_open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
     f.add("s2_table", score_table(r), "results/second_exam.json: approaches")
+    q = load("sentences_2")
+    for key in ("total", "blocked", "blocked_but_fine", "passed", "passed_wrong"):
+        f.add(f"s2_sentence_{key}", q[key], f"results/sentences_2.json: {key}")
     f.add("after_ours_right", after["ours"]["right"], "results/after_fixes.json: ours.right")
     f.add("after_ours_silent", after["ours"]["silent"], "results/after_fixes.json: ours.silent")
 

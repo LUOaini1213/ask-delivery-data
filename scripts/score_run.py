@@ -2,6 +2,8 @@
 
     python scripts/score_run.py test          重新打分，写 results/first_run.json
     python scripts/score_run.py test --check  重新打分，和已有的结果逐项比，不一样就报错
+    python scripts/score_run.py test2         第二次考试，写 results/second_exam.json
+    python scripts/score_run.py again         重新答的那一遍，写 results/again.json（不进仓）
 
 打分只用存下来的回答，不调用大模型，也不需要原始数据。
 """
@@ -14,17 +16,21 @@ from askdata import answer, config, mart, rules, score
 from askdata.paths import EVAL, RESULTS
 
 ORDER = ["words", "sql", "pick", "ours"]
-TARGET = {"test": "first_run", "test2": "second_exam", "dev": "practice_1", "dev2": "practice_2"}
+TARGET = {"test": "first_run", "test2": "second_exam", "again": "again", "dev": "practice_1", "dev2": "practice_2"}
 
 
 def read_lines(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
+def paper(name, part):
+    """题卡、标准答案这些。重新答的那一遍，用的还是第一次考试的卷子。"""
+    return json.loads((EVAL / f"{'test' if name == 'again' else name}_{part}.json").read_text(encoding="utf-8"))
+
+
 def grade(name):
     """返回 (逐题结论, 汇总)。"""
-    cards = {c["id"]: c for c in json.loads((EVAL / f"{name}_cards.json").read_text(encoding="utf-8"))}
-    gold = {g["id"]: g for g in json.loads((EVAL / f"{name}_gold.json").read_text(encoding="utf-8"))}
+    cards, gold = {c["id"]: c for c in paper(name, "cards")}, {g["id"]: g for g in paper(name, "gold")}
     con = mart.open_daily()
     details, summary = {}, {}
     for approach in ORDER:
@@ -81,7 +87,7 @@ def total(rows, gold, cards):
 
 def main(name, check=False):
     details, summary = grade(name)
-    labels = json.loads((EVAL / f"{name}_labels.json").read_text(encoding="utf-8"))
+    labels = paper(name, "labels")
     out = {"set": name, "questions": len(labels), "relabelled": sorted(x["id"] for x in labels if x.get("changed")),
            "approaches": summary, "each": details}
     text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"

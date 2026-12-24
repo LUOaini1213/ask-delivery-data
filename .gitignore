@@ -10,3 +10,6 @@ __pycache__/
 node_modules/
 *.part
 .DS_Store
+# 重新答的那一遍，每台机器都不一样
+eval/runs/again/
+results/again.json
