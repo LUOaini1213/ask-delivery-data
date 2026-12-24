@@ -1,4 +1,5 @@
 """网页（JavaScript）和后台（Python）必须给出一样的答案。"""
+import datetime
 import json
 import random
 import subprocess
@@ -8,6 +9,7 @@ from conftest import ROOT
 
 from askdata import answer, config, cube, mart, rules
 
+RANDOM = 300
 SETS = [ROOT / "eval" / f"{name}_questions.jsonl" for name in ("dev", "dev2", "test")]
 MORE = (ROOT / "tests" / "questions.txt").read_text(encoding="utf-8").splitlines()
 
@@ -29,7 +31,7 @@ def random_intents(count):
         periods = []
         for _ in range(rng.choice([1, 1, 1, 2, 3])):
             days = sorted(rng.sample(range(774), 2))
-            periods.append([str(__import__("datetime").date(2016, 9, 4) + __import__("datetime").timedelta(d)) for d in days])
+            periods.append([str(datetime.date(2016, 9, 4) + datetime.timedelta(d)) for d in days])
         out.append({"lang": rng.choice(["zh", "en"]), "intent": {
             "metrics": rng.sample([m["id"] for m in cfg["metrics"]], rng.randint(1, 3)),
             "by": rng.sample([d["id"] for d in cfg["dims"]], rng.randint(0, 2)),
@@ -43,7 +45,7 @@ def both(tmp_path_factory):
     con = mart.open_daily()
     packed = tmp_path_factory.mktemp("cube") / "daily.bin.gz"
     packed.write_bytes(cube.pack(con))
-    questions, intents = all_questions(), random_intents(300)
+    questions, intents = all_questions(), random_intents(RANDOM)
     body = {"config": config.load(), "cube": str(packed), "questions": questions, "intents": intents}
     done = subprocess.run(["node", str(ROOT / "tests" / "run_engine.js")], input=json.dumps(body), capture_output=True,
                           text=True, encoding="utf-8", timeout=120)

@@ -1,0 +1,154 @@
+"""用 results/ 里的数字填好所有说明文档。文档里的数字不手写，都从这里来。
+
+    python scripts/build_docs.py          重新生成
+    python scripts/build_docs.py --check  只核对，和现有文档不一样就报错
+
+模板在 docs/templates/，{{名字}} 会换成数字；每个名字的出处写进 results/facts.json。
+"""
+import json
+import re
+import sys
+
+import _path  # noqa: F401
+from askdata import config
+from askdata.paths import RESULTS, ROOT
+
+TARGETS = {"README.md": "README.md", "产品文档.md": "docs/产品文档.md", "product_brief_en.md": "docs/product_brief_en.md",
+           "使用手册.md": "docs/使用手册.md", "竞品调研.md": "docs/竞品调研.md", "competitor_summary_en.md": "docs/competitor_summary_en.md",
+           "成绩与教训.md": "docs/成绩与教训.md"}
+MAIN = ["query", "define", "clarify", "show", "access", "tune", "price"]
+NAMES = {"ours": "本方案", "pick": "大模型选指标，程序拼 SQL", "sql": "大模型直接写 SQL", "words": "关键词规则"}
+
+
+def load(name):
+    return json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class Facts:
+    """一个名字对应一个值和它的出处。"""
+
+    def __init__(self):
+        self.rows = {}
+
+    def add(self, name, value, source):
+        self.rows[name] = {"value": str(value), "source": source}
+
+    def fill(self, text):
+        missing = set(re.findall(r"\{\{([^}]+)\}\}", text)) - set(self.rows)
+        if missing:
+            raise SystemExit(f"模板里有没定义的名字：{sorted(missing)}")
+        return re.sub(r"\{\{([^}]+)\}\}", lambda m: self.rows[m.group(1)]["value"], text)
+
+
+def pct(a, b, digits=0):
+    return f"{a / b * 100:.{digits}f}%"
+
+
+def data_facts(f):
+    d, c = load("data_summary"), load("metric_check")
+    for key, name in (("orders", "orders"), ("daily_rows", "daily_rows")):
+        f.add(name, f"{d[key]:,}", f"results/data_summary.json: {key}")
+    f.add("first_date", d["first_order_date"], "results/data_summary.json: first_order_date")
+    f.add("last_date", d["last_order_date"], "results/data_summary.json: last_order_date")
+    f.add("metric_count", len(config.load()["metrics"]), "config/metrics.json")
+    f.add("metric_names", "、".join(m["zh"] for m in config.load()["metrics"]), "config/metrics.json")
+    f.add("metric_checks", f"{c['checks']:,}", "results/metric_check.json: checks")
+    f.add("metric_wrong", c["wrong"], "results/metric_check.json: wrong")
+    t = c["totals"]
+    f.add("total_on_time", f"{t['on_time_rate'] * 100:.1f}%", "results/metric_check.json: totals.on_time_rate")
+    f.add("total_days", f"{t['delivery_days']:.1f}", "results/metric_check.json: totals.delivery_days")
+    w = load("web")
+    f.add("page_kb", round(w["page_bytes"] / 1024), "results/web.json: page_bytes")
+
+
+def run_facts(f):
+    r = load("first_run")
+    src = "results/first_run.json: approaches."
+    n = r["questions"]
+    f.add("test_total", n, "results/first_run.json: questions")
+    f.add("relabelled", len(r["relabelled"]), "results/first_run.json: relabelled")
+    for a, s in r["approaches"].items():
+        f.add(f"{a}_right", s["right"], f"{src}{a}.right")
+        f.add(f"{a}_right_pct", pct(s["right"], n), f"{src}{a}.right")
+        f.add(f"{a}_silent", s["silent"], f"{src}{a}.silent")
+        f.add(f"{a}_silent_pct", pct(s["silent"], n, 1 if s["silent"] else 0), f"{src}{a}.silent")
+        f.add(f"{a}_asked_right", s["vague"]["asked_right"], f"{src}{a}.vague.asked_right")
+        f.add(f"{a}_overask", s["clear"]["asked"], f"{src}{a}.clear.asked")
+        f.add(f"{a}_refused", s["closed"]["refused"], f"{src}{a}.closed.refused")
+        f.add(f"{a}_clear_right", s["clear"]["right"], f"{src}{a}.clear.right")
+        f.add(f"{a}_after", s["clear"]["right_after_one_reply"] + s["vague"]["right_after_one_reply"], f"{src}{a}.*.right_after_one_reply")
+        sec = s["median_seconds"]
+        f.add(f"{a}_seconds", f"{sec:.0f} 秒" if sec >= 1 else "不到 0.1 秒", f"{src}{a}.median_seconds")
+        f.add(f"{a}_seconds_en", f"{sec:.0f} s" if sec >= 1 else "under 0.1 s", f"{src}{a}.median_seconds")
+    ours = r["approaches"]["ours"]
+    f.add("clear_total", ours["clear"]["total"], f"{src}ours.clear.total")
+    f.add("vague_total", ours["vague"]["total"], f"{src}ours.vague.total")
+    f.add("closed_total", ours["closed"]["total"], f"{src}ours.closed.total")
+    f.add("open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
+    table = ["| 做法 | 答对 | 答错但看着正常 | 没说清时问对 | 说清了还多问 | 不该答时没答 | 每题耗时 |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for a in ("ours", "pick", "sql", "words"):
+        s = r["approaches"][a]
+        bold = "**" if a == "ours" else ""
+        table.append(f"| {bold}{NAMES[a]}{bold} | {s['right']} | {s['silent']} | {s['vague']['asked_right']}/{s['vague']['total']} | "
+                     f"{s['clear']['asked']}/{s['clear']['total']} | {s['closed']['refused']}/{s['closed']['total']} | {f.rows[a + '_seconds']['value']} |")
+    f.add("score_table", "\n".join(table), "results/first_run.json: approaches")
+    q = load("sentences")
+    for key in ("total", "blocked", "passed", "passed_wrong"):
+        f.add(f"sentence_{key}", q[key], f"results/sentences.json: {key}")
+
+
+def source_facts(f):
+    s, cells = load("sources"), json.loads((ROOT / "research" / "cells.json").read_text(encoding="utf-8"))
+    f.add("research_day", cells["checked_on"], "research/cells.json: checked_on")
+    f.add("research_pages", s["pages"], "results/sources.json: pages")
+    f.add("research_keywords", s["keywords"], "results/sources.json: keywords")
+    f.add("research_bad", len(s["bad"]), "results/sources.json: bad")
+    f.add("research_cells", len(cells["cells"]), "research/cells.json: cells")
+    f.add("research_missing", sum(not c["found"] for c in cells["cells"]), "research/cells.json: found")
+    link = lambda row: " ".join(f"[{'出处' if i == 0 else i + 1} {row['checked_on']}]({x['url']})" if i == 0 else f"[{i + 1}]({x['url']})"
+                                for i, x in enumerate(row["sources"]))
+    f.add("research_names", "\n".join(f"- **{p['name']}**：{p['now']}{link(p)}" for p in cells["products"]), "research/cells.json: products")
+    by = {(c["product"], c["topic"]): c for c in cells["cells"]}
+
+    def table(topics):
+        lines = ["| | " + " | ".join(p["name"] for p in cells["products"]) + " |", "|---|" + "---|" * len(cells["products"])]
+        for t in cells["topics"]:
+            if t["id"] in topics:
+                lines.append(f"| **{t['zh']}** | " + " | ".join(f"{by[p['id'], t['id']]['text']}{link(by[p['id'], t['id']])}" for p in cells["products"]) + " |")
+        return "\n".join(lines)
+
+    f.add("research_main", table(MAIN), "research/cells.json: cells")
+    f.add("research_overseas", table([t["id"] for t in cells["topics"] if t["id"] not in MAIN]), "research/cells.json: cells")
+
+
+def code_facts(f):
+    sys.path.insert(0, str(ROOT / "tests"))
+    import test_parity
+    f.add("parity_questions", len(test_parity.all_questions()), "tests/test_parity.py: all_questions()")
+    f.add("parity_random", test_parity.RANDOM, "tests/test_parity.py: RANDOM")
+    m = load("broken_on_purpose")
+    f.add("tests", m["tests"], "results/broken_on_purpose.json: tests")
+    f.add("broken_total", m["total"], "results/broken_on_purpose.json: total")
+    f.add("broken_caught", m["caught"], "results/broken_on_purpose.json: caught")
+
+
+def main():
+    f = Facts()
+    for step in (data_facts, run_facts, source_facts, code_facts):
+        step(f)
+    check, different = "--check" in sys.argv, []
+    outputs = {ROOT / target: f.fill((ROOT / "docs" / "templates" / name).read_text(encoding="utf-8")) for name, target in TARGETS.items()}
+    outputs[RESULTS / "facts.json"] = json.dumps(f.rows, indent=1, ensure_ascii=False) + "\n"
+    for path, text in outputs.items():
+        if check:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                different.append(str(path.relative_to(ROOT)))
+        else:
+            path.write_text(text, encoding="utf-8", newline="\n")
+    if different:
+        raise SystemExit(f"这些文件和结果对不上，请重新运行 build_docs.py：{different}")
+    print("文档和结果一致" if check else f"写好 {len(outputs)} 个文件，用了 {len(f.rows)} 个数")
+
+
+if __name__ == "__main__":
+    main()

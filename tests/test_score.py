@@ -49,6 +49,13 @@ def test_groups_must_all_be_there():
     assert verdict(g, gave([["SP", 5], ["RJ", 10]])) == "给了错的数"
 
 
+def test_either_reading_counts_when_the_wording_allows_both():
+    g = gold([(["SP"], [10]), (["RJ"], [5])], by=["state"])
+    assert verdict(g, gave([[15]])) == "给了错的数"
+    g["also"] = [{"meant": want(), "rows": [{"key": [], "values": [15]}]}]
+    assert verdict(g, gave([[15]])) == "答对" and verdict(g, gave([["SP", 10], ["RJ", 5]])) == "答对"
+
+
 def test_ranking_checks_name_number_and_order():
     rows = [(["RR"], [30.8]), (["AM"], [29.6]), (["PA"], [28.5])]
     g = gold(rows, metric="delivery_days", by=["state"], order="high_first", top=1)

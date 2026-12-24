@@ -72,7 +72,12 @@ def too_fine(gold, out):
 
 
 def matches(gold, out):
-    """系统给的表和标准答案对不对得上。只看行和数，不看列名、不看写法。"""
+    """系统给的表和标准答案对不对得上。原文有两种说得通的读法时，对上哪一种都行。"""
+    return any(table_matches(reading, out) for reading in [gold] + gold.get("also", []))
+
+
+def table_matches(gold, out):
+    """只看行和数，不看列名、不看写法。"""
     want, rows = gold["meant"], gold["rows"]
     got = out.get("rows") or []
     if not got:

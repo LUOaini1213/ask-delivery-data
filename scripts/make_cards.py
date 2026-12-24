@@ -199,7 +199,7 @@ class Maker:
             style = "像平时聊天那样说。" if zh else "Say it the way people chat."
         head = (f"你在巴西一家网上商城做{role}，说中文。你要在聊天软件里问数据同事一个问题。" if zh
                 else f"You work as a {role} at an online marketplace in Brazil. You send your data colleague a question in a chat app.")
-        tail = "只写你要发出去的那一句话，不要称呼，不要解释。" if zh else "Write only the one sentence you would send. No greeting, no explanation."
+        tail = "用简体中文，只写你要发出去的那一句话，不要称呼，不要解释。" if zh else "Write only the one sentence you would send, in English. No greeting, no explanation."
         return {"lang": lang, "type": kind, "trap": trap, "gold": gold, "hidden": hidden,
                 "prompt": "\n".join([head] + lines + [style, tail])}
 
