@@ -90,6 +90,9 @@ def run_facts(f):
     f.add("closed_total", ours["closed"]["total"], f"{src}ours.closed.total")
     f.add("open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
     f.add("score_table", score_table(r), "results/first_run.json: approaches")
+    for a, arguable in ARGUABLE.items():
+        assert set(arguable) <= set(r["approaches"][a]["silent_ids"])
+        f.add(f"{a}_silent_kind", r["approaches"][a]["silent"] - len(arguable), f"{src}{a}.silent 减去可以商量的 {'、'.join(arguable)}")
     f.add("example_table", example_table(), "eval/runs/test/ 和 eval/test_gold.json")
     f.add("ours_wrong_total", n - ours["right"], f"{src}ours.right")
     f.add("ours_wrong_table", wrong_table(r["each"]["ours"]), "results/first_run.json: each.ours，原因见 eval/test_notes.json")
@@ -118,6 +121,10 @@ EXAMPLES = [
     ("T51", "sql", ["southeast"], "2018 年 7 月东南部的卖家几天把货交出去", "拿成了路上的天数；大模型选指标也错成一样"),
     ("T08", "sql", [], "单均运费（没说哪段时间）", "自己当成了全部时间；大模型选指标也没问"),
 ]
+
+
+# 标准答案可以商量的几道：换一种说得通的读法，这种做法就不算错
+ARGUABLE = {"pick": ["T14"], "sql": ["T16", "T46"]}
 
 
 def example_table():
