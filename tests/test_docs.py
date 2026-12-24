@@ -1,0 +1,85 @@
+"""说明文档、调研出处、网页和公开文字的检查。"""
+import json
+import re
+import subprocess
+import sys
+
+import check_sources
+import pytest
+from conftest import ROOT
+
+from askdata import config
+
+
+def test_documents_match_the_results():
+    done = subprocess.run([sys.executable, "scripts/build_docs.py", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    assert done.returncode == 0, done.stderr
+
+
+def test_scores_can_be_recomputed_from_the_saved_answers():
+    done = subprocess.run([sys.executable, "scripts/score_run.py", "test", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    assert done.returncode == 0, done.stderr
+
+
+def test_every_cell_of_the_comparison_has_an_official_source_and_a_date():
+    table = json.loads((ROOT / "research" / "cells.json").read_text(encoding="utf-8"))
+    assert check_sources.problems(table) == []
+    assert len(table["cells"]) == len(table["products"]) * len(table["topics"]) == 44
+
+
+@pytest.mark.parametrize("change, said", [
+    (lambda c: c.update(sources=[]), "没有出处"), (lambda c: c.update(checked_on=""), "没写查看日期"),
+    (lambda c: c["sources"][0].update(url="https://example.com/a"), "不是官方网址"), (lambda c: c["sources"][0].update(words=[]), "没有可核对的关键词"),
+    (lambda c: c.update(text=" "), "没写内容"),
+])
+def test_the_source_checker_notices(change, said):
+    table = json.loads((ROOT / "research" / "cells.json").read_text(encoding="utf-8"))
+    change(table["cells"][0])
+    assert any(said in p for p in check_sources.problems(table))
+
+
+def test_the_live_check_notices_a_phrase_that_is_gone(monkeypatch):
+    monkeypatch.setattr(check_sources, "page_text", lambda url: (200, check_sources.squeeze("Respects row-level security")))
+    monkeypatch.setattr(check_sources.time, "sleep", lambda s: None)
+    table = {"products": [], "cells": [{"product": "tableau", "topic": "x", "sources": [{"url": "u", "words": ["row-level security", "gone"]}]}]}
+    assert check_sources.live(table)["bad"][0]["missing"] == ["gone"]
+
+
+def test_live_check_result_is_clean():
+    got = json.loads((ROOT / "results" / "sources.json").read_text(encoding="utf-8"))
+    table = json.loads((ROOT / "research" / "cells.json").read_text(encoding="utf-8"))
+    words = sum(len(s["words"]) for row in table["cells"] + table["products"] for s in row["sources"])
+    assert got["bad"] == [] and got["keywords"] == words
+
+
+def public_files():
+    listed = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    names = listed.stdout.splitlines() if listed.returncode == 0 and listed.stdout else [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file()]
+    return [ROOT / n for n in names if n.endswith((".md", ".py", ".js", ".cjs", ".json", ".jsonl", ".html", ".css", ".sql", ".csv", ".yml", ".txt")) and (ROOT / n).exists()]
+
+
+def test_no_raw_rows_and_no_machine_paths_in_public_files():
+    """原始数据里的编号是 32 位十六进制；本机路径和邮箱也不该出现。"""
+    for path in public_files():
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if path.name not in ("raw_manifest.json", "test_docs.py"):
+            assert not re.search(r"(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])", text), path
+        assert not re.search(r"[A-Z]:[\\/]+Users[\\/]", text) or path.name == "test_docs.py", path
+        assert not re.search(r"[\w.]+@(?!v\d)[\w-]+\.(?:com|edu|sg|cn)\b", text) or path.name == "test_docs.py", path
+
+
+def test_page_is_built_from_the_current_sources():
+    """网页里嵌的代码、词典和口径，要和仓里现在的一样。"""
+    page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    for name in ("engine.js", "cube.js", "app.js"):
+        assert (ROOT / "web" / "src" / name).read_text(encoding="utf-8").replace("</", "<\\/") in page, name
+    inside = json.loads(re.search(r'<script id="config" type="application/json">(.*?)</script>', page, re.S).group(1).replace("<\\/", "</"))
+    assert inside == json.loads(json.dumps(config.load()))
+    assert "http://" not in re.sub(r"http://www\.w3\.org/\S+", "", page) and "https://" not in page
+
+
+def test_first_run_was_not_touched_after_the_fact():
+    """第一次成绩里，每种做法都答满 60 道，而且只答一次。"""
+    for name in ("words", "sql", "pick", "ours"):
+        ids = [json.loads(line)["id"] for line in (ROOT / "eval" / "runs" / "test" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert len(ids) == len(set(ids)) == 60, name

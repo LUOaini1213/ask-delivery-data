@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r requirements.txt
+      # 不联网、不用大模型、不需要原始数据：用虚构小数据测数仓，用存下来的回答重新打分
+      - run: python -m pytest -q
+      - run: python scripts/score_run.py test --check
+      - run: python scripts/check_sources.py
+      - run: python scripts/build_docs.py --check
