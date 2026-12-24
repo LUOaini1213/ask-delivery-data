@@ -120,7 +120,14 @@ def second_facts(f):
         f.add(f"s2_{a}_silent", s["silent"], f"{src}{a}.silent")
         f.add(f"s2_{a}_clear_right", s["clear"]["right"], f"{src}{a}.clear.right")
         f.add(f"s2_{a}_overask", s["clear"]["asked"], f"{src}{a}.clear.asked")
-    f.add("s2_clear_total", r["approaches"]["ours"]["clear"]["total"], f"{src}ours.clear.total")
+        f.add(f"s2_{a}_silent_pct", pct(s["silent"], n, 1 if s["silent"] else 0), f"{src}{a}.silent")
+        f.add(f"s2_{a}_asked_right", s["vague"]["asked_right"], f"{src}{a}.vague.asked_right")
+        f.add(f"s2_{a}_refused", s["closed"]["refused"], f"{src}{a}.closed.refused")
+        f.add(f"s2_{a}_after", s["clear"]["right_after_one_reply"] + s["vague"]["right_after_one_reply"], f"{src}{a}.*.right_after_one_reply")
+    ours = r["approaches"]["ours"]
+    for key in ("clear", "vague", "closed"):
+        f.add(f"s2_{key}_total", ours[key]["total"], f"{src}ours.{key}.total")
+    f.add("s2_open_total", ours["clear"]["total"] + ours["vague"]["total"], f"{src}ours.clear.total + vague.total")
     f.add("s2_table", score_table(r), "results/second_exam.json: approaches")
     f.add("after_ours_right", after["ours"]["right"], "results/after_fixes.json: ours.right")
     f.add("after_ours_silent", after["ours"]["silent"], "results/after_fixes.json: ours.silent")
