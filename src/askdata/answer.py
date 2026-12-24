@@ -183,6 +183,11 @@ def spaced(text):
     return " " + text if text[:1].isdigit() else text
 
 
+def tight(text):
+    """数字和百分号后面空一格再接中文，汉字后面不空。"""
+    return text if "\u4e00" <= text[-1:] <= "\u9fff" else text + " "
+
+
 def with_late(value, metric, lang):
     """准时率后面补一句晚到多少，免得人再去算。"""
     text = show(value, metric, lang)
@@ -224,21 +229,33 @@ def previous(a, b):
     return [f"{ys}-{ms:02d}-01", f"{ye}-{me:02d}-{calendar.monthrange(ye, me)[1]:02d}"]
 
 
+def lead_scope(intent, keys, lang):
+    """句子开头的范围。按州比较时，州名后面会列出来，开头就不重复。"""
+    rest = dict(intent)
+    if "state" in keys:
+        rest["states"] = []
+    if "region" in keys:
+        rest["regions"] = []
+    if "category" in keys:
+        rest["categories"] = []
+    narrowed = rest["states"] or rest["regions"] or rest["categories"]
+    return places(rest, lang) if narrowed or not keys or keys == ["period"] else ""
+
+
 def facts(con, intent, columns, rows, ref, lang):
     """一条一条的事实，每条都是现成的句子。解读只能用这里出现过的数字。"""
     zh, out = lang == "zh", []
     keys = columns[:columns.index(intent["metrics"][0])]
-    scope = places(intent, lang)
+    scope = lead_scope(intent, keys, lang)
     when = "、".join(period_label(a, b, lang) for a, b in intent["periods"]) if zh else \
         " and ".join(period_label(a, b, lang) for a, b in intent["periods"])
     for m in (config.metric(x) for x in intent["metrics"]):
         at = columns.index(m["id"])
         name = m[lang]
-        narrowed = bool(intent["states"] or intent["regions"] or intent["categories"])
         if zh:
-            lead = f"{when}，{scope}的{name}" if narrowed or not keys else f"{when}，{name}"
+            lead = f"{when}，{scope}的{name}" if scope else f"{when}，{name}"
         else:
-            lead = f"{name}, {scope}, {when}" if narrowed or not keys else f"{name}, {when}"
+            lead = f"{name}, {scope}, {when}" if scope else f"{name}, {when}"
         ratio = m["den"] is not None
         if not keys:
             value = rows[0][at]
@@ -307,7 +324,7 @@ def facts(con, intent, columns, rows, ref, lang):
                            else f"{lead}: {top_word} is {say(high)}, {low_word} is {say(low)}")
                 if dim in ("month", "quarter", "year"):
                     a, b = have[0], have[-1]
-                    out.append(f"从{spaced(key_label(dim, a[0], lang))}到{spaced(key_label(dim, b[0], lang))}，由 {show(a[sub_at], m, lang)} 变成 {show(b[sub_at], m, lang)}" if zh
+                    out.append(f"从{spaced(key_label(dim, a[0], lang))}到{spaced(key_label(dim, b[0], lang))}，由 {tight(show(a[sub_at], m, lang))}变成 {show(b[sub_at], m, lang)}" if zh
                                else f"from {key_label(dim, a[0], lang)} to {key_label(dim, b[0], lang)} it went from {show(a[sub_at], m, lang)} to {show(b[sub_at], m, lang)}")
         if ref and ratio and ref["kind"] == "nation":
             old = ref["row"][ref["columns"].index(m["id"])]

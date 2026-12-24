@@ -1,0 +1,101 @@
+"""照 docs/评分办法.md 给一套题打分，写进 results/。
+
+    python scripts/score_run.py test          重新打分，写 results/first_run.json
+    python scripts/score_run.py test --check  重新打分，和已有的结果逐项比，不一样就报错
+
+打分只用存下来的回答，不调用大模型，也不需要原始数据。
+"""
+import json
+import statistics
+import sys
+
+import _path  # noqa: F401
+from askdata import answer, mart, rules, score
+from askdata.paths import EVAL, RESULTS
+
+ORDER = ["words", "sql", "pick", "ours"]
+TARGET = {"test": "first_run", "dev": "practice_1", "dev2": "practice_2"}
+
+
+def read_lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def grade(name):
+    """返回 (逐题结论, 汇总)。"""
+    cards = {c["id"]: c for c in json.loads((EVAL / f"{name}_cards.json").read_text(encoding="utf-8"))}
+    gold = {g["id"]: g for g in json.loads((EVAL / f"{name}_gold.json").read_text(encoding="utf-8"))}
+    con = mart.open_daily()
+    details, summary = {}, {}
+    for approach in ORDER:
+        path = EVAL / "runs" / name / f"{approach}.jsonl"
+        if not path.exists():
+            continue
+        rows = read_lines(path)
+        if {r["id"] for r in rows} != set(gold):
+            raise SystemExit(f"{approach} 没答完：{len(rows)}/{len(gold)}")
+        details[approach] = {r["id"]: one(gold[r["id"]], cards[r["id"]], r, con) for r in rows}
+        summary[approach] = total(details[approach], gold, cards)
+    return details, summary
+
+
+def one(gold, card, row, con):
+    verdict, right, silent = score.judge(gold, row)
+    out = {"verdict": verdict, "right": right, "silent": silent, "ms": row["ms"], "after_reply": None}
+    if row["kind"] == "ask" and gold["want"]["kind"] in ("answer", "ask"):
+        # 假设提问的人把缺的那几样照实补上，再查一次
+        filled = score.fill_in(gold, row)
+        lang = rules.language(row["question"])
+        out["after_reply"] = score.matches(gold, answer.respond(con, filled, lang)) if filled["metrics"] and filled["periods"] else False
+    return out
+
+
+def total(rows, gold, cards):
+    kind = lambda i: gold[i]["want"]["kind"]
+    clear = [i for i in rows if kind(i) == "answer"]
+    vague = [i for i in rows if kind(i) == "ask"]
+    closed = [i for i in rows if kind(i) in ("no_data", "refuse")]
+    count = lambda ids, test: sum(1 for i in ids if test(rows[i]))
+    right = lambda r: r["right"]
+    silent = lambda r: r["silent"]
+    asked = lambda r: r["verdict"] in ("多问了一句", "问对了", "问偏了")
+    gave = lambda r: r["verdict"] in ("答对", "给了错的数", "没问，碰巧猜中", "没问就给了数", "该拒绝，却给了数")
+    verdicts = {}
+    for r in rows.values():
+        verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+    group = lambda key: {value: {"total": len(ids), "right": count(ids, right), "silent": count(ids, silent)}
+                         for value in dict.fromkeys(cards[i][key] for i in rows)
+                         for ids in [[i for i in rows if cards[i][key] == value]]}
+    return {
+        "total": len(rows), "right": count(rows, right), "silent": count(rows, silent),
+        "gave_a_number": count(rows, gave), "silent_ids": sorted(i for i in rows if rows[i]["silent"]),
+        "clear": {"total": len(clear), "right": count(clear, right), "silent": count(clear, silent), "asked": count(clear, asked),
+                  "right_after_one_reply": count(clear, lambda r: r["right"] or r["after_reply"] is True)},
+        "vague": {"total": len(vague), "asked_right": count(vague, right), "silent": count(vague, silent),
+                  "right_after_one_reply": count(vague, lambda r: r["right"] and r["after_reply"] is True)},
+        "closed": {"total": len(closed), "refused": count(closed, right), "silent": count(closed, silent)},
+        "median_seconds": round(statistics.median(r["ms"] for r in rows.values()) / 1000, 1 if max(r["ms"] for r in rows.values()) > 1000 else 3),
+        "by_type": group("type"), "by_language": group("lang"), "verdicts": verdicts,
+    }
+
+
+def main(name, check=False):
+    details, summary = grade(name)
+    labels = json.loads((EVAL / f"{name}_labels.json").read_text(encoding="utf-8"))
+    out = {"set": name, "questions": len(labels), "relabelled": sorted(x["id"] for x in labels if x.get("changed")),
+           "approaches": summary, "each": details}
+    text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"
+    target = RESULTS / f"{TARGET[name]}.json"
+    if check:
+        if target.read_text(encoding="utf-8") != text:
+            raise SystemExit(f"{target.name} 和重新打的分不一样")
+        print(target.name, "一致")
+        return
+    target.write_text(text, encoding="utf-8", newline="\n")
+    for approach, s in summary.items():
+        print(f"{approach:6} 对 {s['right']}/{s['total']}  看着正常的错 {s['silent']}  多问 {s['clear']['asked']}  "
+              f"问对 {s['vague']['asked_right']}/{s['vague']['total']}  拒对 {s['closed']['refused']}/{s['closed']['total']}  中位 {s['median_seconds']} 秒")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], "--check" in sys.argv)

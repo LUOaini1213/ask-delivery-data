@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用一句话查物流数据</title>
+<meta name="description" content="用中文或英文问巴西电商 2016 到 2018 年的 99,441 个公开订单，马上看到数字、图、口径和 SQL。">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1 data-t="title"></h1>
+      <p class="quiet" data-t="subtitle"></p>
+    </div>
+    <div class="pair" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section>
+    <h2 id="ask-title" data-t="askTitle"></h2>
+    <form class="ask" id="form">
+      <input id="question" type="text" autocomplete="off" aria-labelledby="ask-title">
+      <button type="submit" data-t="askButton"></button>
+    </form>
+    <div class="chips" id="examples"></div>
+    <p class="quiet" style="margin:12px 0 0" data-t="askNote"></p>
+  </section>
+
+  <section id="answer" aria-live="polite"></section>
+
+  <section id="scores"></section>
+  <section id="records"></section>
+
+  <footer>
+    <h2 data-t="aboutTitle"></h2>
+    <ul id="about"></ul>
+  </footer>
+</main>
+<script id="cube" type="text/plain">/*CUBE*/</script>
+<script id="config" type="application/json">/*CONFIG*/</script>
+<script id="recorded" type="application/json">/*RECORDED*/</script>
+<script>/*ENGINE*/</script>
+<script>/*CUBE_JS*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

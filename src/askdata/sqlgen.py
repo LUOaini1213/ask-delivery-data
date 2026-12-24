@@ -1,4 +1,5 @@
 """把结构拼成 SQL。只有名单里的指标、分组和筛选能进来，大模型写的字一个都不会进 SQL。"""
+import datetime
 import re
 
 from . import config
@@ -23,6 +24,14 @@ class BadIntent(ValueError):
     """结构里有名单以外的东西。"""
 
 
+def real_date(text):
+    """是不是 2018-02-28 这种写法，而且真有这一天。"""
+    try:
+        return re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) is not None and bool(datetime.date.fromisoformat(text))
+    except (TypeError, ValueError):
+        return False
+
+
 def check(intent):
     """逐项核对名单。返回一份干净的结构，不合格就报错。"""
     metrics = config.names("metrics")
@@ -41,7 +50,7 @@ def check(intent):
     clean["periods"] = []
     for period in intent.get("periods") or []:
         start, end = period
-        if not all(isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) for d in (start, end)) or start > end:
+        if not real_date(start) or not real_date(end) or start > end:
             raise BadIntent("日期写法不对")
         clean["periods"].append([start, end])
     if not 1 <= len(clean["periods"]) <= 6:

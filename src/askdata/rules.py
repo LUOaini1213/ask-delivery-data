@@ -87,6 +87,7 @@ def scan(text, spans, words):
             used[i] = True
         hits.append((a, b, kind, key))
 
+    set_aside(text, words, claim)
     for item in words["no_data"]:
         for pattern in item.get("patterns", []):
             for m in re.finditer(pattern, text):
@@ -103,11 +104,28 @@ def scan(text, spans, words):
     return sorted(prefer_patterns(text, hits, words, used)), used
 
 
+def set_aside(text, words, claim):
+    """补充说明里的词不当成要查的指标。但「除了圣保罗」是真的要排除，这里做不到，就说没有。"""
+    places = [p for kind in ("states", "regions", "categories") for phrases in words[kind].values() for p in phrases]
+    for pattern in words["asides"]["exclude"]:
+        for m in re.finditer(pattern, text):
+            if timewords.contains(m.group(0), places):
+                claim(m.start(), m.end(), "no_data", "exclude")
+            else:
+                claim(m.start(), m.end(), "neutral", "")
+    for pattern in words["asides"]["patterns"]:
+        for m in re.finditer(pattern, text):
+            claim(m.start(), m.end(), "neutral", "")
+
+
 def prefer_patterns(text, hits, words, used):
     """整句的说法（「交给承运商以后几天到」）比里面的单个词（「交给承运商」）准，盖住的单个词不算。"""
     found = []
+    aside = [(a, b) for a, b, kind, _ in hits if kind == "neutral"]
     for metric_id, level, pattern in words["metric_patterns"]:
         for m in re.finditer(pattern, text):
+            if any(m.start() < b and a < m.end() for a, b in aside):
+                continue
             if not any(m.start() < b and a < m.end() for a, b, _, _ in found):
                 found.append((m.start(), m.end(), f"metric_{level}", metric_id))
     for a, b, _, _ in found:
@@ -150,7 +168,7 @@ def joined(one, two, text):
     return not re.search(r"[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])", gap)
 
 
-def pick_metrics(hits, text):
+def pick_metrics(hits, text, used):
     """从命中的说法里挑指标。返回 (指标列表, 是不是反着说的)。"""
     strong = [(a, b, key, kind == "metric_flipped") for a, b, kind, key in hits if kind in ("metric_strong", "metric_flipped")]
     count = [(a, b, key, False) for a, b, kind, key in hits if kind == "metric_count"]
@@ -169,9 +187,30 @@ def pick_metrics(hits, text):
         ids = [config.load()["words"]["combo"][combo[0]]["metric"]]
     if not ids and timewords.contains(text, config.load()["words"]["speed"]):
         ids = ["delivery_days"]  # 只说「最快、最慢」，没说别的，就是问送达天数
-    if not ids and weak:
-        ids = [weak[0]]
+    if not ids and weak and not unread(text, used, config.load()["words"]):
+        ids = [weak[0]]  # 只看到「订单」这种泛称：别的字都读懂了才敢当成订单数
     return ids[:3], flipped
+
+
+def unread(text, used, words):
+    """没读懂、也没用上的词。中文要连着两个字以上，英文要一个完整的词。"""
+    found = []
+    for m in re.finditer(r"[a-z]{3,}", text):
+        if not any(used[m.start():m.end()]) and m.group(0) not in words["filler"]["en"]:
+            found.append(m.group(0))
+    rest = "".join("|" if used[i] or not "\u4e00" <= ch <= "\u9fff" else ch for i, ch in enumerate(text))
+    for filler in words["filler"]["zh"]:  # 词典里已经按长短排好，长的先去掉
+        rest = rest.replace(filler, "|")
+    found += [piece for piece in rest.split("|") if len(piece) >= 2]
+    return list(dict.fromkeys(found))
+
+
+def parse_unread(question):
+    """一个问题里没读懂的词（给 approaches.py 用）。"""
+    cfg = config.load()
+    text = normalise(question)
+    _, used = scan(text, timewords.read(text, cfg["words"], cfg["data"])["spans"], cfg["words"])
+    return unread(text, used, cfg["words"])
 
 
 def order_for(direction, metric_id, flipped):
@@ -198,7 +237,7 @@ def parse(question):
 
     if of("refuse"):
         return {"kind": "refuse", "topic": of("refuse")[0]}
-    metrics, flipped = pick_metrics(hits, text)
+    metrics, flipped = pick_metrics(hits, text, used)
     yields = {item["id"] for item in words["no_data"] if item.get("yields")}
     other = any(kind in ("metric_strong", "metric_flipped") and key != "orders" for _, _, kind, key in hits)
     absent = [topic for topic in of("no_data") if not (topic in yields and other)]
@@ -262,7 +301,7 @@ def parse(question):
     }
     if missing:
         return {"kind": "ask", "missing": missing, "options": options, "why": time["problem"], "partial": intent}
-    return {"kind": "answer", **intent}
+    return {"kind": "answer", **intent, "unread": unread(text, used, words)}
 
 
 def leftover(text, used, pattern):

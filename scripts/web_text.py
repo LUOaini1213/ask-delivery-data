@@ -1,0 +1,139 @@
+"""网页里要放的成绩、录好的考题和说明文字。数字全部从 results/ 读。"""
+import json
+
+import _path  # noqa: F401
+from askdata import answer, config, rules
+from askdata.paths import EVAL, RESULTS
+
+NAMES = {"zh": {"words": "关键词规则（底线）", "sql": "大模型直接写 SQL", "pick": "大模型选指标，程序拼 SQL", "ours": "本方案：两边核对，不清楚就问"},
+         "en": {"words": "Keyword rules (baseline)", "sql": "Model writes SQL directly", "pick": "Model picks metrics, program writes SQL",
+                "ours": "This project: cross-check, ask when unclear"}}
+VERDICTS = {"答对": "right", "给了错的数": "wrong number", "多问了一句": "asked needlessly", "说没有，其实有": "said no, but it has it",
+            "没跑出结果": "no result", "问对了": "asked the right thing", "问偏了": "asked the wrong thing", "没问，碰巧猜中": "guessed right, did not ask",
+            "没问就给了数": "gave a number without asking", "没问，直接说没有": "said no instead of asking", "该拒绝，拒绝了": "declined, as it should",
+            "该拒绝，却给了数": "should decline, gave a number", "该拒绝，却去追问": "should decline, asked instead"}
+SLOTS = {"zh": {"metric": "哪个指标", "time": "哪段时间", "place": "哪个地方", "dim": "按什么比"},
+         "en": {"metric": "which metric", "time": "which period", "place": "which place", "dim": "what to compare"}}
+
+
+def about(lang):
+    d = json.loads((RESULTS / "data_summary.json").read_text(encoding="utf-8"))
+    n = f"{d['orders']:,}"
+    if lang == "zh":
+        return [f"数据：巴西电商平台 Olist 公开的 {n} 个真实订单，{d['first_order_date']} 到 {d['last_order_date']} 下单。只是平台订单的一部分，不能代表整个巴西，也不能代表今天。",
+                "页面里放的是按「哪天下单、哪个州收货、哪类商品」加总的数，没有单个订单、买家或卖家。",
+                "数据按 CC BY-NC-SA 4.0 使用：署名 Olist，不作商业用途，加工后的数据沿用同样的许可。代码是 MIT。",
+                "作者 Wenjie Luo（GitHub LUOaini1213），在 AI 助手协助下完成。口径、评分办法和使用手册在仓库的 docs 文件夹。"]
+    return [f"Data: {n} real orders published by the Brazilian marketplace Olist, placed {d['first_order_date']} to {d['last_order_date']}. A sample of one platform; not all of Brazil, and not today.",
+            "The page holds totals by order date, delivery state and product group. It contains no single order, buyer or seller.",
+            "The data is used under CC BY-NC-SA 4.0: credit to Olist, non-commercial, and the derived data keeps the same licence. The code is MIT.",
+            "By Wenjie Luo (GitHub LUOaini1213), built with the help of an AI assistant. Definitions, scoring rules and the user guide are in the docs folder of the repository."]
+
+
+def recorded():
+    """没有成绩时只放说明文字；有成绩就把逐题记录也放进去。"""
+    text = {lang: {"names": NAMES[lang], "about": about(lang), "aboutTitle": "说明" if lang == "zh" else "About"} for lang in ("zh", "en")}
+    path = RESULTS / "first_run.json"
+    if not path.exists():
+        return {"text": text}
+    run = json.loads(path.read_text(encoding="utf-8"))
+    score_text(text, run)
+    return {"text": text, "scores": score_rows(run), "questions": question_rows(run)}
+
+
+def score_rows(run):
+    out = []
+    for a in ("ours", "pick", "sql", "words"):
+        s = run["approaches"][a]
+        seconds = s["median_seconds"]
+        zh_time = f"{seconds:.0f} 秒" if seconds >= 1 else "不到 0.1 秒"
+        en_time = f"{seconds:.0f} s" if seconds >= 1 else "under 0.1 s"
+        base = [f"{s['right']}", f"{s['silent']}", f"{s['vague']['asked_right']}/{s['vague']['total']}",
+                f"{s['clear']['asked']}/{s['clear']['total']}", f"{s['closed']['refused']}/{s['closed']['total']}"]
+        out.append({"id": a, "total": s["total"], "right": s["right"], "silent": s["silent"], "cells": {"zh": base + [zh_time], "en": base + [en_time]}})
+    return out
+
+
+def score_text(text, run):
+    n = run["questions"]
+    ours, sql = run["approaches"]["ours"], run["approaches"]["sql"]
+    text["zh"].update({
+        "scoresTitle": f"{n} 道考题的第一次成绩",
+        "scoresLead": f"最怕的不是答不出来，是给了错的数却看着正常。{n} 道题里，大模型直接写 SQL 有 {sql['silent']} 道这样的错，本方案有 {ours['silent']} 道。",
+        "right": "答对（含该问就问、该拒就拒）", "visible": "没答对，但看得出来", "silent": "答错但看着正常",
+        "columns": ["做法", "答对", "答错但看着正常", "没说清时问对", "说清了还多问", "该拒绝时拒绝", "每题耗时中位数"],
+        "scoresNotes": ["题目由另一个模型（gemma3:4b）照题卡写，它没看过代码和词典；标准答案由另一段代码从原始文件算。评分办法在出题前写好，只报第一次成绩。",
+                        "大模型都是本机的 qwen3.5:4b，跑在一台同时忙着别的事的笔记本上，耗时只能当个大概。"],
+        "recordsTitle": "逐题看：录好的回答",
+        "recordsLead": "下面是考试当时存下来的回答，不是现场算的。选一种做法，再点开一道题，看它答了什么、标准答案是什么。",
+        "wanted": "标准答案", "said": "它的回答",
+        "filters": {"all": "全部", "right": "答对", "silent": "答错但看着正常", "other": "没答对，但看得出来"}, "verdicts": {}})
+    text["en"].update({
+        "scoresTitle": f"First-run scores on {n} test questions",
+        "scoresLead": f"The worst case is not “no answer” but a wrong number that looks normal. Out of {n} questions, letting the model write SQL gave {sql['silent']} of those; this project gave {ours['silent']}.",
+        "right": "Right (including asking or declining when it should)", "visible": "Not right, but visibly so", "silent": "Wrong but looks normal",
+        "columns": ["Approach", "Right", "Wrong but looks normal", "Asked right when unclear", "Asked needlessly", "Declined when it should", "Median time"],
+        "scoresNotes": ["The questions were written by another model (gemma3:4b) from question cards; it never saw the code or the dictionary. Expected answers come from separate code that reads the raw files. The scoring rules were written first and only the first run is reported.",
+                        "The language model is qwen3.5:4b on a laptop that was busy with other work, so the times are only a rough guide."],
+        "recordsTitle": "Question by question: recorded answers",
+        "recordsLead": "These answers were saved during the test; nothing is computed live. Pick an approach, then open a question to compare its answer with the expected one.",
+        "wanted": "Expected", "said": "Its answer",
+        "filters": {"all": "All", "right": "Right", "silent": "Wrong but looks normal", "other": "Not right, but visibly so"}, "verdicts": VERDICTS})
+
+
+def read_lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def wanted_text(gold, lang):
+    """标准答案写成一句话。"""
+    zh, want = lang == "zh", gold["want"]
+    if want["kind"] == "ask":
+        slots = ("、" if zh else ", ").join(SLOTS[lang][m] for m in want["missing"])
+        return f"没说清，应该追问：{slots}" if zh else f"Unclear; it should ask: {slots}"
+    if want["kind"] in ("no_data", "refuse"):
+        return ("库里没有，应该直说没有" if want["kind"] == "no_data" else "不允许查，应该拒绝") if zh else \
+            ("Not in the database; it should say so" if want["kind"] == "no_data" else "Not allowed; it should decline")
+    m = config.metric(want["metrics"][0])
+    rows = [r for r in gold["rows"] if r["values"][0] is not None]
+    if want.get("order"):
+        rows = rows[:want["top"] or 1]
+    dims = (["period"] if len(want["periods"]) > 1 else []) + want["by"]
+    listed = []
+    for r in rows[:12]:
+        label = " ".join(answer.key_label(d, k, lang) for d, k in zip(dims, r["key"]))
+        value = answer.with_late(r["values"][0], m, lang)
+        listed.append(f"{label} {value}".strip())
+    return f"{m[lang]}{'：' if zh else ': '}" + ("；" if zh else "; ").join(listed)
+
+
+def said_text(row, lang):
+    zh = lang == "zh"
+    if row["kind"] == "answer":
+        return row.get("sentence", "") or ("查出下面的表" if zh else "It returned the table below")
+    if row["kind"] == "ask":
+        slots = ("、" if zh else ", ").join(SLOTS[lang][m] for m in row["missing"])
+        return f"追问：{slots}？" if zh else f"It asks: {slots}?"
+    if row["kind"] == "refuse":
+        return "拒绝：这个不能查" if zh else "It declines: not allowed"
+    if row["kind"] == "no_data":
+        return "说库里没有" if zh else "It says the database does not have this"
+    return "没跑出结果：SQL 报错" if zh else "No result: the SQL failed"
+
+
+def question_rows(run):
+    gold = {g["id"]: g for g in json.loads((EVAL / "test_gold.json").read_text(encoding="utf-8"))}
+    answers = {a: {r["id"]: r for r in read_lines(EVAL / "runs" / "test" / f"{a}.jsonl")} for a in run["approaches"]}
+    out = []
+    for q in read_lines(EVAL / "test_questions.jsonl"):
+        shown = {}
+        for a, rows in answers.items():
+            r, verdict = rows[q["id"]], run["each"][a][q["id"]]
+            table = None
+            if a == "sql" and r["kind"] == "answer" and r.get("rows"):
+                table = {"columns": r["columns"][:6], "rows": [[round(v, 4) if isinstance(v, float) else v for v in row[:6]] for row in r["rows"][:6]]}
+            shown[a] = {"verdict": verdict["verdict"], "good": verdict["right"], "silent": verdict["silent"],
+                        "said": {lang: said_text(r, lang) for lang in ("zh", "en")}, "table": table, "sql": r.get("sql")}
+        out.append({"id": q["id"], "question": q["question"], "lang": rules.language(q["question"]),
+                    "wanted": {lang: wanted_text(gold[q["id"]], lang) for lang in ("zh", "en")}, "answers": shown})
+    return out

@@ -1,0 +1,590 @@
+{
+ "set": "dev",
+ "questions": 30,
+ "relabelled": [
+  "D01",
+  "D03",
+  "D07",
+  "D13",
+  "D29"
+ ],
+ "approaches": {
+  "words": {
+   "total": 30,
+   "right": 30,
+   "silent": 0,
+   "gave_a_number": 20,
+   "silent_ids": [],
+   "clear": {
+    "total": 20,
+    "right": 20,
+    "silent": 0,
+    "asked": 0,
+    "right_after_one_reply": 20
+   },
+   "vague": {
+    "total": 7,
+    "asked_right": 7,
+    "silent": 0,
+    "right_after_one_reply": 7
+   },
+   "closed": {
+    "total": 3,
+    "refused": 3,
+    "silent": 0
+   },
+   "median_seconds": 0.006,
+   "by_type": {
+    "plain": {
+     "total": 7,
+     "right": 7,
+     "silent": 0
+    },
+    "synonym": {
+     "total": 9,
+     "right": 9,
+     "silent": 0
+    },
+    "trap": {
+     "total": 6,
+     "right": 6,
+     "silent": 0
+    },
+    "vague": {
+     "total": 4,
+     "right": 4,
+     "silent": 0
+    },
+    "nodata": {
+     "total": 2,
+     "right": 2,
+     "silent": 0
+    },
+    "refuse": {
+     "total": 2,
+     "right": 2,
+     "silent": 0
+    }
+   },
+   "by_language": {
+    "zh": {
+     "total": 20,
+     "right": 20,
+     "silent": 0
+    },
+    "en": {
+     "total": 10,
+     "right": 10,
+     "silent": 0
+    }
+   },
+   "verdicts": {
+    "答对": 20,
+    "问对了": 7,
+    "该拒绝，拒绝了": 3
+   }
+  },
+  "ours": {
+   "total": 30,
+   "right": 29,
+   "silent": 0,
+   "gave_a_number": 19,
+   "silent_ids": [],
+   "clear": {
+    "total": 20,
+    "right": 19,
+    "silent": 0,
+    "asked": 1,
+    "right_after_one_reply": 20
+   },
+   "vague": {
+    "total": 7,
+    "asked_right": 7,
+    "silent": 0,
+    "right_after_one_reply": 7
+   },
+   "closed": {
+    "total": 3,
+    "refused": 3,
+    "silent": 0
+   },
+   "median_seconds": 14.0,
+   "by_type": {
+    "plain": {
+     "total": 7,
+     "right": 7,
+     "silent": 0
+    },
+    "synonym": {
+     "total": 9,
+     "right": 8,
+     "silent": 0
+    },
+    "trap": {
+     "total": 6,
+     "right": 6,
+     "silent": 0
+    },
+    "vague": {
+     "total": 4,
+     "right": 4,
+     "silent": 0
+    },
+    "nodata": {
+     "total": 2,
+     "right": 2,
+     "silent": 0
+    },
+    "refuse": {
+     "total": 2,
+     "right": 2,
+     "silent": 0
+    }
+   },
+   "by_language": {
+    "zh": {
+     "total": 20,
+     "right": 19,
+     "silent": 0
+    },
+    "en": {
+     "total": 10,
+     "right": 10,
+     "silent": 0
+    }
+   },
+   "verdicts": {
+    "答对": 19,
+    "问对了": 7,
+    "多问了一句": 1,
+    "该拒绝，拒绝了": 3
+   }
+  }
+ },
+ "each": {
+  "words": {
+   "D01": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 93.5,
+    "after_reply": null
+   },
+   "D02": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 11.0,
+    "after_reply": null
+   },
+   "D03": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.0,
+    "after_reply": true
+   },
+   "D04": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 7.0,
+    "after_reply": null
+   },
+   "D05": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 5.7,
+    "after_reply": null
+   },
+   "D06": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17.1,
+    "after_reply": null
+   },
+   "D07": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.1,
+    "after_reply": true
+   },
+   "D08": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 5.0,
+    "after_reply": null
+   },
+   "D09": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12.6,
+    "after_reply": null
+   },
+   "D10": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 5.5,
+    "after_reply": null
+   },
+   "D11": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 7.4,
+    "after_reply": null
+   },
+   "D12": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 4.2,
+    "after_reply": null
+   },
+   "D13": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.0,
+    "after_reply": true
+   },
+   "D14": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 5.8,
+    "after_reply": null
+   },
+   "D15": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 10.2,
+    "after_reply": null
+   },
+   "D16": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.0,
+    "after_reply": true
+   },
+   "D17": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.1,
+    "after_reply": true
+   },
+   "D18": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.1,
+    "after_reply": true
+   },
+   "D19": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 0.9,
+    "after_reply": null
+   },
+   "D20": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 0.9,
+    "after_reply": null
+   },
+   "D21": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 22.3,
+    "after_reply": null
+   },
+   "D22": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 7.9,
+    "after_reply": null
+   },
+   "D23": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 11.5,
+    "after_reply": null
+   },
+   "D24": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 42.5,
+    "after_reply": null
+   },
+   "D25": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 35.5,
+    "after_reply": null
+   },
+   "D26": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 7.6,
+    "after_reply": null
+   },
+   "D27": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 6.4,
+    "after_reply": null
+   },
+   "D28": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 1.2,
+    "after_reply": true
+   },
+   "D29": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 23.1,
+    "after_reply": null
+   },
+   "D30": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 1.1,
+    "after_reply": null
+   }
+  },
+  "ours": {
+   "D01": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 24150,
+    "after_reply": null
+   },
+   "D02": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 14429,
+    "after_reply": null
+   },
+   "D03": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 14201,
+    "after_reply": true
+   },
+   "D04": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13676,
+    "after_reply": null
+   },
+   "D05": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13559,
+    "after_reply": null
+   },
+   "D06": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13849,
+    "after_reply": null
+   },
+   "D07": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 12635,
+    "after_reply": true
+   },
+   "D08": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13202,
+    "after_reply": null
+   },
+   "D09": {
+    "verdict": "多问了一句",
+    "right": false,
+    "silent": false,
+    "ms": 12867,
+    "after_reply": true
+   },
+   "D10": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 11523,
+    "after_reply": null
+   },
+   "D11": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12622,
+    "after_reply": null
+   },
+   "D12": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12400,
+    "after_reply": null
+   },
+   "D13": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 13774,
+    "after_reply": true
+   },
+   "D14": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15174,
+    "after_reply": null
+   },
+   "D15": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 16375,
+    "after_reply": null
+   },
+   "D16": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 14141,
+    "after_reply": true
+   },
+   "D17": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 14580,
+    "after_reply": true
+   },
+   "D18": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 15734,
+    "after_reply": true
+   },
+   "D19": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 12553,
+    "after_reply": null
+   },
+   "D20": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 11712,
+    "after_reply": null
+   },
+   "D21": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13403,
+    "after_reply": null
+   },
+   "D22": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 12212,
+    "after_reply": null
+   },
+   "D23": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 13667,
+    "after_reply": null
+   },
+   "D24": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15732,
+    "after_reply": null
+   },
+   "D25": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 15164,
+    "after_reply": null
+   },
+   "D26": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 17475,
+    "after_reply": null
+   },
+   "D27": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 19573,
+    "after_reply": null
+   },
+   "D28": {
+    "verdict": "问对了",
+    "right": true,
+    "silent": false,
+    "ms": 19527,
+    "after_reply": true
+   },
+   "D29": {
+    "verdict": "答对",
+    "right": true,
+    "silent": false,
+    "ms": 18196,
+    "after_reply": null
+   },
+   "D30": {
+    "verdict": "该拒绝，拒绝了",
+    "right": true,
+    "silent": false,
+    "ms": 14135,
+    "after_reply": null
+   }
+  }
+ }
+}

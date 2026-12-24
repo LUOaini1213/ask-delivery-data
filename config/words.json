@@ -276,7 +276,7 @@
    "en": "a delivery window other than 7 days",
    "near": "within_7d_rate",
    "words": ["次日达", "当日达", "隔日达", "24小时内", "48小时内", "same day delivery", "next day delivery", "within 24 hours", "within 48 hours", "two day delivery"],
-   "patterns": ["(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)(?:之内|以内|内|以上|之外|后才)", "(?:within|under|over|more than|less than|longer than) (?:\\d+|two|three|four|five|six|eight|nine|ten|fourteen|fifteen|twenty|thirty|two or three) (?:business |working )?(?:days|hours)", "(?:超过|多于|少于|不到)(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)"]
+   "patterns": ["(?<!\\d)(?!7(?:天|日))(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)(?:之内|以内|内|以上|之外|后才)", "(?:within|under|over|more than|less than|longer than) (?!7 days|seven days)(?:\\d+|two|three|four|five|six|eight|nine|ten|fourteen|fifteen|twenty|thirty|two or three) (?:business |working )?(?:days|hours)", "(?:超过|多于|少于|不到)(?!7(?:天|日))(?:\\d+|[一二两三四五六八九十]+)(?:天|日|小时)"]
   },
   {
    "id": "other_place",
@@ -291,6 +291,13 @@
    "en": "things this database does not cover",
    "near": null,
    "words": ["天气", "员工", "工资", "人手", "股价", "竞争对手", "同行", "weather", "employees", "salary", "salaries", "staff", "stock price", "competitor", "competitors"]
+  },
+  {
+   "id": "exclude",
+   "zh": "「除了某地以外」这种排除法",
+   "en": "“everything except …” filters",
+   "near": null,
+   "words": []
   }
  ],
  "refuse": [
@@ -361,11 +368,12 @@
   ["on_time_rate", "flipped", "(?:比|晚于|超过|超出|过了|错过|迟于|没赶上|拖过)[^,。?!;:]{0,4}(?:承诺|约定|说好|预计)[^,。?!;:]{0,8}(?:晚|迟|后|日期|时间|日子|期限|天)?"],
   ["on_time_rate", "strong", "(?:在|按|赶在|照)?[^,。?!;:]{0,2}(?:承诺|约定|说好|预计)[^,。?!;:]{0,8}(?:之前|以前|前|内|送到|送达|到)"],
   ["on_time_rate", "flipped", "(?:送晚|来晚|晚送|到晚|晚了)"],
-  ["within_7d_rate", "strong", "(?:7|七)(?:天|日)(?:之内|以内|内|就|里)"],
+  ["within_7d_rate", "strong", "(?<!\\d)(?:7|七)(?:天|日)(?:\\([^)]{0,10}\\))?(?:之内|以内|内|就|里)"],
   ["within_7d_rate", "strong", "(?:一|1)(?:周|个星期|星期|个礼拜|礼拜)(?:之内|以内|内|就|里)"],
   ["within_7d_rate", "strong", "(?:within|inside|under|in under|less than|no more than|up to) (?:7|seven) days"],
   ["within_7d_rate", "strong", "(?:within|inside|under|in under|less than|no more than) (?:a|one|1|the first) week"],
   ["within_7d_rate", "strong", "(?:in|within) (?:7|seven) days or (?:less|fewer)|in (?:a|one) week or less|(?:7|seven) days or less"],
+  ["transit_days", "strong", "(?:承运商|快递|物流)[^,。?!;:]{0,6}(?:收到|拿到|接到|取到|取走|揽收)[^,。?!;:]{0,4}(?:到|至|直到)[^,。?!;:]{0,10}(?:签收|收到|到手|手里|手上|收货)"],
   ["transit_days", "strong", "(?:承运商|快递|物流)?(?:拿到|收到|接到|取走|揽收)货?(?:以后|之后|后)"],
   ["transit_days", "strong", "(?:交给|交到|给了|到了|到|给)(?:承运商|快递|物流)[^,。?!;:]{0,4}(?:以后|之后|后|起|开始)[^,。?!;:]{0,18}"],
   ["transit_days", "strong", "(?:发货|出货|寄出|发出|离开卖家|出库)(?:以后|之后|后)[^,。?!;:]{0,14}(?:多久|几天|多少天|多长时间|多少时间|几日|到|收)"],
@@ -397,7 +405,7 @@
   ["on_time_rate", "flipped", "(?:after|past|later than|beyond|miss|missed|missing|exceeded|exceeding)[^.?!]{0,12}(?:promised|promise|due date|deadline|estimated)"],
   ["freight_ratio", "strong", "运费[^,。?!;:]{0,8}(?:占|相当于|除以|对比|比上)[^,。?!;:]{0,10}(?:货款|商品|货值|销售额|价钱|货价|金额|货物|卖价)"],
   ["freight_ratio", "strong", "运费[^,。?!;:]{0,14}(?:百分之几|百分比|几个点|占比)"],
-  ["freight_ratio", "strong", "(?:freight|shipping)[^.?!]{0,40}(?:percent|percentage|proportion|ratio|share)"],
+  ["freight_ratio", "strong", "(?:freight|shipping)[^.?!]{0,40}(?:percent|percentage|proportion|ratio|share)(?:[^.?!,]{0,24}(?:goods|price|value|sales|products?|merchandise)(?: of (?:the )?(?:goods|products|merchandise|items))?)?"],
   ["freight_ratio", "strong", "(?:percent|percentage|proportion|ratio|share)[^.?!]{0,40}(?:freight|shipping)"],
   ["freight_per_order", "strong", "(?:平均|每)(?:每)?(?:一|个)?(?:单|订单|笔|包裹)[^,。?!;:]{0,12}运费"],
   ["freight_per_order", "strong", "运费[^,。?!;:]{0,5}(?:平均|每单|一单|每个订单)"],
@@ -409,12 +417,22 @@
   ["freight_per_order", "strong", "(?:average|avg|mean|typical|usual)[^.?!]{0,15}(?:freight|shipping)"],
   ["bad_review_rate", "strong", "(?:打|给)?(?:了)?(?:1|一)(?:颗)?星?(?:到|或|或者|、|和|跟|及)?(?:2|两|二)(?:颗)?星"],
   ["bad_review_rate", "strong", "(?:1|one)(?: star)?(?: or | and | to |/)(?:2|two) stars?"],
+  ["goods_value", "strong", "(?:goods|merchandise|products|items)[^.?!]{0,20}(?:worth|value|amount(?:ed)? to|add up to|cost in total)"],
   ["goods_value", "strong", "(?:卖|卖出|卖掉|成交)[^,。?!;:]{0,8}(?:多少钱|金额)"],
-  ["goods_value", "strong", "(?:商品|货|货物)(?:的)?(?:总价|总额|总值|价钱总|金额|价值)"],
+  ["goods_value", "strong", "(?:商品|货|货物|东西)(?:的)?(?:价钱|价格|货款|总价|总额|总值|金额|价值)"],
   ["goods_value", "strong", "(?:value|worth|price|amount)[^.?!]{0,14}(?:of|of the) (?:goods|merchandise|products|items)"],
   ["goods_value", "strong", "(?:how much|amount)[^.?!]{0,24}(?:sell|sold|selling)"],
   ["orders", "strong", "(?:下|来|接|收)(?:了)?(?:多少|几)(?:单|个订单|笔)"]
  ],
  "time_leftover": ["季度|第[^,。?!;]{0,2}季|半年|[上中下]旬|第[^,。?!;]{1,2}周|(?<=[年月])(?:初|底|末|中旬)|\\d+号", "(?<![a-z])(?:quarter|half|fortnight|weeks?|beginning|end of|start of|mid|middle of|turn of|season)(?![a-z])"],
- "speed": ["最快", "最慢", "更快", "更慢", "快一点", "慢一点", "fastest", "slowest", "quickest", "soonest", "faster", "slower", "quicker"]
+ "speed": ["最快", "最慢", "更快", "更慢", "快一点", "慢一点", "fastest", "slowest", "quickest", "soonest", "faster", "slower", "quicker"],
+ "asides": {
+  "note": "这些是补充说明（「不含运费」「包括后来取消的」「和承诺日期无关」），里面的词不当成要查的指标",
+  "patterns": ["(?:包括|包含|含|算上|连同|连|加上)[^,。?!;:]{0,8}取消(?:了)?(?:的)?(?:订单|单子|单)?", "(?:including|counting|even|with)[^.,?!;]{0,30}cancel(?:l)?(?:ed|ations?)?(?: ones| orders)?(?: included)?", "(?:和|跟|与)[^,。?!;:]{0,10}(?:无关|没关系)", "(?:regardless of|not related to|unrelated to|independent of|irrespective of)[^.,?!;]{0,40}", "不是(?!不)[^,。?!;:]{0,14}", "[,(] ?not (?:the |an |a )?(?:average|total|per order|amount|just|orders placed|on average)[^.,?!;)]{0,30}"],
+  "exclude": ["(?<=[,。(])[^,。?!;:(]{1,12}(?:不算在内|不算|除外|不计入|不计)(?=$|[,。?!;)了吧啊哈])", "(?:不含|不算|不包括|不包含|不计|除去|除了|去掉|刨去|扣掉|排除|剔除)[^,。?!;:)]{0,14}", "(?:excluding|without|not including|not counting|leaving out|except for|except|other than|apart from|outside of)[^.,?!;)]{0,44}"]
+ },
+ "filler": {
+  "zh": ["加起来", "哪一个", "平均值", "怎么样", "是不是", "有没有", "期间内", "查一下", "百分之", "百分比", "看一下", "能不能", "一下", "一个", "一共", "一单", "一百", "一种", "一般", "三个", "下单", "东西", "两个", "之内", "之前", "之后", "之间", "买家", "五个", "什么", "付款", "以内", "以前", "以及", "以后", "你们", "你好", "做得", "全年", "全月", "全部", "公司", "关于", "其中", "具体", "几个", "分别", "分析", "列出", "到底", "前三", "前五", "包裹", "单子", "卖家", "占比", "另外", "可以", "可否", "右边", "各个", "各自", "合计", "同时", "告诉", "咱们", "哪一", "哪个", "哪些", "哪里", "商品", "商城", "因为", "多少", "大概", "大约", "天数", "如何", "如果", "实际", "客户", "对比", "左右", "左边", "已经", "巴西", "希望", "帮忙", "帮我", "平台", "平均", "当中", "当年", "当月", "怎么", "总体", "总共", "总数", "总计", "您好", "情况", "想看", "想要", "想问", "我们", "或者", "所以", "所有", "找出", "找到", "承诺", "排名", "排行", "支付", "收到", "收取", "收货", "数值", "数字", "数据", "数目", "数量", "整个", "整体", "方面", "日期", "时候", "时长", "时间", "是否", "显示", "最低", "最多", "最大", "最好", "最小", "最少", "最差", "最快", "最慢", "最短", "最糟", "最近", "最长", "最高", "有关", "期间", "查查", "查看", "查询", "正常", "每个", "比例", "比率", "比较", "没有", "现在", "用户", "的话", "目前", "相关", "相比", "看到", "看看", "真正", "真的", "知道", "究竟", "答案", "签收", "累计", "结果", "给出", "统计", "网上", "而且", "能否", "范围", "表现", "订单", "请问", "货物", "费用", "还有", "这个", "这些", "这段", "送到", "送达", "通过", "那个", "那些", "部分", "里面", "金额", "需要", "顺便", "顾客", "麻烦", "上", "下", "不", "与", "个", "中", "为", "之", "也", "了", "于", "些", "人", "从", "他", "以", "件", "份", "会", "但", "低", "你", "共", "其", "内", "再", "几", "出", "到", "前", "区", "单", "占", "去", "又", "及", "各", "后", "向", "吗", "吧", "呀", "呢", "周", "和", "哈", "哎", "哦", "哪", "啊", "嘿", "在", "地", "均", "外", "多", "大", "天", "她", "好", "季", "它", "家", "对", "小", "少", "就", "州", "差", "帮", "平", "年", "并", "得", "快", "总", "想", "慢", "我", "或", "所", "才", "找", "把", "按", "数", "无", "日", "时", "是", "更", "最", "月", "有", "来", "查", "段", "每", "比", "没", "点", "率", "由", "的", "看", "着", "短", "种", "笔", "等", "算", "类", "给", "而", "能", "被", "要", "让", "请", "货", "跟", "过", "还", "这", "那", "都", "里", "量", "钱", "长", "问", "高"],
+  "en": ["a", "about", "across", "actually", "added", "after", "all", "altogether", "among", "amount", "amounts", "an", "and", "any", "anything", "approval", "approved", "approximately", "are", "around", "arrive", "arrived", "arrives", "arriving", "as", "at", "average", "averages", "based", "be", "been", "before", "being", "best", "between", "bottom", "brazil", "brazilian", "breakdown", "broken", "business", "but", "buyer", "buyers", "by", "calculate", "calculated", "came", "can", "carrier", "carriers", "categories", "category", "charge", "charged", "charges", "check", "checking", "come", "compare", "compared", "comparison", "compute", "computed", "concerning", "cost", "costs", "could", "country", "courier", "couriers", "curious", "currently", "customer", "customers", "data", "database", "date", "dates", "day", "days", "deliver", "delivered", "deliveries", "delivering", "delivery", "did", "difference", "do", "does", "done", "down", "during", "each", "entire", "every", "exact", "exactly", "excluding", "faster", "fastest", "fee", "fees", "figure", "figures", "find", "first", "for", "from", "get", "gets", "getting", "give", "given", "giving", "go", "going", "goods", "got", "group", "groups", "had", "hand", "handed", "handing", "has", "have", "he", "hello", "her", "here", "hey", "hi", "high", "highest", "his", "hour", "hours", "how", "i", "if", "in", "included", "including", "individual", "information", "into", "is", "it", "item", "items", "its", "just", "know", "largest", "last", "later", "least", "less", "like", "list", "long", "longest", "look", "looking", "low", "lowest", "made", "make", "many", "marketplace", "me", "mean", "month", "months", "more", "most", "much", "national", "nationally", "need", "no", "not", "number", "numbers", "of", "off", "ok", "on", "one", "online", "only", "onto", "or", "order", "ordered", "ordering", "orders", "our", "out", "over", "overall", "own", "package", "packages", "paid", "parcel", "parcels", "pay", "paying", "payment", "per", "percent", "percentage", "perform", "performance", "performed", "performing", "place", "placed", "platform", "please", "product", "products", "promise", "promised", "proportion", "provide", "provided", "put", "quarter", "quarters", "question", "quick", "quicker", "quickest", "rate", "rates", "ratio", "reach", "reached", "reaching", "really", "receive", "received", "receiving", "regarding", "region", "regions", "respectively", "roughly", "s", "see", "seller", "sellers", "separate", "separately", "share", "shares", "she", "shop", "shops", "shortest", "should", "show", "slower", "slowest", "smallest", "so", "specific", "specifically", "split", "state", "states", "store", "sum", "summed", "take", "takes", "taking", "tell", "terms", "than", "thank", "thanks", "that", "the", "their", "them", "then", "there", "these", "they", "this", "those", "three", "time", "times", "to", "took", "top", "total", "totals", "two", "up", "us", "usually", "value", "values", "wait", "waited", "waiting", "waits", "want", "was", "way", "we", "week", "weeks", "went", "were", "what", "when", "where", "which", "who", "whole", "whom", "whose", "why", "will", "with", "within", "without", "wondering", "worst", "would", "year", "years", "yes", "you", "your"]
+ }
 }

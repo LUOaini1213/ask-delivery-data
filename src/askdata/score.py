@@ -173,6 +173,8 @@ def fill_in(gold, out):
             partial["periods"] = meant["periods"]
         elif slot == "place":
             partial.update({k: meant[k] for k in ("states", "regions")})
+        elif slot == "category":
+            partial["categories"] = meant["categories"]
         elif slot == "dim":
             partial.update({k: meant[k] for k in ("by", "order", "top")})
     return {**partial, "kind": "answer"}

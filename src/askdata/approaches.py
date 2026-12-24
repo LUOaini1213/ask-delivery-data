@@ -5,6 +5,7 @@
   pick   大模型只填表（选指标），程序拼 SQL
   ours   本方案：大模型填一遍，词典也读一遍，两边一致才出数；没说清或读法不一致就追问
 """
+import calendar
 import re
 
 import duckdb
@@ -27,9 +28,13 @@ def finish(read, con, lang):
     if read["kind"] != "answer":
         return dict(read)
     try:
-        return answer.respond(con, read, lang)
+        out = answer.respond(con, read, lang)
     except sqlgen.BadIntent as problem:
         return {"kind": "error", "why": str(problem)}
+    if read.get("unread") and out["kind"] == "answer":
+        listed = "、".join(f"「{w}」" for w in read["unread"]) if lang == "zh" else ", ".join(f"“{w}”" for w in read["unread"])
+        out["notes"].insert(0, f"这几个字没读懂，也没有用上：{listed}。" if lang == "zh" else f"These words were not understood and not used: {listed}.")
+    return out
 
 
 # ---------- 大模型直接写 SQL ----------
@@ -46,10 +51,16 @@ def sql(question, warehouse):
     out = {"ms": ms, "raw": raw}
     if reply is None:
         return {"kind": "error", "why": "不是 JSON", **out}
-    text = reply.get("sql", "").strip().rstrip(";")
+    text = tidy(reply.get("sql", ""))
     if not text:
         return {"kind": "no_data", "topic": "model", "why": reply.get("cannot", ""), **out}
     return {**run_sql(text, warehouse), **out}
+
+
+def tidy(text):
+    """替它收拾两种不碍事的小毛病：结尾多出来的括号和分号，「2018-02-29」这种不存在的日子。"""
+    text = text.strip().rstrip("}; \n")
+    return re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: last_real_day(m.group(0)), text)
 
 
 def run_sql(text, warehouse):
@@ -70,7 +81,7 @@ def run_sql(text, warehouse):
 # ---------- 大模型填表，程序拼 SQL ----------
 
 def table_to_intent(table):
-    """把大模型填的表变成结构。这里只搬运，不替它改。"""
+    """把大模型填的表变成结构。这里只搬运，不替它改；只有「2018-02-29」这种不存在的日子收到月底。"""
     order = table.get("order") if table.get("order") in ("high_first", "low_first") else None
     places = table.get("places") or []
     return {
@@ -78,9 +89,17 @@ def table_to_intent(table):
         "states": [p for p in places if p in config.names("states")],
         "regions": [p for p in places if p in config.names("regions")],
         "categories": table.get("categories") or [],
-        "periods": [[p.get("start", ""), p.get("end", "")] for p in table.get("periods") or []],
+        "periods": [[last_real_day(p.get("start", "")), last_real_day(p.get("end", ""))] for p in table.get("periods") or []],
         "order": order, "top": (table.get("top") or 1) if order else None,
     }
+
+
+def last_real_day(text):
+    found = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", text or "")
+    if not found or not 1 <= int(found[2]) <= 12:
+        return text
+    last = calendar.monthrange(int(found[1]), int(found[2]))[1]
+    return f"{found[1]}-{found[2]}-{min(int(found[3]), last):02d}"
 
 
 def pick(question, con):
@@ -112,7 +131,7 @@ def combine(question, table, read):
     1. 任何一边说不允许，就不查；词典认出库里没有的东西，就说没有。
     2. 时间只由程序读；缺时间、缺年份或说得含糊，就追问。
     3. 指标两边一样就用；两边不一样就问；词典没认出来，要大模型能从问题里抄出对应的字才算数。
-    4. 地方以词典认出来的为准；大模型抄出了词典不认识的地方，就问。
+    4. 地方和商品类别以词典认出来的为准；大模型看出了词典不认识的，就问。
     """
     if read["kind"] in ("refuse", "no_data") or table is None:
         return read
@@ -154,6 +173,13 @@ def combine(question, table, read):
         options["place"] = list(dict.fromkeys(p for p in table.get("places") or [])) or [r["id"] for r in config.load()["regions"]]
         asked_by.append("model")
 
+    # 商品类别：大模型填了、词典没认出来，而且问题里真有没读懂的词，就问
+    extra = [c for c in table.get("categories") or [] if c not in told["categories"]]
+    if extra and rules.parse_unread(question):
+        missing.append("category")
+        options["category"] = extra
+        asked_by.append("model")
+
     # 分组和排名：词典没认出来时，大模型说的分组要在问题里找得到字
     intent = {**told, "metrics": metrics}
     direction, _ = rules.read_rank(text, cfg)
@@ -166,7 +192,7 @@ def combine(question, table, read):
         intent["order"] = rules.order_for(direction, metrics[0], False)
         intent["top"] = intent.get("top") or 1
     if missing:
-        order = ["metric", "place", "dim", "time"]
+        order = ["metric", "place", "category", "dim", "time"]
         return {"kind": "ask", "missing": sorted(missing, key=order.index), "options": options, "why": read.get("why"),
                 "partial": intent, "asked_by": asked_by or ["model"]}
     return {**intent, "kind": "answer"}

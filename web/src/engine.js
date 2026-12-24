@@ -339,6 +339,7 @@
       table[kind] = Object.fromEntries(cfg[kind].map((row) => [row.id, row]));
     }
     const metricOf = (id) => table.metrics[id];
+    const placeWords = ['states', 'regions', 'categories'].flatMap((kind) => Object.values(words[kind]).flat());
 
     function scan(text, spans) {
       const used = new Array(text.length).fill(false);
@@ -349,6 +350,14 @@
         used.fill(true, a, b);
         hits.push([a, b, kind, key]);
       };
+      // 补充说明里的词不当成要查的指标。但「除了圣保罗」是真的要排除，这里做不到，就说没有
+      for (const pattern of words.asides.exclude) {
+        for (const m of text.matchAll(new RegExp(pattern, 'g'))) {
+          if (contains(m[0], placeWords)) claim(m.index, m.index + m[0].length, 'no_data', 'exclude');
+          else claim(m.index, m.index + m[0].length, 'neutral', '');
+        }
+      }
+      for (const pattern of words.asides.patterns) for (const m of text.matchAll(new RegExp(pattern, 'g'))) claim(m.index, m.index + m[0].length, 'neutral', '');
       for (const item of words.no_data) {
         for (const pattern of item.patterns || []) for (const m of text.matchAll(new RegExp(pattern, 'g'))) claim(m.index, m.index + m[0].length, 'no_data', item.id);
       }
@@ -360,10 +369,12 @@
         }
       }
       const found = [];
+      const aside = hits.filter((h) => h[2] === 'neutral');
       for (const [id, level, pattern] of words.metric_patterns) {
         for (const m of text.matchAll(new RegExp(pattern, 'g'))) {
           const a = m.index;
           const b = a + m[0].length;
+          if (aside.some((h) => a < h[1] && h[0] < b)) continue;
           if (!found.some((f) => a < f[1] && f[0] < b)) found.push([a, b, `metric_${level}`, id]);
         }
       }
@@ -399,7 +410,7 @@
 
     const joined = (one, two, text) => !/[,，、;；?？和与及]|以及|(?<![a-z])and(?![a-z])/.test(text.slice(Math.min(one[1], two[1]), Math.max(one[0], two[0])));
 
-    function pickMetrics(hits, text) {
+    function pickMetrics(hits, text, used) {
       const pick = (kinds) => hits.filter((h) => kinds.includes(h[2]));
       const strong = pick(['metric_strong', 'metric_flipped']).map((h) => [h[0], h[1], h[3], h[2] === 'metric_flipped']);
       const count = pick(['metric_count']).map((h) => [h[0], h[1], h[3], false]);
@@ -412,8 +423,18 @@
       const weak = pick(['metric_weak']);
       if (!ids.length && combo.length) ids = [words.combo[combo[0][3]].metric];
       if (!ids.length && contains(text, words.speed)) ids = ['delivery_days'];
-      if (!ids.length && weak.length) ids = [weak[0][3]];
+      if (!ids.length && weak.length && !unread(text, used).length) ids = [weak[0][3]];
       return [ids.slice(0, 3), flipped];
+    }
+
+    // 没读懂、也没用上的词。中文要连着两个字以上，英文要一个完整的词
+    function unread(text, used) {
+      const found = [];
+      for (const m of text.matchAll(/[a-z]{3,}/g)) if (!used.slice(m.index, m.index + m[0].length).some(Boolean) && !words.filler.en.includes(m[0])) found.push(m[0]);
+      let rest = text.split('').map((ch, i) => (used[i] || !CJK.test(ch) ? '|' : ch)).join('');
+      for (const filler of words.filler.zh) rest = rest.split(filler).join('|'); // 词典里已经按长短排好，长的先去掉
+      found.push(...rest.split('|').filter((x) => x.length >= 2));
+      return unique(found);
     }
 
     function orderFor(direction, id, flipped) {
@@ -449,7 +470,7 @@
       const { hits, used } = scan(text, time.spans);
       const of = (kind) => hits.filter((h) => h[2] === kind).map((h) => h[3]);
       if (of('refuse').length) return { kind: 'refuse', topic: of('refuse')[0] };
-      const [metrics, flipped] = pickMetrics(hits, text);
+      const [metrics, flipped] = pickMetrics(hits, text, used);
       const yields = words.no_data.filter((item) => item.yields).map((item) => item.id);
       const other = hits.some((h) => ['metric_strong', 'metric_flipped'].includes(h[2]) && h[3] !== 'orders');
       const absent = of('no_data').filter((topic) => !(yields.includes(topic) && other));
@@ -509,7 +530,7 @@
         top: direction && ranked ? top : null,
       };
       if (missing.length) return { kind: 'ask', missing, options, why: time.problem, partial: intent };
-      return { kind: 'answer', ...intent };
+      return { kind: 'answer', ...intent, unread: unread(text, used) };
     }
 
     return Object.assign({ parse, normalise, language, metricOf, table, scan, readTime: (t) => readTime(normalise(t), words, data) }, answering(cfg, table));
@@ -543,7 +564,8 @@
         if (clean[key].some((v) => !table[key][v])) bad(`${key} 里有名单以外的值`);
       }
       clean.periods = (intent.periods || []).map((p) => [p[0], p[1]]);
-      for (const [a, b] of clean.periods) if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b) || a > b) bad('日期写法不对');
+      const real = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+      for (const [a, b] of clean.periods) if (!real(a) || !real(b) || a > b) bad('日期写法不对');
       if (clean.periods.length < 1 || clean.periods.length > 6) bad('没有时间段');
       if (clean.periods.length > 1) clean.by = clean.by.filter((d) => !['day', 'week', 'month', 'quarter', 'year'].includes(d));
       clean.order = ['high_first', 'low_first'].includes(intent.order) ? intent.order : null;
@@ -773,6 +795,8 @@
 
     const spaced = (text) => (/^\d/.test(text) ? ' ' + text : text);
 
+    const tight = (text) => (/[\u4e00-\u9fff]$/.test(text) ? text : text + ' ');
+
     function withLate(value, m, lang) {
       const text = show(value, m, lang);
       if (m.id === 'on_time_rate' && value !== null) {
@@ -812,19 +836,27 @@
       return { kind: 'before', sql: buildSql(earlier), row: r.rows[0], columns: r.columns, period: before };
     }
 
+    // 句子开头的范围。按州比较时，州名后面会列出来，开头就不重复
+    function leadScope(intent, keys, lang) {
+      const rest = { ...intent };
+      if (keys.includes('state')) rest.states = [];
+      if (keys.includes('region')) rest.regions = [];
+      if (keys.includes('category')) rest.categories = [];
+      const narrowed = rest.states.length + rest.regions.length + rest.categories.length > 0;
+      return narrowed || !keys.length || (keys.length === 1 && keys[0] === 'period') ? places(rest, lang) : '';
+    }
+
     function facts(cube, intent, columns, rows, ref, lang) {
       const zh = lang === 'zh';
       const out = [];
       const keys = columns.slice(0, columns.indexOf(intent.metrics[0]));
-      const scope = places(intent, lang);
+      const scope = leadScope(intent, keys, lang);
       const when = intent.periods.map(([a, b]) => periodLabel(a, b, lang)).join(zh ? '、' : ' and ');
-      const narrowed = intent.states.length + intent.regions.length + intent.categories.length > 0;
       for (const id of intent.metrics) {
         const m = metricOf(id);
         const at = columns.indexOf(id);
         const name = m[lang];
-        const wide = narrowed || !keys.length;
-        const lead = zh ? (wide ? `${when}，${scope}的${name}` : `${when}，${name}`) : wide ? `${name}, ${scope}, ${when}` : `${name}, ${when}`;
+        const lead = zh ? (scope ? `${when}，${scope}的${name}` : `${when}，${name}`) : scope ? `${name}, ${scope}, ${when}` : `${name}, ${when}`;
         const ratio = m.den !== null;
         if (!keys.length) {
           const value = rows[0][at];
@@ -898,7 +930,7 @@
             if (['month', 'quarter', 'year'].includes(dim)) {
               const a = have[0];
               const b = have[have.length - 1];
-              out.push(zh ? `从${spaced(keyLabel(dim, a[0], lang))}到${spaced(keyLabel(dim, b[0], lang))}，由 ${show(a[subAt], m, lang)} 变成 ${show(b[subAt], m, lang)}`
+              out.push(zh ? `从${spaced(keyLabel(dim, a[0], lang))}到${spaced(keyLabel(dim, b[0], lang))}，由 ${tight(show(a[subAt], m, lang))}变成 ${show(b[subAt], m, lang)}`
                 : `from ${keyLabel(dim, a[0], lang)} to ${keyLabel(dim, b[0], lang)} it went from ${show(a[subAt], m, lang)} to ${show(b[subAt], m, lang)}`);
             }
           }

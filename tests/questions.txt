@@ -43,3 +43,23 @@ How many days on average did deliveries take in 2017?
 2018 年第1季度东北部每个州的签收订单数
 Compare on-time delivery between São Paulo and Bahia in 2018
 家用电器和家具，2018年上半年哪个差评更多
+2018年5月一共下了多少单，包括后来取消的
+2017年第三季度下单的商品价钱加起来是多少，不含运费
+2018年上半年商品金额合计多少，不算运费，含后来取消的订单
+2018年1月被取消的订单占多大比例，缺货的不算
+2018年第二季度货从承运商收到到买家签收平均几天，不含卖家备货的时间
+2017年下单后7天（168小时）内签收的比例，和承诺日期无关
+2018年3月向买家收的运费加起来多少，不是平均每单
+2018年上半年除了圣保罗以外的州准时率
+2018 年 4 月真正被买家签收的有多少单，不是下了多少单
+从付款通过到卖家把货交给承运商，2017年8月平均几天
+Total value of goods ordered in Q1 2018, without freight, including orders cancelled later
+Share of orders cancelled in 2017, not counting those marked unavailable
+Average days from the carrier receiving the goods to the buyer getting them in June 2018, excluding seller preparation
+What share of delivered orders in 2017 were received on or before the promised date?
+Share of delivered orders received within 7 days (168 hours) of ordering in 2018, regardless of the promised date
+On-time rate in 2018 for all states except São Paulo
+Average freight charged per order in Bahia in Q2 2018
+Freight as a percentage of the value of goods in 2018 for furniture
+How many orders did buyers in Paraná actually receive in July 2017, not orders placed?
+2018年2月买家评价里打1星或2星的比例，没有评价的订单不算
