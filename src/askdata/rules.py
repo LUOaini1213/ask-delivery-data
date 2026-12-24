@@ -15,6 +15,7 @@ CJK = "\u4e00-\u9fff"
 EN_MONTHS = "|".join(sorted(timewords.EN_MONTH, key=len, reverse=True))
 EN_PART = rf"{EN_MONTHS}|q[1-4]|h[12]"
 MONTH_RANGE = rf"(?<![a-z])({EN_PART}) ?[-\u2013] ?({EN_PART})(?![a-z0-9])"  # Feb-May 是从二月到五月，Q1-Q2 是两个季度连着
+SAFE_CODES = ("SP", "RJ", "MG", "RS", "PR", "SC", "BA", "DF", "PE", "MT", "MS")
 TOP_CN = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 TOP_EN = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 TOP_PATTERNS = [
@@ -37,6 +38,19 @@ def normalise(text):
     text = re.sub(r"([a-z0-9])-(?=[a-z])", r"\1 ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return re.sub(f"(?<=[{CJK}]) | (?=[{CJK}])", "", text)
+
+
+def spell_out(question):
+    """「SP」「RJ」这种大写的州代码换成州名。整句都是大写时，TO、GO、AM 这些像单词的分不清，只换不会认错的。"""
+    names = {s["id"]: s["en"] for s in config.load()["states"]}
+    if re.search(r"[A-Z]{4,}", question):
+        names = {k: v for k, v in names.items() if k in SAFE_CODES}
+    return re.sub(rf"(?<![A-Za-z0-9])(?<!\d )(?:{'|'.join(names)})(?![A-Za-z0-9])(?! ?region)", lambda m: names[m.group(0)], question)
+
+
+def read_text(question):
+    """读问题以前的准备：先换州代码，再统一写法。"""
+    return normalise(spell_out(question))
 
 
 def language(text):
@@ -215,7 +229,7 @@ def unread(text, used, words):
 def parse_unread(question):
     """一个问题里没读懂的词（给 approaches.py 用）。"""
     cfg = config.load()
-    text = normalise(question)
+    text = read_text(question)
     _, used = scan(text, timewords.read(text, cfg["words"], cfg["data"])["spans"], cfg["words"])
     return unread(text, used, cfg["words"])
 
@@ -236,7 +250,7 @@ def parse(question):
     """把一个问题变成结构。"""
     cfg = config.load()
     words, data = cfg["words"], cfg["data"]
-    text = normalise(question)
+    text = read_text(question)
     time = timewords.read(text, words, data)
     hits, used = scan(text, time["spans"], words)
     of = lambda kind: [key for _, _, k, key in hits if k == kind]

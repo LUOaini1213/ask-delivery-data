@@ -147,7 +147,7 @@ def combine(question, table, read):
         return read
     if table["kind"] == "refuse":
         return {"kind": "refuse", "topic": "model"}
-    text, cfg = rules.normalise(question), config.load()["words"]
+    text, cfg = rules.read_text(question), config.load()["words"]
     told = read["partial"] if read["kind"] == "ask" else read
     missing, options = list(read.get("missing", [])), dict(read.get("options", {}))
     asked_by = ["words"] if missing else []
@@ -218,7 +218,7 @@ def place_known(named, cfg):
 
 def quote_found(quote, text):
     """大模型抄下来的字，真的在问题里才算数。中间用省略号跳过几个字的，每一段都要找得到。"""
-    pieces = [rules.normalise(p) for p in re.split(r"\.{3,}|…+", quote or "")]
+    pieces = [rules.read_text(p) for p in re.split(r"\.{3,}|…+", quote or "")]
     pieces = [p for p in pieces if p]
     return " ".join(pieces) if pieces and all(p in text for p in pieces) else ""
 

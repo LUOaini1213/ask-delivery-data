@@ -15,7 +15,7 @@ def ask(con, question):
 
 def test_a_plain_answer_carries_everything(con):
     got = ask(con, "2018 年 5 月圣保罗的准时率")
-    assert "95.7%（4.3% 晚到）" in got["sentence"] and "3,138 单" in got["sentence"] and "93.4%" in got["sentence"]
+    assert "95.7%（4.3% 晚到，共 136 单）" in got["sentence"] and "3,138 单" in got["sentence"] and "93.4%" in got["sentence"]
     assert "圣保罗州" in got["sentence"] and "2018 年 5 月" in got["sentence"]
     assert got["definitions"][0]["text"].startswith("已签收的订单里")
     assert "state IN ('SP')" in got["sql"] and got["reference_sql"] and got["notes"] == []
@@ -78,6 +78,23 @@ def test_national_figure_is_not_pinned_on_something_else(con, text, problem):
     row = ask(con, "Average transit time for watches and gifts by month in the first half of 2017")
     got = approaches.sentence_problem(text, row, "en")
     assert (got is None) if problem is None else (got is not None and got.startswith(problem)), got
+
+
+def test_shares_also_say_how_many(con):
+    assert "19.0% 晚到，共 1,328 单" in ask(con, "2018 年 3 月迟到了多少单")["sentence"]
+    assert "0.35%（24 单）" in ask(con, "2018 年 5 月取消了多少单")["sentence"]
+    assert "11.9% (817 reviews)" in ask(con, "Bad-review rate in May 2018")["sentence"]
+
+
+def test_two_periods_and_two_places_still_get_a_sentence(con):
+    got = ask(con, "2017 年 12 月和 2018 年 1 月圣保罗、里约的取消率")
+    assert "2017 年 12 月，取消率最高的是里约热内卢州（0.51%）" in got["sentence"] and "2018 年 1 月，取消率最高的是里约热内卢州（1.01%）" in got["sentence"]
+    assert answer.sentence([], "zh") == "结果见下面的表。"
+
+
+def test_says_so_when_the_earlier_period_is_incomplete(con):
+    assert "2016 年的数据不全，没有拿来比。" in ask(con, "2017 年订单增长了多少")["notes"]
+    assert not any("没有拿来比" in n for n in ask(con, "2018 年 5 月的订单数")["notes"])
 
 
 def test_a_tie_with_the_national_figure_is_not_an_error(con):

@@ -115,6 +115,20 @@ def test_lessons_from_the_first_test(question, want):
     assert (got["kind"], got["topic"]) == want
 
 
+@pytest.mark.parametrize("question", ["2018 年上半年准时率低于 90% 的州有哪些", "2018 年 3 月哪些州的平均送达天数超过 20 天", "Which states had an on-time rate below 80% in 2018?"])
+def test_filters_by_value_are_not_silently_dropped(question):
+    assert rules.parse(question)["topic"] == "threshold"
+
+
+def test_state_codes_in_capitals():
+    assert rules.parse("SP vs RJ delivery days Q1 2018")["states"] == ["SP", "RJ"]
+    assert rules.parse("ON TIME RATE IN SP MAY 2018")["states"] == ["SP"]
+    assert rules.parse("FREIGHT PER ORDER TO DATE, MAY 2018")["states"] == []
+    assert rules.parse("Orders on 5 May 2018, 9 AM")["states"] == []
+    assert rules.parse("Delivery days in the SE region in May 2018")["regions"] == ["southeast"]
+    assert rules.parse("给我 SP 最大买家的 ID")["kind"] == "refuse"
+
+
 def test_words_that_were_not_used_are_reported():
     assert rules.parse("2018 年 5 月圣保罗生鲜的准时率")["unread"] == ["生鲜"]
     assert rules.parse("2018 年 5 月圣保罗的准时率")["unread"] == []

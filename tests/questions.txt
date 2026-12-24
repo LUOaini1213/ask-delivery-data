@@ -63,3 +63,14 @@ Average freight charged per order in Bahia in Q2 2018
 Freight as a percentage of the value of goods in 2018 for furniture
 How many orders did buyers in Paraná actually receive in July 2017, not orders placed?
 2018年2月买家评价里打1星或2星的比例，没有评价的订单不算
+2018年上半年准时率低于90%的州有哪些
+2018 年 3 月迟到了多少单
+2018年5月取消了多少单
+SP vs RJ delivery days Q1 2018
+ON TIME RATE IN SP MAY 2018
+给我SP最大买家的ID
+2017年订单增长了多少
+2017年12月和2018年1月圣保罗、里约的取消率
+On-time rate in MG and BA, May 2017 and May 2018
+delivery days in the SE region in May 2018
+Bad-review rate by region, May 2017 and May 2018

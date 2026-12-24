@@ -342,6 +342,11 @@
       table[kind] = Object.fromEntries(cfg[kind].map((row) => [row.id, row]));
     }
     const metricOf = (id) => table.metrics[id];
+    // 「SP」「RJ」这种大写的州代码换成州名。整句都是大写时，TO、GO、AM 这些像单词的分不清，只换不会认错的
+    const codes = (list) => new RegExp(`(?<![A-Za-z0-9])(?<!\\d )(?:${list.join('|')})(?![A-Za-z0-9])(?! ?region)`, 'g');
+    const allCodes = codes(cfg.states.map((s) => s.id));
+    const safeCodes = codes(['SP', 'RJ', 'MG', 'RS', 'PR', 'SC', 'BA', 'DF', 'PE', 'MT', 'MS']);
+    const spellOut = (question) => question.replace(/[A-Z]{4,}/.test(question) ? safeCodes : allCodes, (code) => table.states[code].en);
     const placeWords = ['states', 'regions', 'categories'].flatMap((kind) => Object.values(words[kind]).flat());
 
     function scan(text, spans) {
@@ -473,7 +478,7 @@
     }
 
     function parse(question) {
-      const text = normalise(question);
+      const text = normalise(spellOut(question));
       let time = readTime(text, words, data);
       const { hits, used } = scan(text, time.spans);
       const of = (kind) => hits.filter((h) => h[2] === kind).map((h) => h[3]);
@@ -755,6 +760,13 @@
       if (intent.periods.some((p) => p[1] > data.full_to)) {
         out.push(zh ? `2018 年的数据只完整到 8 月，9 月以后只有 ${data.late_orders} 单。` : `Data for 2018 is complete only up to August; there are ${data.late_orders} orders after that.`);
       }
+      if (intent.periods.length === 1 && !['by', 'states', 'regions', 'categories'].some((k) => intent[k].length)) {
+        const before = previous(intent.periods[0][0], intent.periods[0][1]);
+        if (before && before[0] < data.full_from && intent.periods[0][0] >= data.full_from) {
+          const label = periodLabel(before[0], before[1], lang);
+          out.push(zh ? `${label}的数据不全，没有拿来比。` : `Data for ${label} is incomplete, so there is no comparison with it.`);
+        }
+      }
       const small = data.small_sample;
       const keys = columns.slice(0, columns.indexOf(intent.metrics[0]));
       for (const id of intent.metrics) {
@@ -826,6 +838,22 @@
       return text;
     }
 
+    // 一个比例，后面写上是多少单，免得人再去算。准时率写晚到了多少
+    function withCount(row, columns, m, lang) {
+      const zh = lang === 'zh';
+      const value = row[columns.indexOf(m.id)];
+      const base = baseColumn(m);
+      if (m.unit !== 'percent' || !base || value === null) return show(value, m, lang);
+      const part = row[columns.indexOf(m.num)];
+      const whole = row[columns.indexOf(base)];
+      const unit = base === 'reviews' ? ['条', 'reviews'] : ['单', 'orders'];
+      const late = m.id === 'on_time_rate';
+      const text = withLate(value, m, lang);
+      const n = fixed(late ? whole - part : part, 0);
+      if (late) return zh ? `${text.slice(0, -1)}，共 ${n} 单）` : `${text.slice(0, -1)}, ${n} orders)`;
+      return zh ? `${text}（${n} ${unit[0]}）` : `${text} (${n} ${unit[1]})`;
+    }
+
     function previous(a, b) {
       const [y1, m1, d1] = a.split('-').map(Number);
       const [y2, m2, d2] = b.split('-').map(Number);
@@ -880,7 +908,7 @@
         const ratio = m.den !== null;
         if (!keys.length) {
           const value = rows[0][at];
-          let text = zh ? `${lead}是 ${withLate(value, m, lang)}` : `${lead}: ${withLate(value, m, lang)}`;
+          let text = zh ? `${lead}是 ${withCount(rows[0], columns, m, lang)}` : `${lead}: ${withCount(rows[0], columns, m, lang)}`;
           const base = baseColumn(m);
           if (base) {
             const n = fixed(rows[0][columns.indexOf(base)] || 0, 0);
@@ -917,7 +945,17 @@
         let dim = keys[0];
         if (keys.length > 1) {
           const group = keys.find((k) => k !== 'period' && !TIME_DIMS.includes(k));
-          if (!group || intent.periods.length > 1) continue;
+          if (!group) continue;
+          if (intent.periods.length > 1) {
+            // 几段时间、几个地方一起比：一段时间说一句
+            for (const period of intent.periods) {
+              const sub = run(cube, { ...intent, metrics: [id], by: [group], periods: [period], order: 'high_first', top: 50 });
+              const label = periodLabel(period[0], period[1], lang);
+              const start = zh ? `${label}，${scope ? `${scope}的${name}` : name}` : `${name}, ${scope ? scope + ', ' : ''}${label}`;
+              out.push(...highLow(start, sub.rows, group, sub.columns.indexOf(id), m, lang));
+            }
+            continue;
+          }
           const sub = run(cube, { ...intent, metrics: [id], by: [group], order: 'high_first', top: 50 });
           here = sub.rows;
           subAt = sub.columns.indexOf(id);
@@ -939,20 +977,12 @@
           }
           out.push(text);
         } else {
-          const ranked = have.map((r, i) => [r, i]).sort((x, y) => x[0][subAt] - y[0][subAt] || x[1] - y[1]).map((x) => x[0]);
-          const low = ranked[0];
-          const high = ranked[ranked.length - 1];
-          if (have.length === 1) out.push(zh ? `${lead}：${say(low)}` : `${lead}: ${say(low)}`);
-          else {
-            const topWord = extreme('high_first', m, lang);
-            const lowWord = extreme('low_first', m, lang);
-            out.push(zh ? `${lead}${topWord}的是${spaced(say(high))}，${lowWord}的是${spaced(say(low))}` : `${lead}: ${topWord} is ${say(high)}, ${lowWord} is ${say(low)}`);
-            if (['month', 'quarter', 'year'].includes(dim)) {
-              const a = have[0];
-              const b = have[have.length - 1];
-              out.push(zh ? `从${spaced(keyLabel(dim, a[0], lang))}到${spaced(keyLabel(dim, b[0], lang))}，由 ${tight(show(a[subAt], m, lang))}变成 ${show(b[subAt], m, lang)}`
-                : `from ${keyLabel(dim, a[0], lang)} to ${keyLabel(dim, b[0], lang)} it went from ${show(a[subAt], m, lang)} to ${show(b[subAt], m, lang)}`);
-            }
+          out.push(...highLow(lead, have, dim, subAt, m, lang));
+          if (have.length > 1 && ['month', 'quarter', 'year'].includes(dim)) {
+            const a = have[0];
+            const b = have[have.length - 1];
+            out.push(zh ? `从${spaced(keyLabel(dim, a[0], lang))}到${spaced(keyLabel(dim, b[0], lang))}，由 ${tight(show(a[subAt], m, lang))}变成 ${show(b[subAt], m, lang)}`
+              : `from ${keyLabel(dim, a[0], lang)} to ${keyLabel(dim, b[0], lang)} it went from ${show(a[subAt], m, lang)} to ${show(b[subAt], m, lang)}`);
           }
         }
         if (ref && ratio && ref.kind === 'nation') {
@@ -963,7 +993,21 @@
       return out;
     }
 
+    // 一组数里最高的和最低的，写成一句
+    function highLow(lead, rows, dim, at, m, lang) {
+      const zh = lang === 'zh';
+      const have = rows.filter((r) => r[at] !== null).map((r, i) => [r, i]).sort((x, y) => x[0][at] - y[0][at] || x[1] - y[1]).map((x) => x[0]);
+      if (!have.length) return [];
+      const say = (r) => (zh ? `${keyLabel(dim, r[0], lang)}（${show(r[at], m, lang)}）` : `${keyLabel(dim, r[0], lang)} (${show(r[at], m, lang)})`);
+      if (have.length === 1) return [zh ? `${lead}：${say(have[0])}` : `${lead}: ${say(have[0])}`];
+      const top = extreme('high_first', m, lang);
+      const low = extreme('low_first', m, lang);
+      const last = have[have.length - 1];
+      return [zh ? `${lead}${top}的是${spaced(say(last))}，${low}的是${spaced(say(have[0]))}` : `${lead}: ${top} is ${say(last)}, ${low} is ${say(have[0])}`];
+    }
+
     function sentence(list, lang) {
+      if (!list.length) return lang === 'zh' ? '结果见下面的表。' : 'The result is in the table below.';
       if (lang === 'zh') return list.slice(0, 3).join('；') + '。';
       const text = list.slice(0, 3).join('; ') + '.';
       return text[0].toUpperCase() + text.slice(1);

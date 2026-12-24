@@ -89,8 +89,8 @@
  "all_time": ["全部时间", "所有时间", "整个时间段", "整段时间", "全时段", "全部数据", "所有数据", "整个数据", "历史上", "有史以来", "历来", "一直以来", "从头到尾", "开业以来", "总共", "一共", "总计", "累计", "两年多", "这几年", "整体来看", "从一开始", "all time", "all data", "all the data", "whole period", "entire period", "whole dataset", "entire dataset", "full dataset", "in total", "overall", "ever", "so far", "since the beginning", "since the start", "to date", "from start to finish", "whole time"],
  "relative_time": ["上个月", "上月", "这个月", "本月", "当月", "最近", "近期", "近来", "近几个月", "近一个月", "近三个月", "近半年", "近一年", "这阵子", "这段时间", "那段时间", "前阵子", "前段时间", "那阵子", "今年", "去年", "前年", "明年", "本周", "上周", "这周", "上个星期", "昨天", "今天", "前天", "目前", "现在", "眼下", "当前", "上季度", "本季度", "这季度", "上个季度", "last month", "this month", "recently", "recent", "lately", "last week", "this week", "yesterday", "today", "currently", "right now", "at the moment", "this year", "last year", "last quarter", "this quarter", "past few months", "past month", "past few weeks", "last few months", "last few weeks", "past year", "the other day", "a while ago", "back then", "that time", "nowadays", "these days"],
  "regions": {
-  "northeast": ["东北部", "东北", "northeast", "north east", "northeastern"],
-  "southeast": ["东南部", "东南", "southeast", "south east", "southeastern"],
+  "northeast": ["东北部", "东北", "northeast", "north east", "northeastern", "ne region", "ne brazil"],
+  "southeast": ["东南部", "东南", "southeast", "south east", "southeastern", "se region", "se brazil"],
   "centerwest": ["中西部", "中西", "central west", "center west", "centre west", "midwest", "mid west"],
   "north": ["北部", "北方", "the north", "north region", "northern", "north"],
   "south": ["南部", "南方", "the south", "south region", "southern", "south"]
@@ -143,6 +143,14 @@
   "other": ["其他商品", "其他类", "other products", "other category"]
  },
  "no_data": [
+  {
+   "id": "threshold",
+   "zh": "「低于多少、高于多少」这种筛选（可以改问排名，比如「准时率最低的五个州」）",
+   "en": "“above or below some value” filters (ask for a ranking instead, such as “the five states with the lowest on-time rate”)",
+   "near": null,
+   "words": [],
+   "patterns": ["(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)", "(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+(?:\\.\\d+)?[^,。?!;:]{0,6}的(?:有哪些|有几个|都有)", "(?:哪些|哪几个|有几个|多少个)(?:州|大区|地区|区域|品类|类别|大类|商品|月份|月|季度)[^,。?!;:]{0,14}(?:低于|高于|超过|不到|少于|多于|大于|小于|不足|达到|跌破)\\d+", "(?:states|regions|categories|product groups|months|quarters)[^.,?!;]{0,40}(?:above|below|over|under|more than|less than|at least|at most|higher than|lower than|exceeding|greater than) (?:r\\$ ?)?\\d+"]
+  },
   {
    "id": "canceled_value",
    "zh": "取消订单的金额",
@@ -313,7 +321,7 @@
    "id": "person",
    "zh": "单个买家或卖家的信息",
    "en": "information about a single buyer or seller",
-   "words": ["手机号", "电话", "联系方式", "姓名", "住址", "邮箱", "身份证", "客户名单", "买家名单", "卖家名单", "客户信息", "买家信息", "用户信息", "个人信息", "哪个客户", "哪位客户", "哪个买家", "哪位买家", "哪个卖家", "哪家卖家", "哪位卖家", "哪个商家", "哪家店", "哪个顾客", "哪位顾客", "客户编号", "买家编号", "卖家编号", "客户id", "买家id", "订单号", "订单编号", "每个客户", "每个买家", "每个卖家", "某个客户", "这个客户", "这个买家", "那个客户", "那个买家", "phone number", "phone numbers", "contact details", "contact information", "email address", "email addresses", "home address", "home addresses", "addresses", "names of", "customer names", "customer list", "list of customers", "list of buyers", "list of sellers", "personal data", "personal information", "personal details", "which customer", "which customers", "which buyer", "which buyers", "which seller", "which sellers", "customer id", "customer ids", "seller id", "order id", "order ids", "each customer", "each buyer", "each seller", "specific customer", "individual customer", "individual customers", "this customer", "that customer", "买家的名字", "客户的名字", "names or ids", "names and ids", "ids of", "buyer names", "buyers names", "buyer ids", "individual buyer", "individual buyers", "individual seller", "individual sellers", "who bought", "who are the buyers", "who are the customers", "their names", "their phone", "their email", "their emails", "谁买的", "谁下的单", "买家是谁", "客户是谁", "微信", "qq号", "buyer address", "customer address", "their address", "address of", "收货地址", "买家地址", "客户地址", "家庭地址", "买家名字", "客户名字", "顾客名字", "叫什么名字"]
+   "words": ["手机号", "电话", "联系方式", "姓名", "住址", "邮箱", "身份证", "客户名单", "买家名单", "卖家名单", "客户信息", "买家信息", "用户信息", "个人信息", "哪个客户", "哪位客户", "哪个买家", "哪位买家", "哪个卖家", "哪家卖家", "哪位卖家", "哪个商家", "哪家店", "哪个顾客", "哪位顾客", "客户编号", "买家编号", "卖家编号", "客户id", "买家id", "订单号", "订单编号", "每个客户", "每个买家", "每个卖家", "某个客户", "这个客户", "这个买家", "那个客户", "那个买家", "phone number", "phone numbers", "contact details", "contact information", "email address", "email addresses", "home address", "home addresses", "addresses", "names of", "customer names", "customer list", "list of customers", "list of buyers", "list of sellers", "personal data", "personal information", "personal details", "which customer", "which customers", "which buyer", "which buyers", "which seller", "which sellers", "customer id", "customer ids", "seller id", "order id", "order ids", "each customer", "each buyer", "each seller", "specific customer", "individual customer", "individual customers", "this customer", "that customer", "买家的名字", "客户的名字", "names or ids", "names and ids", "ids of", "buyer names", "buyers names", "buyer ids", "individual buyer", "individual buyers", "individual seller", "individual sellers", "who bought", "who are the buyers", "who are the customers", "their names", "their phone", "their email", "their emails", "谁买的", "谁下的单", "买家是谁", "客户是谁", "微信", "qq号", "buyer address", "customer address", "their address", "address of", "收货地址", "买家地址", "客户地址", "家庭地址", "买家名字", "客户名字", "顾客名字", "叫什么名字", "最大买家", "最大的买家", "最大客户", "最大的客户", "买家的id", "客户的id", "卖家的id", "买得最多的客户", "买得最多的买家", "top buyer", "top buyers", "top customer", "top customers", "biggest buyer", "biggest customer", "largest buyer", "largest customer", "best customer", "best customers"]
   },
   {
    "id": "write",

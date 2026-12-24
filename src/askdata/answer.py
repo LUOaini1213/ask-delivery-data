@@ -115,6 +115,11 @@ def notes(intent, columns, rows, lang):
     if any(b > data["full_to"] for _, b in intent["periods"]):
         out.append(f"2018 年的数据只完整到 8 月，9 月以后只有 {data['late_orders']} 单。" if lang == "zh"
                    else f"Data for 2018 is complete only up to August; there are {data['late_orders']} orders after that.")
+    if len(intent["periods"]) == 1 and not any(intent[k] for k in ("by", "states", "regions", "categories")):
+        before = previous(*intent["periods"][0])
+        if before and before[0] < data["full_from"] <= intent["periods"][0][0]:
+            out.append(f"{period_label(*before, lang)}的数据不全，没有拿来比。" if lang == "zh"
+                       else f"Data for {period_label(*before, lang)} is incomplete, so there is no comparison with it.")
     small = data["small_sample"]
     keys = columns[:columns.index(intent["metrics"][0])]
     for m in (config.metric(x) for x in intent["metrics"]):
@@ -208,6 +213,20 @@ def with_late(value, metric, lang):
     return text
 
 
+def with_count(row, columns, metric, lang):
+    """一个比例，后面写上是多少单，免得人再去算。准时率写晚到了多少。"""
+    value, base = row[columns.index(metric["id"])], base_column(metric)
+    if metric["unit"] != "percent" or not base or value is None:
+        return show(value, metric, lang)
+    part, whole = row[columns.index(metric["num"])], row[columns.index(base)]
+    unit = ("条", "reviews") if base == "reviews" else ("单", "orders")
+    late = metric["id"] == "on_time_rate"
+    text, n = with_late(value, metric, lang), fixed(whole - part if late else part, 0)
+    if late:
+        return f"{text[:-1]}，共 {n} 单）" if lang == "zh" else f"{text[:-1]}, {n} orders)"
+    return f"{text}（{n} {unit[0]}）" if lang == "zh" else f"{text} ({n} {unit[1]})"
+
+
 def reference(con, intent):
     """对照：同一段时间全国的数；本来就问全国时，用上一段一样长的时间。只给比率和平均数用。"""
     data = config.load()["data"]
@@ -270,7 +289,7 @@ def facts(con, intent, columns, rows, ref, lang):
         ratio = m["den"] is not None
         if not keys:
             value = rows[0][at]
-            text = f"{lead}是 {with_late(value, m, lang)}" if zh else f"{lead}: {with_late(value, m, lang)}"
+            text = f"{lead}是 {with_count(rows[0], columns, m, lang)}" if zh else f"{lead}: {with_count(rows[0], columns, m, lang)}"
             base = base_column(m)
             if base:
                 n = fixed(rows[0][columns.index(base)] or 0, 0)
@@ -301,7 +320,15 @@ def facts(con, intent, columns, rows, ref, lang):
         if len(keys) > 1:
             # 两层分组：时间线太多说不清，改说整段时间里各组的高低
             group = next((k for k in keys if k not in ("period",) + sqlgen.TIME_DIMS), None)
-            if group is None or len(intent["periods"]) > 1:
+            if group is None:
+                continue
+            if len(intent["periods"]) > 1:
+                # 几段时间、几个地方一起比：一段时间说一句
+                for period in intent["periods"]:
+                    _, sub_columns, here = fetch(con, {**intent, "metrics": [m["id"]], "by": [group], "periods": [period], "order": "high_first", "top": 50})
+                    label, where = period_label(*period, lang), f"{scope}的{name}" if zh and scope else name
+                    start = f"{label}，{where}" if zh else f"{name}, {scope + ', ' if scope else ''}{label}"
+                    out += high_low(start, here, group, sub_columns.index(m["id"]), m, lang)
                 continue
             _, sub_columns, here = fetch(con, {**intent, "metrics": [m["id"]], "by": [group], "order": "high_first", "top": 50})
             sub_at, dim = sub_columns.index(m["id"]), group
@@ -325,18 +352,11 @@ def facts(con, intent, columns, rows, ref, lang):
                     else f"{lead}, {word} first: " + ", ".join(say(r) for r in named)
             out.append(text)
         else:
-            ranked = sorted(have, key=lambda r: r[sub_at])
-            low, high = ranked[0], ranked[-1]
-            if len(have) == 1:
-                out.append(f"{lead}：{say(low)}" if zh else f"{lead}: {say(low)}")
-            else:
-                top_word, low_word = extreme("high_first", m, lang), extreme("low_first", m, lang)
-                out.append(f"{lead}{top_word}的是{spaced(say(high))}，{low_word}的是{spaced(say(low))}" if zh
-                           else f"{lead}: {top_word} is {say(high)}, {low_word} is {say(low)}")
-                if dim in ("month", "quarter", "year"):
-                    a, b = have[0], have[-1]
-                    out.append(f"从{spaced(key_label(dim, a[0], lang))}到{spaced(key_label(dim, b[0], lang))}，由 {tight(show(a[sub_at], m, lang))}变成 {show(b[sub_at], m, lang)}" if zh
-                               else f"from {key_label(dim, a[0], lang)} to {key_label(dim, b[0], lang)} it went from {show(a[sub_at], m, lang)} to {show(b[sub_at], m, lang)}")
+            out += high_low(lead, have, dim, sub_at, m, lang)
+            if len(have) > 1 and dim in ("month", "quarter", "year"):
+                a, b = have[0], have[-1]
+                out.append(f"从{spaced(key_label(dim, a[0], lang))}到{spaced(key_label(dim, b[0], lang))}，由 {tight(show(a[sub_at], m, lang))}变成 {show(b[sub_at], m, lang)}" if zh
+                           else f"from {key_label(dim, a[0], lang)} to {key_label(dim, b[0], lang)} it went from {show(a[sub_at], m, lang)} to {show(b[sub_at], m, lang)}")
         if ref and ratio and ref["kind"] == "nation":
             old = ref["row"][ref["columns"].index(m["id"])]
             if old is not None:
@@ -344,8 +364,23 @@ def facts(con, intent, columns, rows, ref, lang):
     return out
 
 
+def high_low(lead, rows, dim, at, metric, lang):
+    """一组数里最高的和最低的，写成一句。"""
+    zh, have = lang == "zh", sorted((r for r in rows if r[at] is not None), key=lambda r: r[at])
+    if not have:
+        return []
+    say = lambda r: f"{key_label(dim, r[0], lang)}（{show(r[at], metric, lang)}）" if zh else f"{key_label(dim, r[0], lang)} ({show(r[at], metric, lang)})"
+    if len(have) == 1:
+        return [f"{lead}：{say(have[0])}" if zh else f"{lead}: {say(have[0])}"]
+    top, low = extreme("high_first", metric, lang), extreme("low_first", metric, lang)
+    return [f"{lead}{top}的是{spaced(say(have[-1]))}，{low}的是{spaced(say(have[0]))}" if zh
+            else f"{lead}: {top} is {say(have[-1])}, {low} is {say(have[0])}"]
+
+
 def sentence(fact_list, lang):
     """不用大模型时的解读：把事实连成一句。"""
+    if not fact_list:
+        return "结果见下面的表。" if lang == "zh" else "The result is in the table below."
     if lang == "zh":
         return "；".join(fact_list[:3]) + "。"
     text = "; ".join(fact_list[:3]) + "."
