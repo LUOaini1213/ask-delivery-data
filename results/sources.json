@@ -1,0 +1,505 @@
+{
+ "checked_at": "2026-12-24 20:11",
+ "pages": 45,
+ "keywords": 106,
+ "bad": [],
+ "rows": [
+  {
+   "cell": "quickbi/query",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/quick-bi-open-skill-manual",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/define",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration",
+   "status": 200,
+   "words": 4,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/clarify",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/clarify",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/show",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/access",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/permission-configuration",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/access",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/advanced-configuration-overview",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/tune",
+   "url": "https://help.aliyun.com/zh/quick-bi/getting-started/smartq-novice-guide",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/tune",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/ask-the-number-of-operations",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/price",
+   "url": "https://help.aliyun.com/zh/quick-bi/product-overview/billing-methods-of-quick-bi",
+   "status": 200,
+   "words": 4,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/language",
+   "url": "https://help.aliyun.com/zh/document_detail/698951.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/currency",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/prepare-data",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/currency",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/currency",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/timezone",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/timezone",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/timezone",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/configure-a-clock-widget",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/residency",
+   "url": "https://www.alibabacloud.com/help/en/quick-bi/user-guide/user-guide-for-smart-q-a",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/query",
+   "url": "https://www.finebi.com/blog/tag/finechabi",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/query",
+   "url": "https://www.finebi.com/uncategorized/syznwd",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/define",
+   "url": "https://help.fanruan.com/finebi/doc-view-2572.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/define",
+   "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/clarify",
+   "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/show",
+   "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/access",
+   "url": "https://help.fanruan.com/finebi/doc-view-2590.html",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/tune",
+   "url": "https://help.fanruan.com/finebi6.X/doc-view-2659.html",
+   "status": 200,
+   "words": 4,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/price",
+   "url": "https://help.fanruan.com/finebi/doc-view-922.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/price",
+   "url": "https://help.fanruan.com/finebi/doc-view-2670.html",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/language",
+   "url": "https://help.fanruan.com/finebi/doc-view-2683.html",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/currency",
+   "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/currency",
+   "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/currency",
+   "url": "https://help.fanruan.com/finebi/doc-view-2594.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/timezone",
+   "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/timezone",
+   "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/timezone",
+   "url": "https://help.fanruan.com/finebi/doc-view-2594.html",
+   "status": 200,
+   "words": 0,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/residency",
+   "url": "https://help.fanruan.com/finebi/doc-view-2584.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/residency",
+   "url": "https://help.fanruan.com/finebi/doc-view-2670.html",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/query",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/define",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_create_metrics.htm",
+   "status": 200,
+   "words": 4,
+   "missing": []
+  },
+  {
+   "cell": "tableau/clarify",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/clarify",
+   "url": "https://help.tableau.com/current/online/en-us/web_author_einstein.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/show",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/access",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_set_up.htm",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/tune",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/tune",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_set_up.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/price",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/price",
+   "url": "https://help.tableau.com/current/tableau/en-us/tableau_gai_usage.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/language",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/currency",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_intro.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/timezone",
+   "url": "https://help.tableau.com/current/online/en-us/tz_for_extracts.htm",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/residency",
+   "url": "https://help.tableau.com/current/tableau/en-us/tableau_gai_einstein_trust.htm",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/query",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/define",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-prepare-data-ai",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/clarify",
+   "url": "https://learn.microsoft.com/en-us/power-bi/explore-reports/copilot-chat-with-data-standalone",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/show",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/access",
+   "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/tune",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/price",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/price",
+   "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-consumption",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/price",
+   "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/language",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/currency",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/timezone",
+   "url": "https://learn.microsoft.com/en-us/power-bi/visuals/desktop-slicer-filter-date-range",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/residency",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/residency",
+   "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "quickbi/名字",
+   "url": "https://help.aliyun.com/zh/quick-bi/user-guide/chat-bi-overview",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "finechatbi/名字",
+   "url": "https://help.fanruan.com/finebi/doc-view-2572.html",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/名字",
+   "url": "https://www.salesforce.com/news/stories/tableau-einstein-gpt-user-insights/",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "tableau/名字",
+   "url": "https://www.salesforce.com/news/stories/tableau-ai-dreamforce-24/",
+   "status": 200,
+   "words": 2,
+   "missing": []
+  },
+  {
+   "cell": "tableau/名字",
+   "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+   "status": 200,
+   "words": 1,
+   "missing": []
+  },
+  {
+   "cell": "powerbi/名字",
+   "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+   "status": 200,
+   "words": 3,
+   "missing": []
+  }
+ ]
+}

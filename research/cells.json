@@ -1,0 +1,945 @@
+{
+ "checked_on": "2026-12-24",
+ "products": [
+  {
+   "id": "quickbi",
+   "name": "Quick BI 智能小Q",
+   "en": "Quick BI (Smart Q)",
+   "now": "阿里云的 Quick BI 里，提问的功能叫「小Q问数」。",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/chat-bi-overview",
+     "words": [
+      "小Q问数"
+     ]
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "finechatbi",
+   "name": "帆软 FineChatBI",
+   "en": "FineChatBI",
+   "now": "帆软的 FineChatBI，建在 FineBI 上。",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2572.html",
+     "words": [
+      "FineChatBI基于BI底座",
+      "指标中心"
+     ]
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "tableau",
+   "name": "Tableau Agent",
+   "en": "Tableau Agent",
+   "now": "2023 年发布时叫 Tableau GPT，后来有了 Einstein Copilot for Tableau，现在叫 Tableau Agent。直接问指标的那一个叫 Tableau Agent in Pulse，原名 Enhanced Q&A（Discover）。没查到官方写明 Tableau GPT 直接改成了哪一个。",
+   "sources": [
+    {
+     "url": "https://www.salesforce.com/news/stories/tableau-einstein-gpt-user-insights/",
+     "words": [
+      "Tableau GPT"
+     ]
+    },
+    {
+     "url": "https://www.salesforce.com/news/stories/tableau-ai-dreamforce-24/",
+     "words": [
+      "Tableau Agent",
+      "formerly Einstein Copilot for Tableau"
+     ]
+    },
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "has been renamed to Tableau Agent in Pulse"
+     ]
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "powerbi",
+   "name": "Power BI Copilot",
+   "en": "Power BI Copilot",
+   "now": "正在换代：独立的 Copilot 页面 2027 年 1 月 15 日停用，由预览中的 Microsoft Copilot in Power BI and Fabric 接替；报表侧边栏里的 Copilot 不受影响。",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+     "words": [
+      "Standalone Power BI Copilot and App Copilot retire",
+      "January 15, 2027",
+      "report pane isn't retiring"
+     ]
+    }
+   ],
+   "checked_on": "2026-12-24"
+  }
+ ],
+ "topics": [
+  {
+   "id": "query",
+   "zh": "写 SQL 还是选指标",
+   "en": "Writes SQL or picks metrics"
+  },
+  {
+   "id": "define",
+   "zh": "口径在哪配",
+   "en": "Where definitions live"
+  },
+  {
+   "id": "clarify",
+   "zh": "会不会追问",
+   "en": "Asks back when unclear"
+  },
+  {
+   "id": "show",
+   "zh": "能不能看到 SQL",
+   "en": "Shows the query"
+  },
+  {
+   "id": "access",
+   "zh": "权限怎么管",
+   "en": "Access control"
+  },
+  {
+   "id": "tune",
+   "zh": "怎么调准、怎么评测",
+   "en": "Tuning and testing"
+  },
+  {
+   "id": "price",
+   "zh": "怎么收费",
+   "en": "Pricing"
+  },
+  {
+   "id": "language",
+   "zh": "多语言提问",
+   "en": "Questions in several languages"
+  },
+  {
+   "id": "currency",
+   "zh": "多币种",
+   "en": "Several currencies"
+  },
+  {
+   "id": "timezone",
+   "zh": "多时区",
+   "en": "Several time zones"
+  },
+  {
+   "id": "residency",
+   "zh": "数据放在哪、能不能出境",
+   "en": "Where data goes"
+  }
+ ],
+ "cells": [
+  {
+   "product": "quickbi",
+   "topic": "query",
+   "found": true,
+   "text": "生成 SQL 去查。文档写明问数过程会自动完成推理分析、SQL 生成和取数。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/quick-bi-open-skill-manual",
+     "words": [
+      "推理分析、SQL生成、OLAP取数"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "define",
+   "found": true,
+   "text": "管理员在「问数知识管理」里写业务定义、数据解释和同义词；还能开「强制改写」，把命中的词换成解释原文。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration",
+     "words": [
+      "业务定义",
+      "数据解释",
+      "同义词",
+      "强制改写"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "clarify",
+   "found": true,
+   "text": "会，要管理员打开「反问澄清」。缺时间、缺指标，或者对上好几个指标时反问；用户也可以跳过，直接要答案。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration",
+     "words": [
+      "是否开启反问澄清",
+      "缺失时间要素、指标要素"
+     ]
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+     "words": [
+      "跳过，直接回答"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "show",
+   "found": true,
+   "text": "能。业务逻辑 SQL 和实际执行的 SQL 都能看。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+     "words": [
+      "支持查看业务逻辑SQL和执行SQL"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "access",
+   "found": true,
+   "text": "分两层：谁能用这个功能；每个人能问哪些数据集、分析主题和仪表板，可以设截止日期。数据集另有行级、列级权限，没查到官方写明问数时是否同样生效。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/permission-configuration",
+     "words": [
+      "按数据集",
+      "按分析主题",
+      "设置截止日期"
+     ]
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/advanced-configuration-overview",
+     "words": [
+      "行级权限",
+      "列级权限"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "tune",
+   "found": true,
+   "text": "调：改问法、改数据集、补知识库。「问数运营」能看近 90 天的提问、取数过程和赞踩，挑出来跟踪。评测：没查到内置的测试集。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/getting-started/smartq-novice-guide",
+     "words": [
+      "可对提问、数据集、知识库等调优"
+     ]
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/ask-the-number-of-operations",
+     "words": [
+      "近90天",
+      "赞踩",
+      "追踪列表"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "price",
+   "found": true,
+   "text": "先买 Quick BI：高级版年费 1,000 元起，专业版 120,000 元起；小Q问数另买，200 元一个账号。另有一个带智能分析的 AIPro 版，标价每席位每月 400 元。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/product-overview/billing-methods-of-quick-bi",
+     "words": [
+      "年费1000元起",
+      "年费120000元起",
+      "均为200元/个",
+      "400元/席位/月"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "language",
+   "found": true,
+   "text": "界面能切中文和英文。没查到支持用哪些语言提问。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/document_detail/698951.html",
+     "words": [
+      "目前支持中英文切换"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "currency",
+   "found": false,
+   "text": "没查到",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/prepare-data",
+     "words": []
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration",
+     "words": []
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+     "words": []
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "timezone",
+   "found": false,
+   "text": "没查到",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration",
+     "words": []
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a",
+     "words": []
+    },
+    {
+     "url": "https://help.aliyun.com/zh/quick-bi/user-guide/configure-a-clock-widget",
+     "words": []
+    }
+   ]
+  },
+  {
+   "product": "quickbi",
+   "topic": "residency",
+   "found": true,
+   "text": "国际站上，这个功能目前只在中国香港、马来西亚（吉隆坡）和新加坡三个地域开放。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://www.alibabacloud.com/help/en/quick-bi/user-guide/user-guide-for-smart-q-a",
+     "words": [
+      "China (Hong Kong)",
+      "Malaysia (Kuala Lumpur)",
+      "Singapore"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "query",
+   "found": true,
+   "text": "先变成一种看得懂、能改的分析指令，再去查数（官方叫 Text2DSL）。同一网站另有文章写的是 Text2SQL，说法不完全一致。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://www.finebi.com/blog/tag/finechabi",
+     "words": [
+      "Text2DSL",
+      "可理解、可干预的分析指令"
+     ]
+    },
+    {
+     "url": "https://www.finebi.com/uncategorized/syznwd",
+     "words": [
+      "利用Text2SQL技术"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "define",
+   "found": true,
+   "text": "管理员在指标中心建指标，再配「业务用语」（同义词）和「业务规则」，例如没说日期就默认查今年。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2572.html",
+     "words": [
+      "指标中心"
+     ]
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+     "words": [
+      "业务用语",
+      "业务规则",
+      "那么默认查询今年的数据"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "clarify",
+   "found": true,
+   "text": "会。对上多个主题或字段时弹出来让用户选，还能记住这次的选择。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+     "words": [
+      "弹出主题中的字段给用户确认",
+      "确认并记住我的选择"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "show",
+   "found": true,
+   "text": "能看到「解析思路」：用了哪张表、什么筛选、怎么汇总。没查到能直接看 SQL。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+     "words": [
+      "解析思路，包含数据表、过滤条件、汇总方式"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "access",
+   "found": true,
+   "text": "先开「智能问答」的使用权限，再限定能问的范围：管理员预加载的数据，或者自己有编辑权限的分析主题。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2590.html",
+     "words": [
+      "有权限的预加载数据",
+      "编辑权限的分析主题"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "tune",
+   "found": true,
+   "text": "调：「管理员监管」列出每个问题的歧义词、丢失词（一个字段也没对上的词）和用户反馈，照着去补业务用语。评测：没查到内置的测试集。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi6.X/doc-view-2659.html",
+     "words": [
+      "歧义词",
+      "丢失词",
+      "用户反馈",
+      "系统匹配上0个字段"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "price",
+   "found": true,
+   "text": "没有公开价，按功能模块、定制和部署报价，要联系销售。大模型的费用另算：用云上的按用量付，自己部署要准备显卡。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-922.html",
+     "words": [
+      "具体费用需根据实际情况评估"
+     ]
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2670.html",
+     "words": [
+      "token费用",
+      "显卡要求"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "language",
+   "found": true,
+   "text": "界面能切换语言（V3.31.0 起）。没查到支持用哪些语言提问。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2683.html",
+     "words": [
+      "FineChatBI支持切换语言",
+      "V3.31.0"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "currency",
+   "found": false,
+   "text": "没查到",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+     "words": []
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+     "words": []
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2594.html",
+     "words": []
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "timezone",
+   "found": false,
+   "text": "没查到",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2580.html",
+     "words": []
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2713.html",
+     "words": []
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2594.html",
+     "words": []
+    }
+   ]
+  },
+  {
+   "product": "finechatbi",
+   "topic": "residency",
+   "found": true,
+   "text": "装在自己的服务器上，大模型可以接本地的，也可以接云上的。没查到接云上大模型时会送出去哪些内容。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2584.html",
+     "words": [
+      "需准备两台服务器"
+     ]
+    },
+    {
+     "url": "https://help.fanruan.com/finebi/doc-view-2670.html",
+     "words": [
+      "云上大模型（推荐）或本地大模型"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "query",
+   "found": true,
+   "text": "选指标。只回答 Pulse 里已经建好的指标，指标没用到的列答不了。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "It's scoped to metrics in Tableau Pulse",
+      "can't answer questions about columns that aren't used in the metrics"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "define",
+   "found": true,
+   "text": "先建指标定义：度量、怎么汇总、用哪个日期字段、能按哪些维度筛。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_create_metrics.htm",
+     "words": [
+      "metric definition",
+      "Measure and aggregation",
+      "Time dimension",
+      "Adjustable metric filters"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "clarify",
+   "found": true,
+   "text": "没查到 Pulse 里会反问；它给推荐问题和后续问题。另一处官方写明：在做图时让它写计算公式，它还不会反问。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "suggested initial and follow-up questions"
+     ]
+    },
+    {
+     "url": "https://help.tableau.com/current/online/en-us/web_author_einstein.htm",
+     "words": [
+      "can't yet ask clarifying questions"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "show",
+   "found": true,
+   "text": "没查到能看 SQL。每条结论后面有链接，点开能看到依据的指标和图。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "Cross-check insight sources",
+      "cite the metric source"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "access",
+   "found": true,
+   "text": "跟着数据源走：要有数据源的连接和查看权限；数据源上设的行级权限，在指标里照样生效。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_set_up.htm",
+     "words": [
+      "Connect and View permission",
+      "respects row-level security applied to the data source"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "tune",
+   "found": true,
+   "text": "调：少关注几个指标、问题问具体；用户可以点赞点踩。评测：没查到内置的测试集。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "Limit the number of metrics"
+     ]
+    },
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_set_up.htm",
+     "words": [
+      "thumbs-up or thumbs-down"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "price",
+   "found": true,
+   "text": "要买 Tableau+ 版（可以试用）。AI 用量不再按点数计费。价目页拒绝程序访问，没核到金额。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "is a Tableau+ feature"
+     ]
+    },
+    {
+     "url": "https://help.tableau.com/current/tableau/en-us/tableau_gai_usage.htm",
+     "words": [
+      "this usage is unmetered"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "language",
+   "found": true,
+   "text": "有。能认出提问用的语言，用同一种语言回答；官方也提醒中文等语言的结果可能不稳定。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm",
+     "words": [
+      "supports multilingual questions and responses",
+      "for certain languages such as Chinese"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "currency",
+   "found": true,
+   "text": "能给指标选显示哪国货币的符号和格式。没查到换算。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/pulse_intro.htm",
+     "words": [
+      "set which nation's currency to use"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "timezone",
+   "found": true,
+   "text": "站点能设时区，影响提取数据里取「今天」「现在」的计算。没查到指标按哪个时区分天。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/online/en-us/tz_for_extracts.htm",
+     "words": [
+      "default time zone for extract-based data sources",
+      "NOW() or TODAY()"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "tableau",
+   "topic": "residency",
+   "found": true,
+   "text": "云上版本按地区选大模型的服务节点，只送到批准的地区；个人信息可以先打码。能用哪些地区，要看所连 Salesforce 的位置。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://help.tableau.com/current/tableau/en-us/tableau_gai_einstein_trust.htm",
+     "words": [
+      "Geo-aware routing",
+      "support regional data residency",
+      "Data Masking"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "query",
+   "found": true,
+   "text": "两样都有：先用数据模型里现成的指标；没有现成的，就生成 DAX 查询（Power BI 自己的查询语言）临时算。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+     "words": [
+      "using existing measures and columns",
+      "generate DAX queries for ad hoc calculations"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "define",
+   "found": true,
+   "text": "在数据模型上做一遍「Prep data for AI」：选给 AI 看哪些字段，写业务说明，把常见问题绑到固定答案。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-prepare-data-ai",
+     "words": [
+      "AI data schemas",
+      "verified answers",
+      "AI instructions"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "clarify",
+   "found": true,
+   "text": "会。独立的 Copilot 觉得信息不够时，会先问几个简单的问题。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/explore-reports/copilot-chat-with-data-standalone",
+     "words": [
+      "asks simple clarifying questions"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "show",
+   "found": true,
+   "text": "能。看得到生成的 DAX 查询、查询结果和每一步推理。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+     "words": [
+      "the generated DAX query, and the query results"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "access",
+   "found": true,
+   "text": "用登录的人本来的权限；数据模型上的行级、对象级权限继续有效。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+     "words": [
+      "existing permissions of the signed-in user",
+      "Row-level security (RLS) and object-level security (OLS)"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "tune",
+   "found": true,
+   "text": "官方写了评测做法：列一批有代表性的业务问题，先定好每题该用的指标、分组、日期、筛选和结果，再和回答对。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question",
+     "words": [
+      "representative set of business questions",
+      "Define the expected measure, grouping, date context, filters, and result"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "price",
+   "found": true,
+   "text": "现在的 Copilot 要有付费的 Fabric 容量（F2 起）或 Power BI Premium（P1 起），只有 Pro 账号不够；按用量扣容量。接替它的新版不要求 Fabric 容量。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+     "words": [
+      "Paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher)",
+      "license alone isn't sufficient"
+     ]
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-consumption",
+     "words": [
+      "metered by the number of tokens"
+     ]
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric",
+     "words": [
+      "doesn't require a Premium workspace"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "language",
+   "found": true,
+   "text": "官方写明，目前不正式支持英文以外的提问。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+     "words": [
+      "multilingual use isn't officially supported"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "currency",
+   "found": true,
+   "text": "Power BI 有做法：用汇率表加会变的数字格式，按国家换算和显示。没查到用 Copilot 提问时怎么指定币种。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings",
+     "words": [
+      "currency conversion",
+      "exchange rate"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "timezone",
+   "found": true,
+   "text": "发布以后，「最近 7 天」这类相对日期一律按世界标准时间算；日期列不带时区。没查到 Copilot 另有规定。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/visuals/desktop-slicer-filter-date-range",
+     "words": [
+      "always based on the time in UTC",
+      "don't include time zone info"
+     ]
+    }
+   ]
+  },
+  {
+   "product": "powerbi",
+   "topic": "residency",
+   "found": true,
+   "text": "默认在容量所在的地区处理。公司账号在美国和欧盟以外时，Copilot 默认关闭，要管理员同意跨地区处理才能用。",
+   "checked_on": "2026-12-24",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
+     "words": [
+      "outside the United States or EU data boundary",
+      "disabled by default"
+     ]
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security",
+     "words": [
+      "stays within your capacity's geographic region"
+     ]
+    }
+   ]
+  }
+ ]
+}

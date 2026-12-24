@@ -59,7 +59,7 @@ def total(rows, gold, cards):
     right = lambda r: r["right"]
     silent = lambda r: r["silent"]
     asked = lambda r: r["verdict"] in ("多问了一句", "问对了", "问偏了")
-    gave = lambda r: r["verdict"] in ("答对", "给了错的数", "没问，碰巧猜中", "没问就给了数", "该拒绝，却给了数")
+    gave = lambda r: r["verdict"] in ("答对", "拆得太细", "给了错的数", "没问，碰巧猜中", "没问就给了数", "该拒绝，却给了数")
     verdicts = {}
     for r in rows.values():
         verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1

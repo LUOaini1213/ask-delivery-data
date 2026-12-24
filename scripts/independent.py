@@ -105,7 +105,7 @@ def bucket(part, dim):
     if dim == "day":
         return date.dt.strftime("%Y-%m-%d")
     if dim == "week":
-        return (date - pd.to_timedelta(date.dt.weekday, unit="D")).dt.strftime("%Y-%m-%d")
+        return (date - pd.to_timedelta(date.dt.day_of_week, unit="D")).dt.strftime("%Y-%m-%d")
     if dim == "month":
         return date.dt.strftime("%Y-%m")
     if dim == "quarter":
@@ -113,5 +113,5 @@ def bucket(part, dim):
     if dim == "year":
         return date.dt.year.astype(str)
     if dim == "weekday":
-        return (date.dt.weekday + 1).astype(str)
+        return (date.dt.day_of_week + 1).astype(str)
     return part[dim]

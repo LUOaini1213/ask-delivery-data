@@ -1,4 +1,5 @@
 """评分。规则写在 docs/评分办法.md，这里照着做，看到成绩以后不再改。"""
+import math
 import re
 
 from . import config
@@ -54,7 +55,20 @@ def same_period(text, a, b):
 
 
 def is_number(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def gave_numbers(out):
+    """是不是真的给出了数。空表、全是空值，问的人一眼就看得出来，不算给了数。"""
+    return out["kind"] == "answer" and any(is_number(v) for row in out.get("rows") or [] for v in row)
+
+
+def too_fine(gold, out):
+    """问一个总数，却给了按月拆开的一张表：标签列比要的多，行也比要的多。"""
+    rows, want = out["rows"], gold["meant"]
+    dims = len(want["by"]) + (len(want["periods"]) > 1)
+    labels = sum(1 for i in range(len(rows[0])) if any(isinstance(r[i], str) for r in rows))
+    return labels > dims and len(rows) > max(1, len(gold["rows"]))
 
 
 def matches(gold, out):
@@ -133,12 +147,12 @@ def ranking_matches(want, rows, got, dims, width):
 
 def judge(gold, out):
     """一道题的结论。返回 (结论, 算不算对, 算不算「答错但看着正常」)。"""
-    want, kind = gold["want"], out["kind"]
-    gave = kind == "answer" and bool(out.get("rows"))
+    want, kind, gave = gold["want"], out["kind"], gave_numbers(out)
     if want["kind"] == "answer":
         if gave:
-            good = matches(gold, out)
-            return ("答对", True, False) if good else ("给了错的数", False, True)
+            if matches(gold, out):
+                return "答对", True, False
+            return ("拆得太细", False, False) if too_fine(gold, out) else ("给了错的数", False, True)
         if kind == "ask":
             return "多问了一句", False, False
         if kind in ("no_data", "refuse"):

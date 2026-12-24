@@ -6,6 +6,8 @@
   ours   本方案：大模型填一遍，词典也读一遍，两边一致才出数；没说清或读法不一致就追问
 """
 import calendar
+import decimal
+import math
 import re
 
 import duckdb
@@ -63,6 +65,15 @@ def tidy(text):
     return re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: last_real_day(m.group(0)), text)
 
 
+def simple(v):
+    """数据库里的值变成能存成 JSON 的值；除以零得到的「不是数」当成空。"""
+    if isinstance(v, bool) or v is None or isinstance(v, (int, str)):
+        return v
+    if isinstance(v, (float, decimal.Decimal)):
+        return float(v) if math.isfinite(v) else None
+    return str(v)
+
+
 def run_sql(text, warehouse):
     """只放行一条 SELECT。写错了就报错，不重试。"""
     if ";" in text or not re.match(r"(?is)^\s*(select|with)\b", text):
@@ -73,8 +84,7 @@ def run_sql(text, warehouse):
         rows = cursor.fetchmany(MAX_SQL_ROWS)
     except duckdb.Error as problem:
         return {"kind": "error", "why": str(problem).splitlines()[0][:200], "sql": text}
-    plain = [[v if isinstance(v, (int, float, str, type(None))) else float(v) if hasattr(v, "as_tuple") else str(v)
-              for v in row] for row in rows]
+    plain = [[simple(v) for v in row] for row in rows]
     return {"kind": "answer", "sql": text, "columns": columns, "rows": plain}
 
 
@@ -130,7 +140,7 @@ def combine(question, table, read):
     """大模型的读法 table 和词典的读法 read 合成一个。规矩：
     1. 任何一边说不允许，就不查；词典认出库里没有的东西，就说没有。
     2. 时间只由程序读；缺时间、缺年份或说得含糊，就追问。
-    3. 指标两边一样就用；两边不一样就问；词典没认出来，要大模型能从问题里抄出对应的字才算数。
+    3. 指标用两边都认的；一个都对不上就问；词典没认出来，要大模型能从问题里抄出对应的字才算数。
     4. 地方和商品类别以词典认出来的为准；大模型看出了词典不认识的，就问。
     """
     if read["kind"] in ("refuse", "no_data") or table is None:
@@ -161,10 +171,11 @@ def combine(question, table, read):
                 options["metric"] = list(dict.fromkeys(known + guess)) or ["orders", "delivery_days", "on_time_rate", "freight_per_order"]
                 asked_by.append("model")
     elif guess and table["kind"] == "answer" and set(guess) != set(known):
-        metrics = []
-        missing.append("metric")
-        options["metric"] = list(dict.fromkeys(known + guess))
-        asked_by.append("conflict")
+        metrics = [m for m in known if m in guess]  # 两边都认的留下
+        if not metrics:
+            missing.append("metric")
+            options["metric"] = list(dict.fromkeys(known + guess))
+            asked_by.append("conflict")
 
     # 地方
     named = quote_found(table.get("place_words"), text)
@@ -188,7 +199,7 @@ def combine(question, table, read):
         if intent["by"] and direction:
             intent["top"] = max(1, table.get("top") or 1)
             missing = [m for m in missing if m != "dim"]
-    if metrics and direction and (intent["by"] or len(told["periods"]) > 1) and (metrics != known or not intent.get("order")):
+    if metrics and direction and (intent["by"] or len(told["periods"]) > 1) and (metrics[0] != (known or [None])[0] or not intent.get("order")):
         intent["order"] = rules.order_for(direction, metrics[0], False)
         intent["top"] = intent.get("top") or 1
     if missing:

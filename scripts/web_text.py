@@ -8,7 +8,7 @@ from askdata.paths import EVAL, RESULTS
 NAMES = {"zh": {"words": "关键词规则（底线）", "sql": "大模型直接写 SQL", "pick": "大模型选指标，程序拼 SQL", "ours": "本方案：两边核对，不清楚就问"},
          "en": {"words": "Keyword rules (baseline)", "sql": "Model writes SQL directly", "pick": "Model picks metrics, program writes SQL",
                 "ours": "This project: cross-check, ask when unclear"}}
-VERDICTS = {"答对": "right", "给了错的数": "wrong number", "多问了一句": "asked needlessly", "说没有，其实有": "said no, but it has it",
+VERDICTS = {"答对": "right", "给了错的数": "wrong number", "拆得太细": "split too finely, no total", "多问了一句": "asked needlessly", "说没有，其实有": "said no, but it has it",
             "没跑出结果": "no result", "问对了": "asked the right thing", "问偏了": "asked the wrong thing", "没问，碰巧猜中": "guessed right, did not ask",
             "没问就给了数": "gave a number without asking", "没问，直接说没有": "said no instead of asking", "该拒绝，拒绝了": "declined, as it should",
             "该拒绝，却给了数": "should decline, gave a number", "该拒绝，却去追问": "should decline, asked instead"}
