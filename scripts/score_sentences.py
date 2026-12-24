@@ -1,9 +1,9 @@
-"""统计大模型写的解读：写了几句，程序拦下几句，拦错几句，放行的里面人工读出几句说错。
+"""统计大模型写的解读：写了几句，程序拦下几句，拦错几句，放行的里面复读出几句说错。
 
     python scripts/score_sentences.py test     第一次考试，写 results/sentences.json
     python scripts/score_sentences.py test2    第二次考试，写 results/sentences_2.json
 
-人工读的结论在 eval/sentence_review.json 和 eval/sentence_review_2.json：每一句都读过，写明对不对和理由。
+复读的结论在 eval/sentence_review.json 和 eval/sentence_review_2.json：每一句都读过，写明对不对和理由。
 """
 import json
 import re

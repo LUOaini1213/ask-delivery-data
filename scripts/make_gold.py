@@ -2,7 +2,7 @@
 
     python scripts/make_gold.py dev|dev2|test|test2
 
-标准的「该怎么答」来自 eval/<名字>_labels.json：每道题由人读过一遍问题原文以后定下来。
+标准的「该怎么答」来自 eval/<名字>_labels.json：每道题都是读过问题原文以后定的，改了题卡的写明原因。
 """
 import json
 import sys

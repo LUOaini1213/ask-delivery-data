@@ -82,7 +82,7 @@ def score_text(text, run):
         "recordsTitle": "逐题看：录好的回答",
         "recordsLead": "下面是考试当时存下来的回答，不是现场算的。选一种做法，再点开一道题，看它答了什么、标准答案是什么。",
         "wanted": "标准答案", "said": "它的回答", "wrote": "大模型写的一句解读",
-        "checks": {"used": "（程序核对通过）", "blocked": "（程序核对没过，没有用，换成了上面那句）", "slipped": "（程序放行了，但人工读出来有一句是事实里没有的；后来加了核对，现在会拦下）"},
+        "checks": {"used": "（程序核对通过）", "blocked": "（程序核对没过，没有用，换成了上面那句）", "slipped": "（程序放行了，但复读时发现有一句是事实里没有的；后来加了核对，现在会拦下）"},
         "filters": {"all": "全部", "right": "答对", "silent": "答错但看着正常", "other": "没答对，但看得出来"}, "verdicts": {}})
     text["en"].update({
         "scoresTitle": f"First-run scores on {n} test questions",
@@ -96,7 +96,7 @@ def score_text(text, run):
         "recordsTitle": "Question by question: recorded answers",
         "recordsLead": "These answers were saved during the test; nothing is computed live. Pick an approach, then open a question to compare its answer with the expected one.",
         "wanted": "Expected", "said": "Its answer", "wrote": "Sentence written by the model",
-        "checks": {"used": "(passed the check)", "blocked": "(failed the check, so the sentence above was used instead)", "slipped": "(passed the check, but a human reader found a claim the facts do not support; a later check now blocks it)"},
+        "checks": {"used": "(passed the check)", "blocked": "(failed the check, so the sentence above was used instead)", "slipped": "(passed the check, but a second reading found a claim the facts do not support; a later check now blocks it)"},
         "filters": {"all": "All", "right": "Right", "silent": "Wrong but looks normal", "other": "Not right, but visibly so"}, "verdicts": VERDICTS})
 
 
