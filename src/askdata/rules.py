@@ -59,7 +59,7 @@ def language(text):
 
 def entries(words):
     """把词典摊平成 [(说法, 类别, 编号)]，长的在前；一样长的按这里的先后。"""
-    rows = [(p, "neutral", "") for p in words["neutral"]]
+    rows = [(p, "neutral", "word") for p in words["neutral"]]
     for group in ("refuse", "no_data"):
         for item in words[group]:
             rows += [(p, group, item["id"]) for p in item["words"]]
@@ -139,7 +139,7 @@ def set_aside(text, words, claim):
 def prefer_patterns(text, hits, words, used):
     """整句的说法（「交给承运商以后几天到」）比里面的单个词（「交给承运商」）准，盖住的单个词不算。"""
     found = []
-    aside = [(a, b) for a, b, kind, _ in hits if kind == "neutral"]
+    aside = [(a, b) for a, b, kind, key in hits if kind == "neutral" and key != "word"]  # 只避开补充说明，「物流那边」这种词不碍事
     for metric_id, level, pattern in words["metric_patterns"]:
         for m in re.finditer(pattern, text):
             if any(m.start() < b and a < m.end() for a, b in aside):

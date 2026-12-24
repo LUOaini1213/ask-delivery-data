@@ -14,6 +14,8 @@
 
 ## 成绩
 
+第一次考试，{{test_total}} 道题（中文 40 道，英文 20 道），每种做法只答一次：
+
 {{score_table}}
 
 - 「看着正常的错」：给了数，但不是问的人要的，而且没有任何提示。没说清却不问、库里没有却硬答，都算。「没说清时处理对」：问到了缺的那一样；个别题说「没有」也算对。
@@ -32,13 +34,13 @@
 |---|---|---|
 | 1. 建小数仓 | 原始文件变成一单一行的明细，再加总成「哪天下单 × 收货州 × 商品大类」。{{metric_count}} 个指标的口径写死在一处 | `sql/`、`config/metrics.json` |
 | 2. 核对指标 | 另写一段代码，用 pandas 直接从原始文件重算，{{metric_checks}} 个数逐个比，对不上 {{metric_wrong}} 个 | `scripts/independent.py`、`scripts/check_metrics.py` |
-| 3. 读问题 | 词典读字面，大模型读意思，各读一遍。指标要两边都认；时间和地名只由程序读 | `src/askdata/rules.py`、`src/askdata/approaches.py` |
+| 3. 读问题 | 词典读字面，大模型读意思，各读一遍。指标对不上就问；词典没认出来的，大模型要能指出是原话里哪几个字。时间和地名只由程序读 | `src/askdata/rules.py`、`src/askdata/approaches.py` |
 | 4. 没说清就问 | 缺时间、缺年份、指标说得笼统、地方含糊，或者两边读法不一致，都先追问，给选项 | 同上 |
 | 5. 程序拼 SQL | 指标、分组、州名只能从名单里选；大模型写的字不进 SQL | `src/askdata/sqlgen.py` |
 | 6. 一句解读 | 大模型写，程序核对数字、方向、地名和指标，对不上就换成程序写的。第一次考试放行的 {{sentence_passed}} 句我逐句读过，{{sentence_passed_wrong}} 句说了事实里没有的话；补了两项核对以后，第二次放行 {{s2_sentence_passed}} 句，{{s2_sentence_passed_wrong}} 句说错 | `src/askdata/approaches.py` |
 | 7. 网页 | 同一份词典、同一套规矩，用 JavaScript 另写一遍，在浏览器里算 | `web/src/engine.js` |
 
-口径会改变结论。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。
+口径一变，数字就变。原始数据里的承诺时间是当天零点，直接比时刻，会把承诺当天送到的 {{clock_orders}} 单都算成迟到，准时率是 {{clock_on_time}}；只比日期，是 {{total_on_time}}。这里用后一种，并写在每个答案下面。
 
 ## 文档
 

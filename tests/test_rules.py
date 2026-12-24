@@ -129,6 +129,16 @@ def test_state_codes_in_capitals():
     assert rules.parse("给我 SP 最大买家的 ID")["kind"] == "refuse"
 
 
+@pytest.mark.parametrize("question, metric, by", [
+    ("2017 年哪个商品类别交易量最少", ["orders"], ["category"]), ("2017 年第三季度从物流那边拿货到买家收到，汽车用品要多久", ["transit_days"], []),
+    ("2017 年下半年各州物流费用占总订单金额的比例", ["freight_ratio"], ["state"]), ("All transactions by region in H2 2017", ["orders"], ["region"]),
+    ("Total price of home appliances sold in June 2018", ["goods_value"], []),
+])
+def test_lessons_from_the_second_test(question, metric, by):
+    got = rules.parse(question)
+    assert (got["kind"], got["metrics"], got["by"]) == ("answer", metric, by)
+
+
 def test_words_that_were_not_used_are_reported():
     assert rules.parse("2018 年 5 月圣保罗生鲜的准时率")["unread"] == ["生鲜"]
     assert rules.parse("2018 年 5 月圣保罗的准时率")["unread"] == []

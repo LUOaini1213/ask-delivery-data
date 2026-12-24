@@ -316,7 +316,7 @@
   function flatten(words) {
     const rows = [];
     const add = (phrases, kind, key) => { for (const p of phrases) rows.push([p, kind, key, rows.length]); };
-    add(words.neutral, 'neutral', '');
+    add(words.neutral, 'neutral', 'word');
     for (const group of ['refuse', 'no_data']) for (const item of words[group]) add(item.words, group, item.id);
     for (const p of Object.keys(words.combo)) add([p], 'combo', p);
     for (const [id, lists] of Object.entries(words.metrics)) for (const level of ['strong', 'flipped', 'count', 'weak']) add(lists[level] || [], `metric_${level}`, id);
@@ -377,7 +377,7 @@
         }
       }
       const found = [];
-      const aside = hits.filter((h) => h[2] === 'neutral');
+      const aside = hits.filter((h) => h[2] === 'neutral' && h[3] !== 'word'); // 只避开补充说明，「物流那边」这种词不碍事
       for (const [id, level, pattern] of words.metric_patterns) {
         for (const m of text.matchAll(new RegExp(pattern, 'g'))) {
           const a = m.index;

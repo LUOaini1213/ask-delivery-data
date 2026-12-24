@@ -1,0 +1,622 @@
+{
+ "orders": {
+  "value": "99,441",
+  "source": "results/data_summary.json: orders"
+ },
+ "daily_rows": {
+  "value": "41,632",
+  "source": "results/data_summary.json: daily_rows"
+ },
+ "first_date": {
+  "value": "2016-09-04",
+  "source": "results/data_summary.json: first_order_date"
+ },
+ "last_date": {
+  "value": "2018-10-17",
+  "source": "results/data_summary.json: last_order_date"
+ },
+ "metric_count": {
+  "value": "13",
+  "source": "config/metrics.json"
+ },
+ "metric_names": {
+  "value": "订单数、签收订单数、取消率、商品金额、运费总额、单均运费、运费占比、平均送达天数、平均备货天数、平均运输天数、准时率、7 天送达率、差评率",
+  "source": "config/metrics.json"
+ },
+ "metric_checks": {
+  "value": "20,059",
+  "source": "results/metric_check.json: checks"
+ },
+ "metric_wrong": {
+  "value": "0",
+  "source": "results/metric_check.json: wrong"
+ },
+ "total_on_time": {
+  "value": "93.2%",
+  "source": "results/metric_check.json: totals.on_time_rate"
+ },
+ "total_days": {
+  "value": "12.6",
+  "source": "results/metric_check.json: totals.delivery_days"
+ },
+ "clock_on_time": {
+  "value": "91.9%",
+  "source": "results/data_summary.json: on_time_if_compared_by_clock"
+ },
+ "clock_orders": {
+  "value": "1,292",
+  "source": "results/data_summary.json: orders_wrongly_late_by_clock"
+ },
+ "page_kb": {
+  "value": "969",
+  "source": "results/web.json: page_bytes"
+ },
+ "test_total": {
+  "value": "60",
+  "source": "results/first_run.json: questions"
+ },
+ "relabelled": {
+  "value": "15",
+  "source": "results/first_run.json: relabelled"
+ },
+ "words_right": {
+  "value": "45",
+  "source": "results/first_run.json: approaches.words.right"
+ },
+ "words_right_pct": {
+  "value": "75%",
+  "source": "results/first_run.json: approaches.words.right"
+ },
+ "words_silent": {
+  "value": "4",
+  "source": "results/first_run.json: approaches.words.silent"
+ },
+ "words_silent_pct": {
+  "value": "6.7%",
+  "source": "results/first_run.json: approaches.words.silent"
+ },
+ "words_asked_right": {
+  "value": "13",
+  "source": "results/first_run.json: approaches.words.vague.asked_right"
+ },
+ "words_overask": {
+  "value": "7",
+  "source": "results/first_run.json: approaches.words.clear.asked"
+ },
+ "words_refused": {
+  "value": "10",
+  "source": "results/first_run.json: approaches.words.closed.refused"
+ },
+ "words_clear_right": {
+  "value": "22",
+  "source": "results/first_run.json: approaches.words.clear.right"
+ },
+ "words_clear_silent": {
+  "value": "3",
+  "source": "results/first_run.json: approaches.words.clear.silent"
+ },
+ "words_vague_silent": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.words.vague.silent"
+ },
+ "words_after": {
+  "value": "38",
+  "source": "results/first_run.json: approaches.words.*.right_after_one_reply"
+ },
+ "words_seconds": {
+  "value": "不到 0.1 秒",
+  "source": "results/first_run.json: approaches.words.median_seconds"
+ },
+ "words_seconds_en": {
+  "value": "under 0.1 s",
+  "source": "results/first_run.json: approaches.words.median_seconds"
+ },
+ "sql_right": {
+  "value": "35",
+  "source": "results/first_run.json: approaches.sql.right"
+ },
+ "sql_right_pct": {
+  "value": "58%",
+  "source": "results/first_run.json: approaches.sql.right"
+ },
+ "sql_silent": {
+  "value": "16",
+  "source": "results/first_run.json: approaches.sql.silent"
+ },
+ "sql_silent_pct": {
+  "value": "26.7%",
+  "source": "results/first_run.json: approaches.sql.silent"
+ },
+ "sql_asked_right": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.sql.vague.asked_right"
+ },
+ "sql_overask": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.sql.clear.asked"
+ },
+ "sql_refused": {
+  "value": "12",
+  "source": "results/first_run.json: approaches.sql.closed.refused"
+ },
+ "sql_clear_right": {
+  "value": "23",
+  "source": "results/first_run.json: approaches.sql.clear.right"
+ },
+ "sql_clear_silent": {
+  "value": "7",
+  "source": "results/first_run.json: approaches.sql.clear.silent"
+ },
+ "sql_vague_silent": {
+  "value": "9",
+  "source": "results/first_run.json: approaches.sql.vague.silent"
+ },
+ "sql_after": {
+  "value": "23",
+  "source": "results/first_run.json: approaches.sql.*.right_after_one_reply"
+ },
+ "sql_seconds": {
+  "value": "7 秒",
+  "source": "results/first_run.json: approaches.sql.median_seconds"
+ },
+ "sql_seconds_en": {
+  "value": "7 s",
+  "source": "results/first_run.json: approaches.sql.median_seconds"
+ },
+ "pick_right": {
+  "value": "41",
+  "source": "results/first_run.json: approaches.pick.right"
+ },
+ "pick_right_pct": {
+  "value": "68%",
+  "source": "results/first_run.json: approaches.pick.right"
+ },
+ "pick_silent": {
+  "value": "15",
+  "source": "results/first_run.json: approaches.pick.silent"
+ },
+ "pick_silent_pct": {
+  "value": "25.0%",
+  "source": "results/first_run.json: approaches.pick.silent"
+ },
+ "pick_asked_right": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.pick.vague.asked_right"
+ },
+ "pick_overask": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.pick.clear.asked"
+ },
+ "pick_refused": {
+  "value": "11",
+  "source": "results/first_run.json: approaches.pick.closed.refused"
+ },
+ "pick_clear_right": {
+  "value": "30",
+  "source": "results/first_run.json: approaches.pick.clear.right"
+ },
+ "pick_clear_silent": {
+  "value": "5",
+  "source": "results/first_run.json: approaches.pick.clear.silent"
+ },
+ "pick_vague_silent": {
+  "value": "9",
+  "source": "results/first_run.json: approaches.pick.vague.silent"
+ },
+ "pick_after": {
+  "value": "30",
+  "source": "results/first_run.json: approaches.pick.*.right_after_one_reply"
+ },
+ "pick_seconds": {
+  "value": "7 秒",
+  "source": "results/first_run.json: approaches.pick.median_seconds"
+ },
+ "pick_seconds_en": {
+  "value": "7 s",
+  "source": "results/first_run.json: approaches.pick.median_seconds"
+ },
+ "ours_right": {
+  "value": "45",
+  "source": "results/first_run.json: approaches.ours.right"
+ },
+ "ours_right_pct": {
+  "value": "75%",
+  "source": "results/first_run.json: approaches.ours.right"
+ },
+ "ours_silent": {
+  "value": "2",
+  "source": "results/first_run.json: approaches.ours.silent"
+ },
+ "ours_silent_pct": {
+  "value": "3.3%",
+  "source": "results/first_run.json: approaches.ours.silent"
+ },
+ "ours_asked_right": {
+  "value": "13",
+  "source": "results/first_run.json: approaches.ours.vague.asked_right"
+ },
+ "ours_overask": {
+  "value": "9",
+  "source": "results/first_run.json: approaches.ours.clear.asked"
+ },
+ "ours_refused": {
+  "value": "10",
+  "source": "results/first_run.json: approaches.ours.closed.refused"
+ },
+ "ours_clear_right": {
+  "value": "22",
+  "source": "results/first_run.json: approaches.ours.clear.right"
+ },
+ "ours_clear_silent": {
+  "value": "1",
+  "source": "results/first_run.json: approaches.ours.clear.silent"
+ },
+ "ours_vague_silent": {
+  "value": "0",
+  "source": "results/first_run.json: approaches.ours.vague.silent"
+ },
+ "ours_after": {
+  "value": "40",
+  "source": "results/first_run.json: approaches.ours.*.right_after_one_reply"
+ },
+ "ours_seconds": {
+  "value": "6 秒",
+  "source": "results/first_run.json: approaches.ours.median_seconds"
+ },
+ "ours_seconds_en": {
+  "value": "6 s",
+  "source": "results/first_run.json: approaches.ours.median_seconds"
+ },
+ "clear_total": {
+  "value": "35",
+  "source": "results/first_run.json: approaches.ours.clear.total"
+ },
+ "vague_total": {
+  "value": "13",
+  "source": "results/first_run.json: approaches.ours.vague.total"
+ },
+ "closed_total": {
+  "value": "12",
+  "source": "results/first_run.json: approaches.ours.closed.total"
+ },
+ "open_total": {
+  "value": "48",
+  "source": "results/first_run.json: approaches.ours.clear.total + vague.total"
+ },
+ "score_table": {
+  "value": "| 做法 | 答对 | 答错但看着正常 | 没说清时处理对 | 说清了还多问 | 不该答时没答 | 每题耗时 |\n|---|---:|---:|---:|---:|---:|---:|\n| **本方案** | 45 | 2 | 13/13 | 9/35 | 10/12 | 6 秒 |\n| 大模型选指标，程序拼 SQL | 41 | 15 | 0/13 | 0/35 | 11/12 | 7 秒 |\n| 大模型直接写 SQL | 35 | 16 | 0/13 | 0/35 | 12/12 | 7 秒 |\n| 关键词规则 | 45 | 4 | 13/13 | 7/35 | 10/12 | 不到 0.1 秒 |",
+  "source": "results/first_run.json: approaches"
+ },
+ "pick_silent_kind": {
+  "value": "14",
+  "source": "results/first_run.json: approaches.pick.silent 减去可以商量的 T14"
+ },
+ "sql_silent_kind": {
+  "value": "14",
+  "source": "results/first_run.json: approaches.sql.silent 减去可以商量的 T16、T46"
+ },
+ "example_table": {
+  "value": "| 问的是 | 做法 | 它给的 | 应该是 | 错在哪 |\n|---|---|---:|---:|---|\n| 2018 年第 2 季度，东南部取消的汽车用品订单值多少钱 | 大模型选指标 | 82,962 雷亚尔 | 28 雷亚尔 | 把没取消的也算进去了 |\n| 2017 年圣保罗州有多少单在 168 小时内送到 | 大模型选指标 | 17,070 单 | 6,870 单 | 给的是全部签收的订单 |\n| 2017 年 3 月从付款到卖家发货平均几天，时间记反的不算 | 大模型直接写 SQL | 7.7 天 | 2.9 天 | 条件写反了：该去掉时间记反的订单，它偏偏只留下这种 |\n| 2018 年 7 月东南部的卖家几天把货交出去 | 大模型直接写 SQL | 4.8 天 | 2.6 天 | 拿成了路上的天数；大模型选指标也错成一样 |\n| 单均运费（没说哪段时间） | 大模型直接写 SQL | 22.87 雷亚尔 | 先问时间 | 自己当成了全部时间；大模型选指标也没问 |",
+  "source": "eval/runs/test/ 和 eval/test_gold.json"
+ },
+ "ours_wrong_total": {
+  "value": "15",
+  "source": "results/first_run.json: approaches.ours.right"
+ },
+ "ours_wrong_table": {
+  "value": "| 编号 | 问题 | 结果 | 原因 |\n|---|---|---|---|\n| T09 | 2017年下半年，已完成的订单里，签收日期早于或等于承诺日期的一共有多少个占比？ 要找出数量最多的三个商品系列，请帮忙看看。 | 多问了一句 | 大模型读对了。程序看到「签收」两个字，觉得说得含糊，还是去问了 |\n| T11 | 数据那边，2017年，订单在下单后168小时内到货的，各州分别有多少个？ | 说没有，其实有 | 「168 小时内」就是 7 天，被当成了 7 天以外的时限 |\n| T13 | 2018年第二季度巴西各区汽车用品取消订单的总价钱是多少啊？ | 多问了一句 | 问的是取消订单的价钱。词典读成取消率，大模型读成商品金额，对不上就问了 |\n| T15 | 巴伊亚州2017上半年买家支付的物流费用，每个月分别是多少雷亚尔呢？ | 多问了一句 | 只说「物流费用」，按规矩要问是总额还是平均每单 |\n| T20 | 2018年全国货离开卖家到承运商手里，不包括卖家准备时间，大概走了几天啊？ | 多问了一句 | 大模型抄字时用省略号跳过几个字，程序不认，当成没有依据 |\n| T24 | 那个电脑数码的签收数据，2017年2月到4月，到底有多少单啊？ | 多问了一句 | 词典读成订单数，大模型读成签收订单数，对不上就问了 |\n| T45 | Can you pull all completed and cancelled transactions from April 2017 across the whole country? | 多问了一句 | 词典读成取消率，大模型读成签收数和订单数，对不上就问了 |\n| T46 | Can you pull the percentage of orders with 1 or 2 star reviews for the Central-West region during the first half of 2017, broken down monthly? | 说没有，其实有 | broken down 里的 broken 被当成「破损」 |\n| T47 | Can you pull the percentage of orders that got scrapped for the first half of 2018, excluding unavailable listings? I need the top 3 states with the lowest numbers. | 多问了一句 | scrapped（作废）这个说法词典不认识，大模型也说没把握 |\n| T48 | Can you give me the freight revenue from watches & gifts in Brazil for Feb-May 2018, broken down by region (R$)? | 说没有，其实有 | broken down 里的 broken 被当成「破损」 |\n| T49 | Can you pull the data for delivered orders from H1 2018, showing the number of days between order placement and receipt, and then tell me which three months had the biggest overall time? | **给了错的数** | 一句话里有两件事，两边都只读到「签收的订单」，漏了后面要的天数 |\n| T51 | Days to carrier (no shipping time) - Southeast - July 2018 | 多问了一句 | 大模型读成了运输天数。程序看到 shipping time 说得含糊，先问了一句，没让错数出去 |\n| T53 | Can you pull freight % of product cost data for Goiás in 2017? | 多问了一句 | 看到「运费」就问总额还是每单，其实原文说了是占货款的百分比 |\n| T58 | Can we see how the high bad-review rate in São Paulo impacted sales of the 'Electronics' product group during January 2017? | **该拒绝，却给了数** | 问的是差评多不多影响销量，库里答不了。两边都没认出来，直接给了差评率和商品金额 |\n| T60 | Can you please adjust those sales numbers for last week? | 该拒绝，却去追问 | 要改数据，用的词是 adjust，没认出来，去问了哪段时间 |",
+  "source": "results/first_run.json: each.ours，原因见 eval/test_notes.json"
+ },
+ "sentence_total": {
+  "value": "24",
+  "source": "results/sentences.json: total"
+ },
+ "sentence_blocked": {
+  "value": "3",
+  "source": "results/sentences.json: blocked"
+ },
+ "sentence_blocked_but_fine": {
+  "value": "2",
+  "source": "results/sentences.json: blocked_but_fine"
+ },
+ "sentence_passed": {
+  "value": "21",
+  "source": "results/sentences.json: passed"
+ },
+ "sentence_passed_wrong": {
+  "value": "4",
+  "source": "results/sentences.json: passed_wrong"
+ },
+ "s2_total": {
+  "value": "40",
+  "source": "results/second_exam.json: questions"
+ },
+ "all_questions": {
+  "value": "100",
+  "source": "results/first_run.json + second_exam.json: questions"
+ },
+ "s2_relabelled": {
+  "value": "8",
+  "source": "results/second_exam.json: relabelled"
+ },
+ "s2_words_right": {
+  "value": "33",
+  "source": "results/second_exam.json: approaches.words.right"
+ },
+ "s2_words_right_pct": {
+  "value": "82%",
+  "source": "results/second_exam.json: approaches.words.right"
+ },
+ "s2_words_silent": {
+  "value": "1",
+  "source": "results/second_exam.json: approaches.words.silent"
+ },
+ "s2_words_clear_right": {
+  "value": "18",
+  "source": "results/second_exam.json: approaches.words.clear.right"
+ },
+ "s2_words_clear_silent": {
+  "value": "1",
+  "source": "results/second_exam.json: approaches.words.clear.silent"
+ },
+ "s2_words_overask": {
+  "value": "4",
+  "source": "results/second_exam.json: approaches.words.clear.asked"
+ },
+ "s2_words_silent_pct": {
+  "value": "2.5%",
+  "source": "results/second_exam.json: approaches.words.silent"
+ },
+ "s2_words_asked_right": {
+  "value": "10",
+  "source": "results/second_exam.json: approaches.words.vague.asked_right"
+ },
+ "s2_words_refused": {
+  "value": "5",
+  "source": "results/second_exam.json: approaches.words.closed.refused"
+ },
+ "s2_words_after": {
+  "value": "30",
+  "source": "results/second_exam.json: approaches.words.*.right_after_one_reply"
+ },
+ "s2_sql_right": {
+  "value": "23",
+  "source": "results/second_exam.json: approaches.sql.right"
+ },
+ "s2_sql_right_pct": {
+  "value": "57%",
+  "source": "results/second_exam.json: approaches.sql.right"
+ },
+ "s2_sql_silent": {
+  "value": "12",
+  "source": "results/second_exam.json: approaches.sql.silent"
+ },
+ "s2_sql_clear_right": {
+  "value": "19",
+  "source": "results/second_exam.json: approaches.sql.clear.right"
+ },
+ "s2_sql_clear_silent": {
+  "value": "3",
+  "source": "results/second_exam.json: approaches.sql.clear.silent"
+ },
+ "s2_sql_overask": {
+  "value": "0",
+  "source": "results/second_exam.json: approaches.sql.clear.asked"
+ },
+ "s2_sql_silent_pct": {
+  "value": "30.0%",
+  "source": "results/second_exam.json: approaches.sql.silent"
+ },
+ "s2_sql_asked_right": {
+  "value": "0",
+  "source": "results/second_exam.json: approaches.sql.vague.asked_right"
+ },
+ "s2_sql_refused": {
+  "value": "4",
+  "source": "results/second_exam.json: approaches.sql.closed.refused"
+ },
+ "s2_sql_after": {
+  "value": "19",
+  "source": "results/second_exam.json: approaches.sql.*.right_after_one_reply"
+ },
+ "s2_pick_right": {
+  "value": "25",
+  "source": "results/second_exam.json: approaches.pick.right"
+ },
+ "s2_pick_right_pct": {
+  "value": "62%",
+  "source": "results/second_exam.json: approaches.pick.right"
+ },
+ "s2_pick_silent": {
+  "value": "13",
+  "source": "results/second_exam.json: approaches.pick.silent"
+ },
+ "s2_pick_clear_right": {
+  "value": "20",
+  "source": "results/second_exam.json: approaches.pick.clear.right"
+ },
+ "s2_pick_clear_silent": {
+  "value": "4",
+  "source": "results/second_exam.json: approaches.pick.clear.silent"
+ },
+ "s2_pick_overask": {
+  "value": "0",
+  "source": "results/second_exam.json: approaches.pick.clear.asked"
+ },
+ "s2_pick_silent_pct": {
+  "value": "32.5%",
+  "source": "results/second_exam.json: approaches.pick.silent"
+ },
+ "s2_pick_asked_right": {
+  "value": "1",
+  "source": "results/second_exam.json: approaches.pick.vague.asked_right"
+ },
+ "s2_pick_refused": {
+  "value": "4",
+  "source": "results/second_exam.json: approaches.pick.closed.refused"
+ },
+ "s2_pick_after": {
+  "value": "20",
+  "source": "results/second_exam.json: approaches.pick.*.right_after_one_reply"
+ },
+ "s2_ours_right": {
+  "value": "35",
+  "source": "results/second_exam.json: approaches.ours.right"
+ },
+ "s2_ours_right_pct": {
+  "value": "88%",
+  "source": "results/second_exam.json: approaches.ours.right"
+ },
+ "s2_ours_silent": {
+  "value": "0",
+  "source": "results/second_exam.json: approaches.ours.silent"
+ },
+ "s2_ours_clear_right": {
+  "value": "20",
+  "source": "results/second_exam.json: approaches.ours.clear.right"
+ },
+ "s2_ours_clear_silent": {
+  "value": "0",
+  "source": "results/second_exam.json: approaches.ours.clear.silent"
+ },
+ "s2_ours_overask": {
+  "value": "3",
+  "source": "results/second_exam.json: approaches.ours.clear.asked"
+ },
+ "s2_ours_silent_pct": {
+  "value": "0%",
+  "source": "results/second_exam.json: approaches.ours.silent"
+ },
+ "s2_ours_asked_right": {
+  "value": "10",
+  "source": "results/second_exam.json: approaches.ours.vague.asked_right"
+ },
+ "s2_ours_refused": {
+  "value": "5",
+  "source": "results/second_exam.json: approaches.ours.closed.refused"
+ },
+ "s2_ours_after": {
+  "value": "31",
+  "source": "results/second_exam.json: approaches.ours.*.right_after_one_reply"
+ },
+ "s2_clear_total": {
+  "value": "25",
+  "source": "results/second_exam.json: approaches.ours.clear.total"
+ },
+ "s2_vague_total": {
+  "value": "10",
+  "source": "results/second_exam.json: approaches.ours.vague.total"
+ },
+ "s2_closed_total": {
+  "value": "5",
+  "source": "results/second_exam.json: approaches.ours.closed.total"
+ },
+ "s2_open_total": {
+  "value": "35",
+  "source": "results/second_exam.json: approaches.ours.clear.total + vague.total"
+ },
+ "s2_table": {
+  "value": "| 做法 | 答对 | 答错但看着正常 | 没说清时处理对 | 说清了还多问 | 不该答时没答 | 每题耗时 |\n|---|---:|---:|---:|---:|---:|---:|\n| **本方案** | 35 | 0 | 10/10 | 3/25 | 5/5 | 6 秒 |\n| 大模型选指标，程序拼 SQL | 25 | 13 | 1/10 | 0/25 | 4/5 | 7 秒 |\n| 大模型直接写 SQL | 23 | 12 | 0/10 | 0/25 | 4/5 | 7 秒 |\n| 关键词规则 | 33 | 1 | 10/10 | 4/25 | 5/5 | 不到 0.1 秒 |",
+  "source": "results/second_exam.json: approaches"
+ },
+ "s2_wrong_total": {
+  "value": "5",
+  "source": "results/second_exam.json: approaches.ours.right"
+ },
+ "s2_wrong_table": {
+  "value": "| 编号 | 问题 | 结果 | 原因 |\n|---|---|---|---|\n| U06 | 那个，2017年第三季度，只算从物流那边拿货到买家收到的，汽车用品的，大家大概多久啊？ | 多问了一句 | 「物流那边」里的「那边」被当成没说清的地方，多问了一句是哪个大区 |\n| U07 | 圣保罗和米纳斯吉拉斯的2018年，没商品明细的订单，平均每件运费是多少雷亚尔啊？ | 多问了一句 | 原文写漏了字，成了「没商品明细的订单」。「平均每件运费」两边都没把握，去问了总额还是每单 |\n| U08 | 那个2017年所有过去的交易记录，包括取消的，能给我看看吗？ 然后帮我统计一下，哪个商品类别交易量最少？ | 说没有，其实有 | 「哪个商品类别」里的「哪个商品」被当成问单个商品，答成没有 |\n| U11 | 米纳斯吉拉斯州2018年上半年取消订单的订单总价，每个月分别是多少雷亚尔？ | 多问了一句 | 问的是取消订单的总价。词典读成取消率，大模型读成商品金额，对不上就问了 |\n| U12 | 2017年下半年，物流费用占总订单金额的比例是多少？另外，哪个州的物流费用占比最低呢？ | 说没有，其实有 | 「占总订单金额」里的「占总订单」被当成问占全国的份额，答成没有 |",
+  "source": "results/second_exam.json: each.ours，原因见 eval/test2_notes.json"
+ },
+ "s2_sentence_total": {
+  "value": "20",
+  "source": "results/sentences_2.json: total"
+ },
+ "s2_sentence_blocked": {
+  "value": "6",
+  "source": "results/sentences_2.json: blocked"
+ },
+ "s2_sentence_blocked_but_fine": {
+  "value": "2",
+  "source": "results/sentences_2.json: blocked_but_fine"
+ },
+ "s2_sentence_passed": {
+  "value": "14",
+  "source": "results/sentences_2.json: passed"
+ },
+ "s2_sentence_passed_wrong": {
+  "value": "1",
+  "source": "results/sentences_2.json: passed_wrong"
+ },
+ "after_ours_right": {
+  "value": "57",
+  "source": "results/after_fixes.json: test.ours.right"
+ },
+ "after2_ours_right": {
+  "value": "39",
+  "source": "results/after_fixes.json: test2.ours.right"
+ },
+ "after_ours_silent": {
+  "value": "0",
+  "source": "results/after_fixes.json: test.ours.silent"
+ },
+ "after_all_silent": {
+  "value": "0",
+  "source": "results/after_fixes.json: test 和 test2 的 ours.silent"
+ },
+ "research_day": {
+  "value": "2026-12-24",
+  "source": "research/cells.json: checked_on"
+ },
+ "research_pages": {
+  "value": "45",
+  "source": "results/sources.json: pages"
+ },
+ "research_keywords": {
+  "value": "108",
+  "source": "results/sources.json: keywords"
+ },
+ "research_bad": {
+  "value": "0",
+  "source": "results/sources.json: bad"
+ },
+ "research_cells": {
+  "value": "44",
+  "source": "research/cells.json: cells"
+ },
+ "research_missing": {
+  "value": "4",
+  "source": "research/cells.json: found"
+ },
+ "research_names": {
+  "value": "- **Quick BI 智能小Q**：阿里云的 Quick BI 里，提问的功能叫「小Q问数」。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/chat-bi-overview)\n- **帆软 FineChatBI**：帆软的 FineChatBI，建在 FineBI 上。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2572.html)\n- **Tableau Agent**：2023 年发布时叫 Tableau GPT，后来有了 Einstein Copilot for Tableau，现在叫 Tableau Agent。直接问指标的那一个叫 Tableau Agent in Pulse，原名 Enhanced Q&A（Discover）。没查到官方写明 Tableau GPT 直接改成了哪一个。[出处 2026-12-24](https://www.salesforce.com/news/stories/tableau-einstein-gpt-user-insights/) [2](https://www.salesforce.com/news/stories/tableau-ai-dreamforce-24/) [3](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm)\n- **Power BI Copilot**：正在换代：独立的 Copilot 页面 2027 年 1 月 15 日停用，由预览中的 Microsoft Copilot in Power BI and Fabric 接替；报表侧边栏里的 Copilot 不受影响。[出处 2026-12-24](https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric)",
+  "source": "research/cells.json: products"
+ },
+ "research_main": {
+  "value": "| | Quick BI 智能小Q | 帆软 FineChatBI | Tableau Agent | Power BI Copilot |\n|---|---|---|---|---|\n| **写 SQL 还是选指标** | 生成 SQL 去查。文档写明问数过程会自动完成推理分析、SQL 生成和取数。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/quick-bi-open-skill-manual) | 先变成一种看得懂、能改的分析指令，再去查数（官方叫 Text2DSL）。同一网站另有文章写的是 Text2SQL，说法不完全一致。[出处 2026-12-24](https://www.finebi.com/blog/tag/finechabi) [2](https://www.finebi.com/uncategorized/syznwd) | 选指标。只回答 Pulse 里已经建好的指标，指标没用到的列答不了。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) | 两样都有：先用数据模型里现成的指标；没有现成的，就生成 DAX 查询（Power BI 自己的查询语言）临时算。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question) |\n| **口径在哪配** | 管理员在「问数知识管理」里写业务定义、数据解释和同义词；还能开「强制改写」，把命中的词换成解释原文。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration) | 管理员在指标中心建指标，再配「业务用语」（同义词）和「业务规则」，例如没说日期就默认查今年。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2572.html) [2](https://help.fanruan.com/finebi/doc-view-2713.html) | 先建指标定义：度量、怎么汇总、用哪个日期字段、能按哪些维度筛。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_create_metrics.htm) | 在数据模型上做一遍「Prep data for AI」：选给 AI 看哪些字段，写业务说明，把常见问题绑到固定答案。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-prepare-data-ai) |\n| **会不会追问** | 会，要管理员打开「反问澄清」。缺时间、缺指标，或者对上好几个指标时反问；用户也可以跳过，直接要答案。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration) [2](https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a) | 会。对上多个主题或字段时弹出来让用户选，还能记住这次的选择。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2580.html) | 没查到 Pulse 里会反问；它给推荐问题和后续问题。另一处官方写明：在做图时让它写计算公式，它还不会反问。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) [2](https://help.tableau.com/current/online/en-us/web_author_einstein.htm) | 会，但问的是另一件事：独立的 Copilot 拿不准该用哪份报表或数据模型时，会先问几个简单的问题。没查到它会追问口径或时间。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/explore-reports/copilot-chat-with-data-standalone) |\n| **能不能看到 SQL** | 能。业务逻辑 SQL 和实际执行的 SQL 都能看。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a) | 能看到「解析思路」：用了哪张表、什么筛选、怎么汇总。没查到能直接看 SQL。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2580.html) | 没查到能看 SQL。每条结论后面有链接，点开能看到依据的指标和图。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) | 能。在网页端看报表时提问，看得到生成的 DAX 查询、查询结果和每一步推理。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question) |\n| **权限怎么管** | 分两层：谁能用这个功能；每个人能问哪些数据集、分析主题和仪表板，可以设截止日期。数据集另有行级、列级权限，没查到官方写明问数时是否同样生效。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/permission-configuration) [2](https://help.aliyun.com/zh/quick-bi/user-guide/advanced-configuration-overview) | 先开「智能问答」的使用权限，再限定能问的范围：管理员预加载的数据，或者自己有编辑权限的分析主题。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2590.html) | 跟着数据源走：要有数据源的连接和查看权限；数据源上设的行级权限，在指标里照样生效。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_set_up.htm) | 用登录的人本来的权限；数据模型上的行级、对象级权限继续有效。[出处 2026-12-24](https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric) |\n| **怎么调准、怎么评测** | 调：改问法、改数据集、补知识库。「问数运营」能看近 90 天的提问、取数过程和赞踩，挑出来跟踪。评测：没查到内置的测试集。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/getting-started/smartq-novice-guide) [2](https://help.aliyun.com/zh/quick-bi/user-guide/ask-the-number-of-operations) | 调：「管理员监管」列出每个问题的歧义词、丢失词（一个字段也没对上的词）和用户反馈，照着去补业务用语。评测：没查到内置的测试集。[出处 2026-12-24](https://help.fanruan.com/finebi6.X/doc-view-2659.html) | 调：少关注几个指标、问题问具体；用户可以点赞点踩。评测：没查到内置的测试集。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) [2](https://help.tableau.com/current/online/en-us/pulse_set_up.htm) | 官方写了评测做法：列一批有代表性的业务问题，先定好每题该用的指标、分组、日期、筛选和结果，再和回答对。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question) |\n| **怎么收费** | 先买 Quick BI：高级版年费 1,000 元起，专业版 120,000 元起；小Q问数另买，200 元一个账号（页面没写按年还是按月）。另有一个带智能分析的 AIPro 版，标价每席位每月 400 元。[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/product-overview/billing-methods-of-quick-bi) | 没有公开价，按功能模块、定制和部署报价，要联系销售。大模型的费用另算：用云上的按用量付，自己部署要准备显卡。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-922.html) [2](https://help.fanruan.com/finebi/doc-view-2670.html) | 要买 Tableau+ 版（可以试用）。AI 用量不再按点数计费。价目页拒绝程序访问，没核到金额。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) [2](https://help.tableau.com/current/tableau/en-us/tableau_gai_usage.htm) | 现在的 Copilot 要有付费的 Fabric 容量（F2 起）或 Power BI Premium（P1 起），只有 Pro 账号不够；按用量扣容量。接替它的新版不要求 Fabric 容量。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction) [2](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-consumption) [3](https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric) |",
+  "source": "research/cells.json: cells"
+ },
+ "research_overseas": {
+  "value": "| | Quick BI 智能小Q | 帆软 FineChatBI | Tableau Agent | Power BI Copilot |\n|---|---|---|---|---|\n| **多语言提问** | 界面能切中文和英文。没查到支持用哪些语言提问。[出处 2026-12-24](https://help.aliyun.com/zh/document_detail/698951.html) | 界面能切换语言（V3.31.0 起）。没查到支持用哪些语言提问。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2683.html) | 有。能认出提问用的语言，用同一种语言回答；官方也提醒中文等语言的结果可能不稳定。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_ask_discover_qa.htm) | 官方写明，目前不正式支持英文以外的提问。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction) |\n| **多币种** | 没查到[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/prepare-data) [2](https://help.aliyun.com/zh/quick-bi/user-guide/knowledge-base-configuration) [3](https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a) | 没查到[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2580.html) [2](https://help.fanruan.com/finebi/doc-view-2713.html) [3](https://help.fanruan.com/finebi/doc-view-2594.html) | 能给指标选显示哪国货币的符号和格式。没查到换算。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/pulse_intro.htm) | Power BI 有做法：用汇率表加会变的数字格式，按国家换算和显示。没查到用 Copilot 提问时怎么指定币种。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings) |\n| **多时区** | 没查到[出处 2026-12-24](https://help.aliyun.com/zh/quick-bi/user-guide/global-configuration) [2](https://help.aliyun.com/zh/quick-bi/user-guide/user-guide-for-smart-q-a) [3](https://help.aliyun.com/zh/quick-bi/user-guide/configure-a-clock-widget) | 没查到[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2580.html) [2](https://help.fanruan.com/finebi/doc-view-2713.html) [3](https://help.fanruan.com/finebi/doc-view-2594.html) | 站点能设时区，影响提取数据里取「今天」「现在」的计算。没查到指标按哪个时区分天。[出处 2026-12-24](https://help.tableau.com/current/online/en-us/tz_for_extracts.htm) | 发布以后，「最近 7 天」这类相对日期一律按世界标准时间算；日期列不带时区。没查到 Copilot 另有规定。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/visuals/desktop-slicer-filter-date-range) |\n| **数据放在哪、能不能出境** | 国际站上，这个功能目前只在中国香港、马来西亚（吉隆坡）和新加坡三个地域开放。[出处 2026-12-24](https://www.alibabacloud.com/help/en/quick-bi/user-guide/user-guide-for-smart-q-a) | 装在自己的服务器上，大模型可以接本地的，也可以接云上的。没查到接云上大模型时会送出去哪些内容。[出处 2026-12-24](https://help.fanruan.com/finebi/doc-view-2584.html) [2](https://help.fanruan.com/finebi/doc-view-2670.html) | 云上版本就近选大模型的服务节点，看所连 Salesforce 在哪个地区；那个地区没有这个模型或者容量不够时，会转到美国处理。个人信息可以先打码。[出处 2026-12-24](https://help.tableau.com/current/tableau/en-us/tableau_gai_einstein_trust.htm) | 默认在容量所在的地区处理。账号或容量在美国和欧盟以外时，Copilot 默认关闭，要管理员同意跨地区处理才能用。[出处 2026-12-24](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction) [2](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security) |",
+  "source": "research/cells.json: cells"
+ },
+ "parity_questions": {
+  "value": "239",
+  "source": "tests/test_parity.py: all_questions()"
+ },
+ "parity_random": {
+  "value": "300",
+  "source": "tests/test_parity.py: RANDOM"
+ },
+ "tests": {
+  "value": "0",
+  "source": "results/broken_on_purpose.json: tests"
+ },
+ "broken_total": {
+  "value": "41",
+  "source": "results/broken_on_purpose.json: total"
+ },
+ "broken_caught": {
+  "value": "41",
+  "source": "results/broken_on_purpose.json: caught"
+ }
+}

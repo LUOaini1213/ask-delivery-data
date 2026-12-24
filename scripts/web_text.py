@@ -61,8 +61,8 @@ def second_exam(text):
         return None
     run = json.loads(path.read_text(encoding="utf-8"))
     n = run["questions"]
-    text["zh"].update({"secondTitle": f"照教训改完，又考了一次：{n} 道新题", "secondLead": "换随机种子抽新题卡，还是另一个模型写题，评分办法不变，同样只答一次。"})
-    text["en"].update({"secondTitle": f"After the fixes, a second test: {n} new questions", "secondLead": "New cards from a new random seed, written by the same other model, scored by the same rules, answered once."})
+    text["zh"].update({"secondTitle": f"照教训改完，又考了一次：{n} 道新题", "secondLead": "换随机种子抽新题卡，还是另一个模型写题，评分办法不变，同样只答一次。没说清的题里，有一道说「没有」也算对。"})
+    text["en"].update({"secondTitle": f"After the fixes, a second test: {n} new questions", "secondLead": "New cards from a new random seed, written by the same other model, scored by the same rules, answered once. For one of the unclear questions, saying “not available” also counts as right."})
     return score_rows(run)
 
 
