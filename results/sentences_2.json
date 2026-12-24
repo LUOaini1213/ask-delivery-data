@@ -1,0 +1,17 @@
+{
+ "total": 20,
+ "blocked": 6,
+ "blocked_reasons": {
+  "事实里没有这个「最」": 2,
+  "把全国的数": 1,
+  "说了事实里没有的关系": 1,
+  "方向对不上": 1,
+  "漏了答案本身": 1
+ },
+ "blocked_but_fine": 2,
+ "passed": 14,
+ "passed_wrong": 1,
+ "passed_wrong_ids": [
+  "U05"
+ ]
+}

@@ -1,6 +1,6 @@
 # Product brief: ask delivery data in one sentence
 
-> Users and rollout figures are assumptions; no interviews were done. The data is a public sample of Brazilian e-commerce orders from 2016 to 2018.
+> Users and rollout figures are assumptions; no user research was done. The data is a public sample of Brazilian e-commerce orders from 2016 to 2018.
 
 **Who and why.** Regional managers, customer-service leads and operations assistants who cannot write SQL. They want one number they can quote within a minute. The failure to avoid is a wrong number that looks normal, not a missing answer.
 
