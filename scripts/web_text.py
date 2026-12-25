@@ -22,12 +22,12 @@ def about(lang):
     n = f"{d['orders']:,}"
     if lang == "zh":
         return [f"数据：巴西电商平台 Olist 公开的 {n} 个真实订单，{d['first_order_date']} 到 {d['last_order_date']} 下单。只是平台订单的一部分，不能代表整个巴西，也不能代表今天。",
-                "页面里放的是按「哪天下单、哪个州收货、哪类商品」加总的数，没有单个订单、买家或卖家。",
-                "数据按 CC BY-NC-SA 4.0 使用：署名 Olist，不作商业用途，加工后的数据沿用同样的许可。代码是 MIT。",
+                "页面里放的是按「哪天下单、哪个州收货、哪类商品」加总的数，没有订单号、买家编号或卖家编号；订单少的日子，一行可能只有一单。",
+                "数据来源：https://github.com/olist/work-at-olist-data ，Copyright (c) 2019 @olist，这里做过加总。数据按 CC BY-NC-SA 4.0 使用（https://creativecommons.org/licenses/by-nc-sa/4.0/ ）：署名 Olist，不作商业用途，加工后的数据沿用同样的许可。代码是 MIT。",
                 "作者 Wenjie Luo（GitHub LUOaini1213），在 AI 助手协助下完成。口径、评分办法和使用手册在仓库的 docs 文件夹。"]
     return [f"Data: {n} real orders published by the Brazilian marketplace Olist, placed {d['first_order_date']} to {d['last_order_date']}. A sample of one platform; not all of Brazil, and not today.",
-            "The page holds totals by order date, delivery state and product group. It contains no single order, buyer or seller.",
-            "The data is used under CC BY-NC-SA 4.0: credit to Olist, non-commercial, and the derived data keeps the same licence. The code is MIT.",
+            "The page holds totals by order date, delivery state and product group. It has no order, buyer or seller IDs; on quiet days a row can cover a single order.",
+            "Data source: https://github.com/olist/work-at-olist-data , Copyright (c) 2019 @olist, summed up here. It is used under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/ ): credit to Olist, non-commercial, and the derived data keeps the same licence. The code is MIT.",
             "By Wenjie Luo (GitHub LUOaini1213), built with the help of an AI assistant. Definitions, scoring rules and the user guide are in the docs folder of the repository."]
 
 

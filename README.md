@@ -4,7 +4,7 @@
 60 道没见过的题，只看第一次成绩：答对 45 道，**答错但看着正常的 2 道**；让同一个本机小模型直接写 SQL，是 35 道和 16 道，后来允许它追问再答一遍，是 40 道和 9 道。
 最大的局限：这些题是另一个小模型照题卡写的，问法规整；换成 40 句大白话，看着正常的错有 4 道，没有达到自己定的线（5%）。数据是 2016 到 2018 年的公开样本，不是任何公司的内部数据。
 
-**打开网页就能试**：下载后双击 `web/index.html`，不用联网，手机也能看。
+**打开网页就能试**：[在线网页](https://luoaini1213.github.io/ask-delivery-data/)，或者下载后双击 `web/index.html`，不用联网，手机也能看。
 
 ![网页截图：问「2018 年上半年哪个州送得最慢」，给出一句解读、条形图、口径和提醒](docs/img/page_answer.png)
 
@@ -91,7 +91,7 @@ python -m venv .venv
 
 ## 数据和许可
 
-- 数据：[olist/work-at-olist-data](https://github.com/olist/work-at-olist-data) 的一个固定提交，每个文件的 SHA-256 在 `data/raw_manifest.json`。那个仓附的是 MIT 许可；同一份数据在 [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 上标的是 CC BY-NC-SA 4.0（署名、非商业、相同方式共享）。这里按更严的后者对待。
+- 数据：[olist/work-at-olist-data](https://github.com/olist/work-at-olist-data) 的一个固定提交，每个文件的 SHA-256 在 `data/raw_manifest.json`。那个仓附的是 MIT 许可（Copyright (c) 2019 @olist）；同一份数据在 [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 上标的是 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)（署名、非商业、相同方式共享）。这里按更严的后者对待。
 - `data/daily.csv.gz` 和网页里的数据由它加总而来，同样按 CC BY-NC-SA 4.0 提供，不作商业用途。
 - 代码：MIT，见 `LICENSE`。作者 Wenjie Luo，在 AI 助手协助下完成，包括代码、测试、文档，以及读题定标准答案。
 

@@ -1,5 +1,5 @@
 -- 第 4 步：日汇总表。一行是「哪天下单 × 收货州 × 商品大类」，列都是能直接相加的数。
--- 查数只碰这张表：里面没有任何单个买家、卖家或订单的记录。
+-- 查数只碰这张表：里面没有订单号、买家编号或卖家编号；订单少的日子，一行可能只有一单。
 CREATE OR REPLACE TABLE daily AS
 SELECT order_date, state, region, category,
        count(*)                                    AS orders,

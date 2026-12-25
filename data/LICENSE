@@ -1,0 +1,7 @@
+daily.csv.gz, and the copy of the same data embedded in web/index.html, are derived (summed by day, state and product group) from the public Olist order data:
+https://github.com/olist/work-at-olist-data  Copyright (c) 2019 @olist
+
+They are provided under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The MIT licence in the root folder covers the code only.

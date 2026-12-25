@@ -36,7 +36,7 @@ def build(raw=RAW, target=WAREHOUSE):
 
 
 def export_daily(con, target=DAILY_FILE):
-    """把日汇总写成压缩的 CSV。进仓的只有这份汇总，没有单个订单。"""
+    """把日汇总写成压缩的 CSV。进仓的只有这份汇总，没有订单号、买家编号和卖家编号。"""
     out = str(target).replace("\\", "/")
     con.execute(f"COPY (SELECT * FROM daily ORDER BY order_date, state, category) TO '{out}' (HEADER, COMPRESSION gzip)")
 

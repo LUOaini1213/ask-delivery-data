@@ -92,6 +92,10 @@ def test_page_is_built_from_the_current_sources():
         assert (ROOT / "web" / "src" / name).read_text(encoding="utf-8").replace("</", "<\\/") in page, name
     inside = json.loads(re.search(r'<script id="config" type="application/json">(.*?)</script>', page, re.S).group(1).replace("<\\/", "</"))
     assert inside == json.loads(json.dumps(config.load()))
+    # 页面不联网：除了「说明」里的数据来源和许可两个网址，不能再有别的
+    for url in ("https://github.com/olist/work-at-olist-data", "https://creativecommons.org/licenses/by-nc-sa/4.0/"):
+        assert page.count(url) == 2, url  # 中文一处，英文一处
+        page = page.replace(url, "")
     assert "http://" not in re.sub(r"http://www\.w3\.org/\S+", "", page) and "https://" not in page
 
 
